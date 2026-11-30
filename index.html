@@ -195,7 +195,13 @@ border-radius:12px;background:#ffedc9;color:#bc8c38
 }
 .tip b{font-size:12px}
 .tip p{margin:4px 0 0;font-size:11px;line-height:1.8;color:var(--muted)}
-.footer-note{text-align:center;color:#8a9892;font-size:10px;margin:25px 0 0}
+
+/* متن فوتر: ظاهراً کاملاً معمولی */
+.footer-note{
+text-align:center;color:#8a9892;font-size:10px;margin:25px 0 0;
+cursor:default;
+user-select:none
+}
 
 .tools-view{display:none}
 .tools-view.show{display:block}
@@ -262,6 +268,70 @@ transition:opacity .65s var(--ease),transform .65s var(--ease)
 .reveal.in:nth-child(3){transition-delay:.14s}
 .reveal.in:nth-child(4){transition-delay:.21s}
 .view-enter{animation:rise .42s var(--ease) both}
+
+/* پنجره اعلان */
+.notification-overlay{
+position:fixed;inset:0;z-index:100;
+display:flex;align-items:center;justify-content:center;
+padding:20px;
+background:#152c25a8;
+backdrop-filter:blur(9px);
+-webkit-backdrop-filter:blur(9px);
+opacity:0;visibility:hidden;
+transition:opacity .25s,visibility .25s
+}
+.notification-overlay.open{
+opacity:1;visibility:visible
+}
+.notification-panel{
+width:min(400px,100%);
+background:#fff;border:1px solid #e1ebe5;
+border-radius:27px;padding:22px;
+box-shadow:0 25px 80px #102e2438;
+transform:translateY(15px) scale(.98);
+transition:transform .3s var(--ease)
+}
+.notification-overlay.open .notification-panel{
+transform:translateY(0) scale(1)
+}
+.notification-head{
+display:flex;align-items:center;gap:12px;margin-bottom:13px
+}
+.notification-symbol{
+width:45px;height:45px;border-radius:16px;
+display:grid;place-items:center;
+background:#e5f5ef;color:#239b8b
+}
+.notification-symbol svg{width:23px}
+.notification-head h3{font-size:16px;margin:0}
+.notification-head p{font-size:11px;color:var(--muted);margin:3px 0 0}
+.notification-description{
+font-size:12px;color:#687b73;line-height:1.9;margin:0 0 17px
+}
+.notification-actions{display:grid;gap:9px}
+.notification-button{
+width:100%;padding:12px 15px;border:0;border-radius:15px;
+font-size:13px;font-weight:700;transition:transform .2s,opacity .2s
+}
+.notification-button:active{transform:scale(.97)}
+.notification-button.allow{
+background:#e7f5ef;color:#237d6c
+}
+.notification-button.send{
+background:linear-gradient(135deg,#35b39b,#218d7e);
+color:#fff;box-shadow:0 8px 20px #239b8b22
+}
+.notification-button:disabled{
+opacity:.45;cursor:not-allowed
+}
+.notification-button.close{
+background:#f3f6f4;color:#6d7d76
+}
+.notification-status{
+font-size:11px;line-height:1.8;text-align:center;
+margin:12px 0 0;color:#76857f;min-height:20px
+}
+.notification-button[hidden]{display:none!important}
 
 @media(min-width:600px){
 .app{padding-top:28px}
@@ -419,6 +489,7 @@ scroll-behavior:auto!important
 </div>
 <div><b>سادگی در استفاده</b><p>دسترسی آسان به قابلیت‌ها، بدون پیچیدگی‌های اضافی.</p></div>
 </article>
+
 <article class="principle reveal">
 <div class="principle-icon">
 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
@@ -428,6 +499,7 @@ scroll-behavior:auto!important
 </div>
 <div><b>تجربه یکپارچه</b><p>امکانات متنوع در فضایی هماهنگ و منظم.</p></div>
 </article>
+
 <article class="principle reveal">
 <div class="principle-icon">
 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
@@ -443,11 +515,17 @@ scroll-behavior:auto!important
 <div class="tip-icon">✦</div>
 <div><b>شروع کن، قدم‌به‌قدم پیش برو</b><p>برای انجام کارهای روزانه، قابلیت مناسب رو انتخاب کن. امکانات جدید به‌مرور به این صفحه اضافه می‌شن.</p></div>
 </div>
-<p class="footer-note reveal">APEX · ایده‌ها، وقتی شکل می‌گیرند، متفاوت‌اند.</p>
+
+<!-- این متن عمداً شبیه متن عادی است -->
+<p class="footer-note" id="notificationTrigger">
+APEX · ایده‌ها، وقتی شکل می‌گیرند، متفاوت‌اند.
+</p>
+
 </section>
 
 <!-- صفحه ابزارها -->
 <section class="tools-view" id="toolsView">
+
 <div class="tools-intro reveal">
 <span class="eyebrow">فضای قابلیت‌ها</span>
 <h2>ابزارهای Apex</h2>
@@ -459,7 +537,6 @@ scroll-behavior:auto!important
 <span>۴ مورد</span>
 </div>
 
-<!-- StudyFlow -->
 <a class="feature reveal" href="./StudyFlow_v8.html">
 <div class="feature-icon">
 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
@@ -476,7 +553,6 @@ scroll-behavior:auto!important
 <div class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg></div>
 </a>
 
-<!-- Appverse -->
 <a class="feature reveal" href="./Appverse.html">
 <div class="feature-icon appverse-icon">
 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
@@ -494,7 +570,6 @@ scroll-behavior:auto!important
 <div class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg></div>
 </a>
 
-<!-- Music -->
 <a class="feature reveal" href="./music.html">
 <div class="feature-icon music-icon">
 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
@@ -511,7 +586,6 @@ scroll-behavior:auto!important
 <div class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg></div>
 </a>
 
-<!-- Blog -->
 <a class="feature reveal" href="./blog.html">
 <div class="feature-icon blog-icon">
 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
@@ -542,6 +616,7 @@ scroll-behavior:auto!important
 </svg>
 <span>خانه</span>
 </button>
+
 <button class="nav" id="toolsTab">
 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
 <rect x="3" y="4" width="18" height="17" rx="3"/>
@@ -551,6 +626,49 @@ scroll-behavior:auto!important
 <span>ابزارها</span>
 </button>
 </nav>
+
+<!-- پنجره مخفی اعلان -->
+<div class="notification-overlay" id="notificationModal" aria-hidden="true">
+<div class="notification-panel" role="dialog" aria-modal="true" aria-labelledby="notificationTitle">
+
+<div class="notification-head">
+<div class="notification-symbol">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+<path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/>
+<path d="M10 21h4"/>
+</svg>
+</div>
+<div>
+<h3 id="notificationTitle">اعلان‌های Apex</h3>
+<p>تنظیم و ارسال اعلان</p>
+</div>
+</div>
+
+<p class="notification-description">
+برای دریافت خبرهای تازه Apex، می‌تونی دسترسی اعلان رو فعال کنی. این دسترسی اختیاریه.
+</p>
+
+<div class="notification-actions">
+
+<button class="notification-button allow" id="allowNotifications">
+اجازه اعلان
+</button>
+
+<button class="notification-button send" id="sendNotification" disabled>
+فرستادن اعلان
+</button>
+
+<button class="notification-button close" id="closeNotification">
+بستن
+</button>
+
+</div>
+
+<div class="notification-status" id="notificationStatus">
+</div>
+
+</div>
+</div>
 
 <script>
 const homeView=document.getElementById('homeView');
@@ -634,6 +752,185 @@ observer.observe(el)
 }
 
 observeReveals();
+
+/* ===============================
+   اعلان‌های Apex
+================================ */
+
+const notificationModal=document.getElementById('notificationModal');
+const notificationTrigger=document.getElementById('notificationTrigger');
+const allowButton=document.getElementById('allowNotifications');
+const sendButton=document.getElementById('sendNotification');
+const closeButton=document.getElementById('closeNotification');
+const notificationStatus=document.getElementById('notificationStatus');
+
+let swRegistration=null;
+
+const notificationPayload={
+title:'⚠️ آنچه می‌دانید، به‌زودی تغییر خواهد کرد...',
+body:'سکوت، فریبنده است... چیزی در تاریکی بیدار شده/بلاگ.',
+icon:'https://uploadkon.ir/uploads/f52730_26file-0000000037588210a2ec60f97c9cd781.png',
+image:'https://uploadkon.ir/uploads/717330_26file-0000000074c882109c17edd18098021f-compressed.jpg',
+url:'https://flowarm.github.io/apex/index.html'
+};
+
+/* ثبت Service Worker */
+async function registerServiceWorker(){
+if(!('serviceWorker' in navigator)){
+console.warn('Service Worker پشتیبانی نمی‌شود.');
+return;
+}
+
+try{
+swRegistration=await navigator.serviceWorker.register('./sw.js');
+console.log('Service Worker registered:',swRegistration);
+
+swRegistration=await navigator.serviceWorker.ready;
+refreshPermissionUI();
+
+}catch(error){
+console.error('Service Worker registration failed:',error);
+}
+}
+
+function getPermission(){
+if(!('Notification' in window))return 'unsupported';
+return Notification.permission;
+}
+
+/* بررسی وضعیت مجوز */
+function refreshPermissionUI(){
+const permission=getPermission();
+
+if(permission==='granted'){
+allowButton.hidden=true;
+sendButton.disabled=false;
+notificationStatus.textContent='مجوز اعلان فعال است؛ می‌تونی اعلان بفرستی.';
+}else if(permission==='default'){
+allowButton.hidden=false;
+sendButton.disabled=true;
+notificationStatus.textContent='ابتدا اجازه اعلان رو فعال کن.';
+}else if(permission==='denied'){
+allowButton.hidden=true;
+sendButton.disabled=true;
+notificationStatus.textContent='اعلان‌ها در تنظیمات مرورگر مسدود شده‌اند.';
+}else{
+allowButton.hidden=true;
+sendButton.disabled=true;
+notificationStatus.textContent='مرورگر از اعلان پشتیبانی نمی‌کند.';
+}
+}
+
+/* بازکردن پنجره */
+function openNotificationModal(){
+refreshPermissionUI();
+
+notificationModal.classList.add('open');
+notificationModal.setAttribute('aria-hidden','false');
+document.body.style.overflow='hidden';
+}
+
+/* بستن پنجره */
+function closeNotificationModal(){
+notificationModal.classList.remove('open');
+notificationModal.setAttribute('aria-hidden','true');
+document.body.style.overflow='';
+}
+
+notificationTrigger.addEventListener('click',openNotificationModal);
+closeButton.addEventListener('click',closeNotificationModal);
+
+notificationModal.addEventListener('click',event=>{
+if(event.target===notificationModal){
+closeNotificationModal();
+}
+});
+
+document.addEventListener('keydown',event=>{
+if(event.key==='Escape'&&notificationModal.classList.contains('open')){
+closeNotificationModal();
+}
+});
+
+/* درخواست مجوز */
+allowButton.addEventListener('click',async()=>{
+if(!('Notification' in window)){
+notificationStatus.textContent='مرورگر شما اعلان را پشتیبانی نمی‌کند.';
+return;
+}
+
+if(Notification.permission==='granted'){
+refreshPermissionUI();
+return;
+}
+
+if(Notification.permission==='denied'){
+notificationStatus.textContent='مجوز از تنظیمات مرورگر مسدود شده؛ از تنظیمات سایت آن را فعال کن.';
+refreshPermissionUI();
+return;
+}
+
+try{
+const permission=await Notification.requestPermission();
+
+if(permission==='granted'){
+notificationStatus.textContent='مجوز فعال شد! حالا می‌تونی اعلان بفرستی.';
+}else if(permission==='denied'){
+notificationStatus.textContent='مجوز اعلان داده نشد.';
+}else{
+notificationStatus.textContent='هنوز مجوز اعلان فعال نشده.';
+}
+
+refreshPermissionUI();
+
+}catch(error){
+console.error(error);
+notificationStatus.textContent='در دریافت مجوز خطایی رخ داد.';
+}
+});
+
+/* ارسال اعلان */
+sendButton.addEventListener('click',async()=>{
+if(Notification.permission!=='granted'){
+refreshPermissionUI();
+return;
+}
+
+try{
+if(!swRegistration){
+swRegistration=await navigator.serviceWorker.ready;
+}
+
+await swRegistration.showNotification(notificationPayload.title,{
+body:notificationPayload.body,
+icon:notificationPayload.icon,
+image:notificationPayload.image,
+badge:notificationPayload.icon,
+data:{url:notificationPayload.url},
+vibrate:[200,100,200],
+requireInteraction:true,
+dir:'rtl',
+lang:'fa'
+});
+
+notificationStatus.textContent='اعلان با موفقیت ارسال شد.';
+
+}catch(error){
+console.error('Notification error:',error);
+notificationStatus.textContent='ارسال اعلان انجام نشد.';
+}
+});
+
+/* اجرا */
+registerServiceWorker();
+
+/* بررسی مجدد وضعیت مجوز هنگام برگشت به صفحه */
+document.addEventListener('visibilitychange',()=>{
+if(!document.hidden){
+refreshPermissionUI();
+}
+});
 </script>
+
 </body>
 </html>
