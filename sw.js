@@ -1,6 +1,5 @@
-
 // sw.js
-
+self.addEventListener('fetch', () => {});
 self.addEventListener('push', function(event) {
     let data = {
         title: 'APEX',
