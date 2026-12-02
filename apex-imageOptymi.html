@@ -747,39 +747,65 @@ footer span{color:var(--accent);font-weight:900}
     $('download').disabled = true;
   }
 
-  async function decodeImage(file){
-    if('createImageBitmap' in window){
+
+async function decodeImage(file){
+
+  // روش اول: استفاده از createImageBitmap
+  if(typeof createImageBitmap === 'function'){
+    try{
       const bitmap = await createImageBitmap(file);
 
-      return {
-        image:bitmap,
-        width:bitmap.width,
-        height:bitmap.height,
-        release:()=>bitmap.close()
-      };
-    }
+      if(bitmap.width > 0 && bitmap.height > 0){
+        return {
+          image: bitmap,
+          width: bitmap.width,
+          height: bitmap.height,
+          release: () => bitmap.close()
+        };
+      }
 
-    const url = URL.createObjectURL(file);
+      bitmap.close();
 
-    try{
-      const image = await new Promise((resolve,reject)=>{
-        const img = new Image();
-        img.onload = ()=>resolve(img);
-        img.onerror = ()=>reject(new Error('مرورگر نمی‌تواند این تصویر را بخواند.'));
-        img.src = url;
-      });
-
-      return {
-        image,
-        width:image.naturalWidth,
-        height:image.naturalHeight,
-        release:()=>URL.revokeObjectURL(url)
-      };
     }catch(error){
-      URL.revokeObjectURL(url);
-      throw error;
+      // اگر روش اول شکست خورد، روش دوم اجرا می‌شود.
     }
   }
+
+  // روش دوم: استفاده از Image
+  const url = URL.createObjectURL(file);
+
+  try{
+    const image = await new Promise((resolve,reject)=>{
+
+      const img = new Image();
+
+      img.onload = () => {
+        if(img.naturalWidth > 0 && img.naturalHeight > 0){
+          resolve(img);
+        }else{
+          reject(new Error('ابعاد تصویر قابل تشخیص نیست.'));
+        }
+      };
+
+      img.onerror = () => {
+        reject(new Error('مرورگر نتوانست این تصویر را باز کند. ممکن است فرمت آن پشتیبانی نشود یا فایل خراب باشد.'));
+      };
+
+      img.src = url;
+    });
+
+    return {
+      image,
+      width: image.naturalWidth,
+      height: image.naturalHeight,
+      release: () => URL.revokeObjectURL(url)
+    };
+
+  }catch(error){
+    URL.revokeObjectURL(url);
+    throw error;
+  }
+}
 
   function canvasToBlob(canvas,type,q){
     return new Promise((resolve,reject)=>{
