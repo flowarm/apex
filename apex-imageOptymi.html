@@ -1,0 +1,1043 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#eaf5f0">
+<title>Apex | بهینه‌ساز تصویر</title>
+
+<style>
+:root{
+  --text:#42675c;
+  --muted:#91aca0;
+  --accent:#239b8b;
+  --accent2:#66c9b3;
+  --glass:rgba(255,255,255,.48);
+  --line:rgba(255,255,255,.9);
+  --shadow:0 15px 45px rgba(100,160,132,.12);
+}
+
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+
+body{
+  margin:0;
+  min-height:100vh;
+  font-family:Vazirmatn,Tahoma,sans-serif;
+  color:var(--text);
+  background:
+    radial-gradient(ellipse at 10% 5%,rgba(159,222,190,.45),transparent 38%),
+    radial-gradient(ellipse at 90% 25%,rgba(155,220,218,.35),transparent 35%),
+    radial-gradient(ellipse at 50% 100%,rgba(201,235,216,.5),transparent 45%),
+    linear-gradient(135deg,#f6fbf7,#eaf5f0);
+}
+
+button,input{font:inherit}
+button{cursor:pointer}
+
+svg{
+  width:21px;height:21px;
+  fill:none;stroke:currentColor;stroke-width:1.7;
+  stroke-linecap:round;stroke-linejoin:round;
+  flex-shrink:0;
+}
+
+.wrap{width:min(920px,100%);margin:auto;padding:22px 18px 45px}
+
+header{display:flex;align-items:center;justify-content:space-between;margin-bottom:40px}
+
+.brand{display:flex;align-items:center;gap:11px;font-size:17px;font-weight:900}
+
+.logo{
+  width:43px;height:43px;border-radius:15px;
+  display:grid;place-items:center;color:white;font-size:23px;
+  background:linear-gradient(145deg,#72d5bc,#239b8b);
+  box-shadow:0 7px 17px rgba(35,155,139,.22),inset 0 1px 2px rgba(255,255,255,.7);
+}
+
+.brand-sub{color:var(--muted);font-weight:400}
+
+.home-link{
+  display:flex;align-items:center;gap:7px;padding:10px 14px;
+  border-radius:14px;color:#829f91;text-decoration:none;font-size:11px;
+  background:rgba(255,255,255,.45);border:1px solid var(--line);
+  backdrop-filter:blur(15px);box-shadow:0 5px 18px rgba(112,164,139,.08);
+  transition:.2s;
+}
+
+.home-link:hover{color:var(--accent);background:rgba(255,255,255,.8);transform:translateY(-2px)}
+.home-link svg{width:16px;height:16px}
+
+.intro{margin-bottom:25px}
+
+.eyebrow{
+  display:inline-flex;align-items:center;gap:8px;padding:7px 13px;
+  border-radius:30px;background:rgba(219,244,231,.7);
+  border:1px solid var(--line);color:var(--accent);
+  font-size:11px;font-weight:800;
+  box-shadow:0 5px 18px rgba(112,164,139,.08);margin-bottom:13px;
+}
+
+.dot{width:7px;height:7px;border-radius:50%;background:#50bca0;box-shadow:0 0 0 4px rgba(80,188,160,.12)}
+
+h1{font-size:clamp(24px,5vw,34px);font-weight:900;line-height:1.7;margin:0 0 8px}
+
+.description{max-width:650px;margin:0;font-size:12px;line-height:2.2;color:var(--muted)}
+
+.panel{
+  padding:23px;border-radius:27px;background:rgba(255,255,255,.38);
+  border:1px solid var(--line);backdrop-filter:blur(30px) saturate(150%);
+  -webkit-backdrop-filter:blur(30px) saturate(150%);
+  box-shadow:0 20px 55px rgba(101,157,130,.12),inset 0 1px 2px rgba(255,255,255,.95);
+}
+
+.drop{
+  padding:33px 15px;text-align:center;border-radius:21px;cursor:pointer;
+  background:rgba(255,255,255,.36);border:1.5px dashed rgba(131,194,167,.7);
+  box-shadow:inset 0 1px 5px rgba(255,255,255,.8),0 5px 18px rgba(106,163,135,.04);
+  backdrop-filter:blur(15px);transition:.25s;
+}
+
+.drop:hover,.drop.drag{background:rgba(225,245,234,.62);border-color:var(--accent2)}
+
+.upload-icon{
+  width:59px;height:59px;margin:0 auto 14px;border-radius:20px;
+  display:grid;place-items:center;color:var(--accent);
+  background:linear-gradient(145deg,rgba(255,255,255,.85),rgba(213,241,226,.7));
+  border:1px solid var(--line);
+  box-shadow:0 7px 20px rgba(105,165,133,.13),inset 0 1px 2px white;
+}
+
+.upload-icon svg{width:27px;height:27px}
+.drop strong{display:block;font-size:14px;margin-bottom:8px}
+.drop p{margin:0;color:var(--muted);font-size:11px;line-height:2}
+input[type=file]{display:none}
+
+.filebtn{
+  display:inline-flex;align-items:center;gap:8px;margin-top:16px;padding:11px 19px;
+  border-radius:13px;color:white;background:linear-gradient(135deg,#56c3a9,#239b8b);
+  box-shadow:0 6px 17px rgba(35,155,139,.19),inset 0 1px 1px rgba(255,255,255,.4);
+  font-size:11px;font-weight:800;cursor:pointer;transition:.2s;
+}
+
+.filebtn:hover{transform:translateY(-2px)}
+.filebtn svg{width:17px;height:17px}
+
+.file-info{
+  display:none;align-items:center;gap:10px;padding:12px;margin-top:12px;
+  border-radius:14px;background:rgba(231,247,236,.58);
+  border:1px solid var(--line);font-size:11px;line-height:1.9;overflow-wrap:anywhere;
+}
+
+.file-info.show{display:flex}
+.file-info svg{color:var(--accent)}
+
+.section-title{display:flex;align-items:center;gap:9px;margin:25px 0 14px;font-size:13px;font-weight:900}
+
+.section-icon{
+  width:33px;height:33px;display:grid;place-items:center;color:#f8fbf8;
+  border-radius:12px;
+  background:linear-gradient(145deg,rgba(255,255,255,.96),rgba(226,242,232,.88));
+  border:1px solid rgba(255,255,255,.98);
+  box-shadow:0 4px 11px rgba(82,154,119,.15),0 0 0 3px rgba(255,255,255,.18),inset 0 1px 3px white;
+}
+
+.section-icon svg{width:20px;height:20px;fill:currentColor;stroke:none;filter:drop-shadow(0 1px 2px rgba(75,125,99,.36)) drop-shadow(0 0 3px rgba(75,125,99,.14))}
+
+.controls{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+
+.control{
+  padding:17px;border-radius:18px;background:rgba(255,255,255,.39);
+  border:1px solid var(--line);backdrop-filter:blur(20px);
+  -webkit-backdrop-filter:blur(20px);
+  box-shadow:0 8px 24px rgba(106,158,132,.075),inset 0 1px 2px rgba(255,255,255,.95);
+}
+
+.control label{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12px;font-weight:800;margin-bottom:15px}
+#qualityValue{color:var(--accent);font-weight:900}
+
+input[type=range]{
+  --progress:77.7%;width:100%;height:24px;appearance:none;-webkit-appearance:none;
+  background:transparent;outline:none;cursor:pointer;direction:ltr;margin:0;
+}
+
+input[type=range]::-webkit-slider-runnable-track{
+  height:9px;border-radius:20px;
+  background:linear-gradient(to right,#64c6aa 0%,#64c6aa var(--progress),rgba(183,218,200,.55) var(--progress),rgba(183,218,200,.55) 100%);
+  border:1px solid white;box-shadow:inset 0 2px 4px rgba(102,156,129,.10),0 1px 3px rgba(255,255,255,.8);
+}
+
+input[type=range]::-moz-range-track{height:9px;border-radius:20px;background:rgba(183,218,200,.55);border:1px solid white}
+input[type=range]::-moz-range-progress{height:9px;border-radius:20px;background:#64c6aa}
+
+input[type=range]::-webkit-slider-thumb{
+  appearance:none;-webkit-appearance:none;width:23px;height:23px;margin-top:-8px;
+  border-radius:50%;background:linear-gradient(145deg,rgba(255,255,255,.98),rgba(231,249,239,.8));
+  border:1px solid white;box-shadow:0 3px 9px rgba(82,154,119,.22),0 0 0 4px rgba(255,255,255,.25),inset 0 1px 3px white;
+  transition:box-shadow .2s,transform .2s;
+}
+
+input[type=range]::-moz-range-thumb{
+  width:21px;height:21px;border-radius:50%;
+  background:linear-gradient(145deg,#fff,#e3f5e9);border:1px solid white;
+  box-shadow:0 3px 9px rgba(82,154,119,.22),inset 0 1px 3px white;
+}
+
+input[type=range]:active::-webkit-slider-thumb{transform:scale(1.13);box-shadow:0 4px 13px rgba(35,155,139,.28),0 0 0 6px rgba(255,255,255,.4)}
+
+.control small{display:block;color:var(--muted);font-size:10px;line-height:2;margin-top:12px}
+
+/* Custom dropdown */
+
+.format-select{position:relative;width:100%;z-index:5}
+
+.format-trigger{
+  width:100%;min-height:44px;padding:11px 13px;
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  border-radius:13px;color:var(--text);font-size:11px;font-weight:700;
+  background:rgba(255,255,255,.62);border:1px solid rgba(255,255,255,.98);
+  box-shadow:0 4px 13px rgba(106,158,132,.06),inset 0 1px 2px white;
+  transition:.2s;
+}
+
+.format-trigger:hover,.format-select.open .format-trigger{
+  background:rgba(255,255,255,.85);
+  border-color:rgba(102,201,179,.65);
+  box-shadow:0 5px 16px rgba(35,155,139,.10),inset 0 1px 2px white;
+}
+
+.format-trigger .selected-text{display:flex;align-items:center;gap:8px;text-align:right}
+.format-trigger .selected-text::before{
+  content:"";width:7px;height:7px;flex-shrink:0;border-radius:50%;
+  background:var(--accent2);box-shadow:0 0 0 3px rgba(102,201,179,.12);
+}
+
+.format-arrow{width:17px;height:17px;color:#8eaa9c;transition:transform .25s}
+.format-select.open .format-arrow{transform:rotate(180deg);color:var(--accent)}
+
+/* منوی مستقل خارج از لایه‌های شیشه‌ای */
+
+.format-menu{
+  position:fixed !important;
+  top:0;
+  left:0;
+  width:220px;
+  padding:7px;
+  border-radius:16px;
+
+  background:#ffffff !important;
+  background-image:none !important;
+  opacity:0;
+  visibility:hidden;
+  pointer-events:none;
+
+  border:1px solid #e1eee6;
+  box-shadow:0 15px 35px rgba(79,137,109,.17);
+
+  backdrop-filter:none !important;
+  -webkit-backdrop-filter:none !important;
+  filter:none !important;
+  mix-blend-mode:normal !important;
+
+  isolation:isolate;
+  z-index:2147483647;
+
+  transform:translateY(-7px) scale(.98);
+  transform-origin:top right;
+  transition:opacity .2s,transform .2s,visibility .2s;
+}
+
+.format-menu.show{
+  opacity:1;
+  visibility:visible;
+  pointer-events:auto;
+  transform:translateY(0) scale(1);
+}
+
+.format-option{
+  width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:12px 11px;border:0;border-radius:11px;
+  background:#ffffff !important;
+  color:#68877a;text-align:right;font-size:11px;font-weight:700;transition:.18s;
+}
+
+.format-option:hover,.format-option:focus-visible{background:#e8f6ed !important;color:var(--accent);outline:none}
+.format-option.active{background:#e8f6ed !important;color:var(--accent)}
+.format-option .option-check{width:16px;height:16px;opacity:0;color:var(--accent)}
+.format-option.active .option-check{opacity:1}
+.format-option + .format-option{margin-top:3px}
+
+.actions{display:flex;gap:11px;margin-top:17px}
+
+button{border:0;border-radius:14px;padding:13px 17px;font-size:11px;font-weight:800;transition:.2s}
+button:disabled{opacity:.45;cursor:not-allowed}
+
+.primary{
+  flex:1;color:white;background:linear-gradient(135deg,#5bc6a9,#239b8b);
+  box-shadow:0 6px 17px rgba(35,155,139,.19),inset 0 1px 1px rgba(255,255,255,.4);
+}
+
+.primary:hover:not(:disabled){transform:translateY(-2px)}
+
+.secondary{
+  display:flex;align-items:center;justify-content:center;gap:7px;
+  color:#829f91;background:rgba(255,255,255,.52);border:1px solid white;
+  box-shadow:0 5px 18px rgba(112,164,139,.08);
+}
+
+.secondary:hover{background:rgba(255,255,255,.8)}
+.secondary svg{width:16px;height:16px}
+
+.status{
+  display:flex;align-items:center;gap:9px;min-height:43px;padding:10px 13px;
+  margin-top:15px;border-radius:13px;color:var(--muted);font-size:10px;line-height:1.9;
+  background:rgba(255,255,255,.38);border:1px solid white;
+}
+
+.status svg{width:17px;height:17px;color:var(--accent)}
+.status.warning{color:#bb8870}
+.status.warning svg{color:#bb8870}
+
+.spinner{width:16px;height:16px;flex-shrink:0;border:2px solid #dcefe4;border-top-color:var(--accent);border-radius:50%;animation:spin .7s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+.result{display:none;margin-top:25px;padding-top:23px;border-top:1px solid white}
+.result.show{display:block;animation:fade .3s ease}
+@keyframes fade{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+
+.result-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:15px}
+.result-head h2{margin:0;font-size:15px;font-weight:900}
+
+.live-tag{
+  display:flex;align-items:center;gap:7px;padding:7px 11px;border-radius:30px;
+  color:var(--accent);background:rgba(225,246,234,.65);border:1px solid white;
+  font-size:9px;font-weight:900;
+}
+
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:15px}
+
+.metric{
+  min-width:0;padding:14px;border-radius:16px;background:rgba(255,255,255,.45);
+  border:1px solid white;box-shadow:0 5px 17px rgba(106,158,132,.055),inset 0 1px 2px white;
+}
+
+.metric span{display:block;color:var(--muted);font-size:10px;margin-bottom:8px}
+.metric b{display:block;font-size:14px;direction:ltr;text-align:right;overflow-wrap:anywhere}
+.metric.good{background:rgba(223,246,232,.55)}
+.metric.good b{color:var(--accent)}
+
+.preview-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+
+.preview{
+  min-width:0;overflow:hidden;border-radius:17px;background:rgba(255,255,255,.5);
+  border:1px solid white;box-shadow:0 7px 22px rgba(106,158,132,.08),inset 0 1px 2px white;
+}
+
+.preview img{
+  display:block;width:100%;height:205px;object-fit:contain;
+  background:repeating-conic-gradient(#e9f4ed 0 25%,#f7fbf8 0 50%) 50%/18px 18px;
+}
+
+.caption{display:flex;justify-content:space-between;align-items:center;gap:7px;padding:11px;border-top:1px solid white;font-size:10px}
+.caption span{color:var(--muted);direction:ltr}
+
+.download{
+  width:100%;display:flex;align-items:center;justify-content:center;gap:9px;
+  margin-top:16px;padding:15px;color:white;
+  background:linear-gradient(135deg,#5bc6a9,#239b8b);
+  box-shadow:0 7px 19px rgba(35,155,139,.19),inset 0 1px 1px rgba(255,255,255,.4);
+}
+
+.download svg{width:18px;height:18px}
+.download:hover:not(:disabled){transform:translateY(-2px)}
+
+.note{color:var(--muted);font-size:10px;line-height:2.1;margin:15px 0 0}
+
+footer{display:flex;justify-content:center;align-items:center;gap:7px;margin-top:25px;color:#9bb4a7;font-size:10px}
+footer span{color:var(--accent);font-weight:900}
+
+@media(max-width:600px){
+  .wrap{padding:17px 13px 35px}
+  header{margin-bottom:30px}
+  .brand{font-size:15px}
+  .logo{width:39px;height:39px}
+  .panel{padding:14px;border-radius:22px}
+  .drop{padding:28px 12px}
+  .controls{grid-template-columns:1fr}
+  .preview img{height:155px}
+  .metrics{gap:7px}
+  .metric{padding:10px 8px}
+  .metric b{font-size:12px}
+  .metric span{font-size:9px}
+  .caption{flex-direction:column;align-items:flex-start}
+  .home-link{font-size:10px;padding:9px}
+  h1{font-size:24px}
+}
+
+@media(max-width:360px){
+  .metrics{grid-template-columns:1fr}
+  .metric{display:flex;justify-content:space-between;align-items:center}
+  .metric span{margin:0}
+}
+</style>
+</head>
+
+<body>
+<div class="wrap">
+
+<header>
+  <div class="brand">
+    <div class="logo">A</div>
+    <div>APEX <span class="brand-sub">/ ابزارها</span></div>
+  </div>
+
+  <a class="home-link" href="./index.html">
+    <svg viewBox="0 0 24 24"><path d="M19 12H5m7 7-7-7 7-7"/></svg>
+    بازگشت به خانه
+  </a>
+</header>
+
+<section class="intro">
+  <div class="eyebrow"><span class="dot"></span>ابزارهای کاربردی Apex</div>
+  <h1>فشرده‌ساز و بهینه‌ساز تصویر</h1>
+  <p class="description">
+    حجم تصاویرت رو کاهش بده و فضای کمتری اشغال کن.
+    پیش‌نمایش تغییرات رو به‌صورت زنده ببین و خروجی رو دریافت کن.
+  </p>
+</section>
+
+<main class="panel">
+
+  <div class="drop" id="drop">
+    <div class="upload-icon">
+      <svg viewBox="0 0 24 24"><path d="M12 16V4"/><path d="m7 9 5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg>
+    </div>
+
+    <strong>تصویر خودت رو انتخاب یا اینجا رها کن</strong>
+    <p>پشتیبانی از فرمت‌های تصویری قابل‌پردازش در مرورگر<br>بدون محدودیت حجمی از طرف برنامه</p>
+
+    <label class="filebtn" for="file">
+      <svg viewBox="0 0 24 24"><path d="M12 16V4m-5 5 5-5 5 5"/><path d="M4 16v3h16v-3"/></svg>
+      انتخاب تصویر
+    </label>
+
+    <input id="file" type="file" accept="image/*">
+  </div>
+
+  <div class="file-info" id="fileInfo">
+    <svg viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></svg>
+    <span id="fileInfoText"></span>
+  </div>
+
+  <div class="section-title">
+    <span class="section-icon">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M15.2238 15.5079L13.0111 20.1581C12.8687 20.4573 12.5107 20.5844 12.2115 20.442C12.1448 20.4103 12.0845 20.3665 12.0337 20.3129L8.49229 16.5741C8.39749 16.474 8.27113 16.4096 8.13445 16.3918L3.02816 15.7243C2.69958 15.6814 2.46804 15.3802 2.51099 15.0516C2.52056 14.9784 2.54359 14.9075 2.5789 14.8426L5.04031 10.3192C5.1062 10.1981 5.12839 10.058 5.10314 9.92253L4.16 4.85991C4.09931 4.53414 4.3142 4.22086 4.63997 4.16017C4.7126 4.14664 4.78711 4.14664 4.85974 4.16017L9.92237 5.10331C10.0579 5.12855 10.198 5.10637 10.319 5.04048L14.8424 2.57907C15.1335 2.42068 15.4979 2.52825 15.6562 2.81931C15.6916 2.88421 15.7146 2.95507 15.7241 3.02833L16.3916 8.13462C16.4095 8.2713 16.4739 8.39766 16.5739 8.49245L20.3127 12.0338C20.5533 12.2617 20.5636 12.6415 20.3357 12.8821C20.2849 12.9357 20.2246 12.9795 20.1579 13.0112L15.5078 15.224C15.3833 15.2832 15.283 15.3835 15.2238 15.5079ZM16.0206 17.435L17.4348 16.0208L21.6775 20.2634L20.2633 21.6776L16.0206 17.435Z"/>
+      </svg>
+    </span>
+    تنظیمات بهینه‌سازی
+  </div>
+
+  <div class="controls">
+    <div class="control">
+      <label for="quality">
+        میزان فشرده‌سازی
+        <span id="qualityValue">۸۰٪</span>
+      </label>
+
+      <input id="quality" type="range" min="45" max="95" value="80">
+      <small>با تغییر این مقدار، پیش‌نمایش خروجی به‌صورت خودکار تغییر می‌کنه.</small>
+    </div>
+
+    <div class="control">
+      <label for="formatTrigger">فرمت خروجی</label>
+
+      <div class="format-select" id="formatSelect">
+        <button type="button" class="format-trigger" id="formatTrigger"
+          aria-haspopup="listbox" aria-expanded="false">
+          <span class="selected-text" id="selectedFormat">JPG — سازگاری گسترده</span>
+          <svg class="format-arrow" viewBox="0 0 24 24">
+            <path d="m6 9 6 6 6-6"/>
+          </svg>
+        </button>
+
+        <div class="format-menu" id="formatMenu" role="listbox" aria-label="انتخاب فرمت خروجی">
+          <button type="button" class="format-option active" role="option"
+            aria-selected="true" data-value="image/jpeg">
+            <span>JPG — سازگاری گسترده</span>
+            <svg class="option-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></svg>
+          </button>
+
+          <button type="button" class="format-option" role="option"
+            aria-selected="false" data-value="image/webp">
+            <span>WebP — حجم کمتر</span>
+            <svg class="option-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></svg>
+          </button>
+
+          <button type="button" class="format-option" role="option"
+            aria-selected="false" data-value="image/png">
+            <span>PNG — بدون افت ناشی از کیفیت</span>
+            <svg class="option-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <small>فرمت خروجی رو تغییر بده و نتیجه رو بلافاصله ببین.</small>
+    </div>
+  </div>
+
+  <div class="actions">
+    <button class="primary" id="compress" disabled>فشرده‌سازی تصویر</button>
+    <button class="secondary" id="reset">
+      <svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+      پاک کردن
+    </button>
+  </div>
+
+  <div class="status" id="status" role="status" aria-live="polite">
+    ابتدا یک تصویر انتخاب کن.
+  </div>
+
+  <div class="result" id="result">
+    <div class="result-head">
+      <h2>پیش‌نمایش زنده خروجی</h2>
+      <span class="live-tag"><span class="dot"></span>LIVE PREVIEW</span>
+    </div>
+
+    <div class="metrics">
+      <div class="metric"><span>حجم اولیه</span><b id="beforeSize">—</b></div>
+      <div class="metric"><span>حجم خروجی</span><b id="afterSize">—</b></div>
+      <div class="metric good"><span>کاهش حجم</span><b id="saved">—</b></div>
+    </div>
+
+    <div class="preview-grid">
+      <div class="preview">
+        <img id="beforePreview" alt="تصویر اصلی">
+        <div class="caption"><strong>تصویر اصلی</strong><span id="beforeDimensions"></span></div>
+      </div>
+      <div class="preview">
+        <img id="afterPreview" alt="تصویر بهینه‌شده">
+        <div class="caption"><strong>تصویر بهینه‌شده</strong><span id="afterDimensions"></span></div>
+      </div>
+    </div>
+
+    <button class="download" id="download" disabled>
+      <svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5"/><path d="M4 17v4h16v-4"/></svg>
+      دانلود تصویر بهینه‌شده
+    </button>
+
+    <p class="note" id="resultNote"></p>
+  </div>
+
+  <p class="note">
+    تمام پردازش‌ها در مرورگر دستگاه شما انجام می‌شن.
+    هیچ فایلی به سرور ارسال نمی‌شه. فایل‌های بسیار بزرگ ممکنه
+    به حافظه بیشتری نیاز داشته باشن.
+  </p>
+</main>
+
+<footer><span>APEX</span> · ایده‌ها، وقتی شکل می‌گیرند، متفاوت‌اند.</footer>
+</div>
+
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+
+  const fileInput = $('file');
+  const drop = $('drop');
+  const quality = $('quality');
+
+  let selectedFormat = 'image/jpeg';
+  let originalFile = null;
+  let originalURL = null;
+  let outputBlob = null;
+  let outputURL = null;
+  let outputName = '';
+
+  let previewTimer = null;
+  let renderId = 0;
+  let renderBusy = false;
+  let previewPending = false;
+  let destroyed = false;
+
+  const usedNames = new Set();
+
+  /* Dropdown: move menu to body to escape parent stacking contexts */
+
+  const formatSelect = $('formatSelect');
+  const formatTrigger = $('formatTrigger');
+  const formatMenu = $('formatMenu');
+  const selectedFormatText = $('selectedFormat');
+  const formatOptions = [...formatMenu.querySelectorAll('.format-option')];
+
+  document.body.appendChild(formatMenu);
+
+  function positionFormatMenu(){
+    const rect = formatTrigger.getBoundingClientRect();
+
+    formatMenu.style.width = rect.width+'px';
+    formatMenu.style.left = rect.left+'px';
+
+    const menuHeight = formatMenu.offsetHeight || 150;
+    const spaceBelow = window.innerHeight-rect.bottom;
+    const openAbove = spaceBelow < menuHeight+20 && rect.top > menuHeight;
+
+    formatMenu.style.top = openAbove
+      ? (rect.top-menuHeight-9)+'px'
+      : (rect.bottom+9)+'px';
+
+    formatMenu.style.transformOrigin = openAbove ? 'bottom right' : 'top right';
+  }
+
+  function closeFormatMenu(){
+    formatMenu.classList.remove('show');
+    formatSelect.classList.remove('open');
+    formatTrigger.setAttribute('aria-expanded','false');
+  }
+
+  function openFormatMenu(){
+    formatSelect.classList.add('open');
+    formatTrigger.setAttribute('aria-expanded','true');
+
+    positionFormatMenu();
+    formatMenu.classList.add('show');
+  }
+
+  function setFormat(value){
+    const option = formatOptions.find(item => item.dataset.value === value);
+    if(!option) return;
+
+    selectedFormat = value;
+    selectedFormatText.textContent = option.querySelector('span').textContent;
+
+    formatOptions.forEach(item => {
+      const active = item === option;
+      item.classList.toggle('active',active);
+      item.setAttribute('aria-selected',String(active));
+    });
+
+    closeFormatMenu();
+    schedulePreview();
+  }
+
+  formatTrigger.addEventListener('click',()=>{
+    if(formatMenu.classList.contains('show')) closeFormatMenu();
+    else openFormatMenu();
+  });
+
+  formatOptions.forEach((option,index)=>{
+    option.addEventListener('click',()=>{
+      setFormat(option.dataset.value);
+      formatTrigger.focus();
+    });
+
+    option.addEventListener('keydown',e=>{
+      if(e.key === 'ArrowDown'){
+        e.preventDefault();
+        formatOptions[(index+1)%formatOptions.length].focus();
+      }
+
+      if(e.key === 'ArrowUp'){
+        e.preventDefault();
+        formatOptions[(index-1+formatOptions.length)%formatOptions.length].focus();
+      }
+
+      if(e.key === 'Escape'){
+        closeFormatMenu();
+        formatTrigger.focus();
+      }
+    });
+  });
+
+  formatTrigger.addEventListener('keydown',e=>{
+    if(e.key === 'ArrowDown' || e.key === 'Enter' || e.key === ' '){
+      e.preventDefault();
+      openFormatMenu();
+      formatOptions[0].focus();
+    }
+  });
+
+  document.addEventListener('click',e=>{
+    if(!formatSelect.contains(e.target) && !formatMenu.contains(e.target)){
+      closeFormatMenu();
+    }
+  });
+
+  document.addEventListener('keydown',e=>{
+    if(e.key === 'Escape') closeFormatMenu();
+  });
+
+  window.addEventListener('resize',()=>{
+    if(formatMenu.classList.contains('show')) positionFormatMenu();
+  });
+
+  window.addEventListener('scroll',()=>{
+    if(formatMenu.classList.contains('show')) positionFormatMenu();
+  },true);
+
+  /* Image optimizer */
+
+  function randomSevenDigitName(){
+    let number;
+
+    do{
+      number = Math.floor(1000000 + Math.random()*9000000);
+    }while(usedNames.has(number));
+
+    usedNames.add(number);
+    return String(number);
+  }
+
+  const formatBytes = bytes => {
+    if(!Number.isFinite(bytes)) return '—';
+    if(bytes < 1024) return bytes+' بایت';
+    if(bytes < 1024*1024) return (bytes/1024).toFixed(1)+' کیلوبایت';
+    return (bytes/(1024*1024)).toFixed(2)+' مگابایت';
+  };
+
+  const revoke = url => {
+    if(url) URL.revokeObjectURL(url);
+  };
+
+  function setStatus(message,warning=false,loading=false){
+    const status = $('status');
+    status.className = 'status'+(warning?' warning':'');
+    status.replaceChildren();
+
+    if(loading){
+      const spinner = document.createElement('span');
+      spinner.className = 'spinner';
+      status.appendChild(spinner);
+    }else{
+      const icon = document.createElementNS('http://www.w3.org/2000/svg','svg');
+      icon.setAttribute('viewBox','0 0 24 24');
+
+      const circle = document.createElementNS('http://www.w3.org/2000/svg','circle');
+      circle.setAttribute('cx','12');
+      circle.setAttribute('cy','12');
+      circle.setAttribute('r','9');
+      icon.appendChild(circle);
+
+      const path = document.createElementNS('http://www.w3.org/2000/svg','path');
+      path.setAttribute('d','M12 11v5m0-8h.01');
+      icon.appendChild(path);
+
+      status.appendChild(icon);
+    }
+
+    const span = document.createElement('span');
+    span.textContent = message;
+    status.appendChild(span);
+  }
+
+  function updateSlider(){
+    const min = Number(quality.min);
+    const max = Number(quality.max);
+    const val = Number(quality.value);
+    const progress = ((val-min)/(max-min))*100;
+
+    quality.style.setProperty('--progress',progress+'%');
+    $('qualityValue').textContent = val+'٪';
+  }
+
+  function clearOutput(){
+    outputBlob = null;
+    revoke(outputURL);
+    outputURL = null;
+    $('download').disabled = true;
+  }
+
+  async function decodeImage(file){
+    if('createImageBitmap' in window){
+      const bitmap = await createImageBitmap(file);
+
+      return {
+        image:bitmap,
+        width:bitmap.width,
+        height:bitmap.height,
+        release:()=>bitmap.close()
+      };
+    }
+
+    const url = URL.createObjectURL(file);
+
+    try{
+      const image = await new Promise((resolve,reject)=>{
+        const img = new Image();
+        img.onload = ()=>resolve(img);
+        img.onerror = ()=>reject(new Error('مرورگر نمی‌تواند این تصویر را بخواند.'));
+        img.src = url;
+      });
+
+      return {
+        image,
+        width:image.naturalWidth,
+        height:image.naturalHeight,
+        release:()=>URL.revokeObjectURL(url)
+      };
+    }catch(error){
+      URL.revokeObjectURL(url);
+      throw error;
+    }
+  }
+
+  function canvasToBlob(canvas,type,q){
+    return new Promise((resolve,reject)=>{
+      canvas.toBlob(blob=>{
+        if(blob) resolve(blob);
+        else reject(new Error('ساخت فایل خروجی ناموفق بود.'));
+      },type,q);
+    });
+  }
+
+  function schedulePreview(){
+    updateSlider();
+    if(!originalFile) return;
+
+    previewPending = true;
+    clearOutput();
+    clearTimeout(previewTimer);
+
+    setStatus('تنظیمات تغییر کرد؛ پیش‌نمایش در حال آماده‌سازی است.',false,true);
+
+    previewTimer = setTimeout(()=>runPreview(),550);
+  }
+
+  async function runPreview(){
+    if(!originalFile || destroyed) return;
+
+    if(renderBusy){
+      previewPending = true;
+      return;
+    }
+
+    renderBusy = true;
+    previewPending = false;
+
+    const currentId = ++renderId;
+    let decoded = null;
+
+    try{
+      const file = originalFile;
+      const selectedQuality = Number(quality.value)/100;
+      const requestedType = selectedFormat;
+
+      decoded = await decodeImage(file);
+
+      if(currentId !== renderId || destroyed) return;
+
+      const width = decoded.width;
+      const height = decoded.height;
+
+      const canvas = document.createElement('canvas');
+      canvas.width = width;
+      canvas.height = height;
+
+      const ctx = canvas.getContext('2d',{alpha:true});
+      if(!ctx) throw new Error('امکان پردازش تصویر فراهم نشد.');
+
+      if(requestedType === 'image/jpeg'){
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0,0,width,height);
+      }
+
+      ctx.drawImage(decoded.image,0,0);
+      decoded.release();
+      decoded = null;
+
+      const blob = await canvasToBlob(canvas,requestedType,selectedQuality);
+
+      if(currentId !== renderId || destroyed) return;
+
+      let finalBlob = blob;
+      let actualType = blob.type || requestedType;
+      let usedOriginal = false;
+
+      if(blob.size >= file.size){
+        finalBlob = file;
+        actualType = file.type || requestedType;
+        usedOriginal = true;
+      }
+
+      const extension =
+        actualType === 'image/png' ? 'png' :
+        actualType === 'image/jpeg' ? 'jpg' :
+        actualType === 'image/webp' ? 'webp' : 'img';
+
+      outputName = randomSevenDigitName()+'.'+extension;
+
+      clearOutput();
+      outputBlob = finalBlob;
+      outputURL = URL.createObjectURL(finalBlob);
+
+      $('afterPreview').src = outputURL;
+      $('beforeSize').textContent = formatBytes(file.size);
+      $('afterSize').textContent = formatBytes(finalBlob.size);
+
+      const difference = file.size-finalBlob.size;
+      const percent = file.size ? difference/file.size*100 : 0;
+
+      $('saved').textContent = difference > 0 ? percent.toFixed(1)+'٪' : '۰٪';
+
+      const dimensions = width+' × '+height;
+      $('beforeDimensions').textContent = dimensions;
+      $('afterDimensions').textContent = dimensions;
+
+      $('resultNote').textContent = usedOriginal
+        ? 'خروجی از فایل اصلی کوچک‌تر نشد؛ برای جلوگیری از افزایش حجم، نسخه اصلی حفظ شد.'
+        : 'پیش‌نمایش با کیفیت '+Math.round(selectedQuality*100)+'٪ ساخته شد. ابعاد تصویر حفظ شده‌اند.';
+
+      $('download').disabled = false;
+
+      setStatus(
+        usedOriginal
+          ? 'نسخه اصلی حفظ شد؛ خروجی کوچک‌تری ساخته نشد.'
+          : 'پیش‌نمایش به‌روزرسانی شد. خروجی آماده دانلود است.'
+      );
+
+    }catch(error){
+      if(currentId === renderId){
+        clearOutput();
+        $('afterPreview').removeAttribute('src');
+        setStatus(error.message || 'خطا در پردازش تصویر.',true);
+      }
+    }finally{
+      if(decoded){
+        decoded.release();
+        decoded = null;
+      }
+
+      renderBusy = false;
+
+      if(previewPending && !destroyed){
+        clearTimeout(previewTimer);
+        previewTimer = setTimeout(runPreview,120);
+      }
+    }
+  }
+
+  async function loadFile(file){
+    if(!file) return;
+
+    if(!file.type.startsWith('image/')){
+      setStatus('لطفاً یک فایل تصویری انتخاب کن.',true);
+      return;
+    }
+
+    clearTimeout(previewTimer);
+    renderId++;
+    previewPending = false;
+    clearOutput();
+
+    originalFile = file;
+    revoke(originalURL);
+    originalURL = null;
+
+    $('result').classList.add('show');
+    $('fileInfoText').textContent = file.name+' · '+formatBytes(file.size);
+    $('fileInfo').classList.add('show');
+
+    $('beforePreview').removeAttribute('src');
+    $('afterPreview').removeAttribute('src');
+
+    $('beforeSize').textContent = formatBytes(file.size);
+    $('afterSize').textContent = 'در انتظار…';
+    $('saved').textContent = '—';
+    $('beforeDimensions').textContent = 'در حال خواندن…';
+    $('afterDimensions').textContent = '—';
+
+    $('compress').disabled = false;
+
+    originalURL = URL.createObjectURL(file);
+    $('beforePreview').src = originalURL;
+
+    setStatus('در حال بررسی تصویر انتخاب‌شده…',false,true);
+    schedulePreview();
+  }
+
+  fileInput.addEventListener('change',e=>{
+    loadFile(e.target.files[0]);
+  });
+
+  quality.addEventListener('input',schedulePreview);
+
+  ['dragenter','dragover'].forEach(event=>{
+    drop.addEventListener(event,e=>{
+      e.preventDefault();
+      drop.classList.add('drag');
+    });
+  });
+
+  ['dragleave','drop'].forEach(event=>{
+    drop.addEventListener(event,e=>{
+      e.preventDefault();
+      drop.classList.remove('drag');
+    });
+  });
+
+  drop.addEventListener('drop',e=>{
+    const file = [...e.dataTransfer.files].find(item=>item.type.startsWith('image/'));
+
+    if(file) loadFile(file);
+    else setStatus('لطفاً یک فایل تصویری انتخاب کن.',true);
+  });
+
+  $('compress').addEventListener('click',()=>{
+    if(!originalFile) return;
+    schedulePreview();
+  });
+
+  $('download').addEventListener('click',()=>{
+    if(!outputBlob || !outputURL) return;
+
+    const link = document.createElement('a');
+    link.href = outputURL;
+    link.download = outputName;
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+  });
+
+  $('reset').addEventListener('click',()=>{
+    clearTimeout(previewTimer);
+    renderId++;
+    previewPending = false;
+    originalFile = null;
+
+    clearOutput();
+    revoke(originalURL);
+    originalURL = null;
+
+    $('fileInfo').classList.remove('show');
+    $('result').classList.remove('show');
+    $('compress').disabled = true;
+
+    $('beforePreview').removeAttribute('src');
+    $('afterPreview').removeAttribute('src');
+
+    $('beforeSize').textContent = '—';
+    $('afterSize').textContent = '—';
+    $('saved').textContent = '—';
+    $('beforeDimensions').textContent = '';
+    $('afterDimensions').textContent = '';
+    $('fileInfoText').textContent = '';
+
+    fileInput.value = '';
+    closeFormatMenu();
+
+    setStatus('ابتدا یک تصویر انتخاب کن.');
+  });
+
+  window.addEventListener('beforeunload',()=>{
+    destroyed = true;
+    clearTimeout(previewTimer);
+    revoke(originalURL);
+    revoke(outputURL);
+  });
+
+  updateSlider();
+})();
+</script>
+
+</body>
+</html>
