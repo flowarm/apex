@@ -794,6 +794,28 @@ a:focus:not(:focus-visible),
 button:focus:not(:focus-visible) {
   outline: none;
 }
+/* حذف هاله آبی هنگام لمس */
+*,
+*::before,
+*::after {
+  -webkit-tap-highlight-color: transparent !important;
+  tap-highlight-color: transparent !important;
+}
+
+/* حذف افکت پیش‌فرض لمس دکمه‌ها */
+button,
+a,
+[role="button"] {
+  outline: none;
+  -webkit-tap-highlight-color: transparent !important;
+}
+
+/* حفظ فوکوس برای کاربران کیبورد */
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid #65d9bd;
+  outline-offset: 4px;
+}
   </style>
 </head>
 
