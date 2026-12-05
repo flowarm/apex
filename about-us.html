@@ -774,6 +774,26 @@
         background: rgba(19,29,26,.94);
       }
     }
+/* Remove mobile tap highlight */
+
+html,
+body,
+a,
+button,
+input,
+textarea,
+select,
+label,
+[role="button"] {
+  -webkit-tap-highlight-color: rgba(0, 0, 0, 0) !important;
+  -webkit-touch-callout: none;
+}
+
+/* Remove default focus outline */
+a:focus:not(:focus-visible),
+button:focus:not(:focus-visible) {
+  outline: none;
+}
   </style>
 </head>
 
