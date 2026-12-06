@@ -1,0 +1,1565 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#efe9dd">
+
+<title>Apex Calculator | ماشین حساب اپکس</title>
+
+<!-- Favicon -->
+<link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png">
+<link rel="icon" type="image/x-icon" href="./favicon.ico">
+<link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="./android-chrome-192x192.png">
+<link rel="icon" type="image/png" sizes="512x512" href="./android-chrome-512x512.png">
+<link rel="icon" type="image/png" sizes="512x512" href="./logo.png">
+<link rel="icon" type="image/png" href="https://uploadkon.ir/uploads/b44706_26logo.png">
+
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Estedad:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<!-- SEO -->
+<meta name="description" content="ماشین حساب Apex؛ ابزاری سریع با طراحی شیشه‌ای و قابلیت محاسبات اعشاری، توان و رادیکال.">
+<meta name="keywords" content="Apex, Apex Calculator, ماشین حساب اپکس, ماشین حساب آنلاین, رادیکال, توان, محاسبات اعشاری">
+<meta name="author" content="Apex">
+<meta name="publisher" content="Apex">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="language" content="Persian">
+<link rel="canonical" href="https://flowarm.github.io/apex/calculator.html">
+
+<style>
+:root {
+  --bg:#efe9dd;
+  --cream:#faf6ec;
+  --ink:#403328;
+  --muted:#9c8c77;
+  --gold:#b89356;
+  --gold-dark:#88683b;
+  --line:rgba(130,100,60,.13);
+}
+
+* {
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  -webkit-tap-highlight-color:transparent;
+}
+
+html,body {
+  width:100%;
+  height:100%;
+  overflow:hidden;
+}
+
+body {
+  font-family:Estedad,Tahoma,sans-serif;
+  color:var(--ink);
+  background:
+    radial-gradient(ellipse at 10% 5%,#ead8b9 0%,transparent 48%),
+    radial-gradient(ellipse at 95% 85%,#e5d7bd 0%,transparent 50%),
+    linear-gradient(145deg,#f8f2e7,#eae2d3);
+  -webkit-font-smoothing:antialiased;
+}
+
+button {font-family:inherit}
+
+/* APP */
+
+.app {
+  width:100%;
+  max-width:470px;
+  height:100dvh;
+  min-height:0;
+  margin:auto;
+  padding:12px 19px 10px;
+  display:flex;
+  flex-direction:column;
+}
+
+/* HEADER */
+
+.header {
+  flex:0 0 48px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+
+.brand {
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+
+.logo {
+  width:37px;
+  height:37px;
+  border-radius:13px;
+  display:grid;
+  place-items:center;
+  color:var(--gold-dark);
+  background:linear-gradient(145deg,#fff,#eee2ca);
+  border:1px solid white;
+  box-shadow:0 3px 9px rgba(120,95,60,.09);
+}
+
+.logo svg {width:21px}
+
+.brand-title {
+  font-size:16px;
+  font-weight:900;
+}
+
+.brand-title span {color:var(--gold)}
+
+.brand-sub {
+  font-size:9px;
+  color:var(--muted);
+  margin-top:-3px;
+}
+
+.header-btn {
+  width:39px;
+  height:39px;
+  border-radius:13px;
+  border:1px solid white;
+  display:grid;
+  place-items:center;
+  background:rgba(255,255,255,.55);
+  color:var(--gold-dark);
+  cursor:pointer;
+}
+
+.header-btn svg {width:19px}
+
+/* DISPLAY */
+
+.display-card {
+  flex:1 1 0;
+  min-height:115px;
+  max-height:245px;
+  margin-top:15px;
+  padding:20px 21px;
+  border-radius:27px;
+  border:1px solid rgba(255,255,255,.95);
+  background:linear-gradient(145deg,rgba(255,255,255,.92),rgba(250,245,232,.83));
+  box-shadow:
+    0 9px 22px rgba(120,95,60,.09),
+    inset 0 1px 0 white;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  overflow:hidden;
+}
+
+.display-top {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+.display-label {
+  display:flex;
+  align-items:center;
+  gap:7px;
+  font-size:11px;
+  font-weight:700;
+  color:var(--gold-dark);
+}
+
+.display-label::before {
+  content:"";
+  width:7px;
+  height:7px;
+  border-radius:50%;
+  background:var(--gold);
+}
+
+.display-mode {
+  font-size:10px;
+  color:var(--muted);
+}
+
+.display-bottom {min-width:0}
+
+.expression {
+  direction:ltr;
+  text-align:right;
+  font-size:clamp(17px,4vw,20px);
+  color:var(--muted);
+  min-height:32px;
+  overflow-x:auto;
+  white-space:nowrap;
+  scrollbar-width:none;
+  display:block;
+}
+
+.expression::-webkit-scrollbar,
+.result::-webkit-scrollbar {display:none}
+
+.expression sup {
+  display:inline-block;
+  vertical-align:super;
+  position:relative;
+  top:-.12em;
+  font-size:.62em;
+  line-height:0;
+  font-weight:700;
+  color:var(--gold-dark);
+  padding:0 1px;
+  animation:powerIn .18s ease-out;
+}
+
+@keyframes powerIn {
+  from {
+    opacity:0;
+    transform:translateY(5px) scale(.8);
+  }
+  to {
+    opacity:1;
+    transform:translateY(0) scale(1);
+  }
+}
+
+.expression .digit {
+  display:inline-block;
+  animation:numberIn .14s ease-out both;
+}
+
+@keyframes numberIn {
+  from {
+    opacity:0;
+    transform:translateY(4px);
+  }
+  to {
+    opacity:1;
+    transform:translateY(0);
+  }
+}
+
+.result {
+  direction:ltr;
+  text-align:right;
+  font-size:clamp(48px,12vw,66px);
+  font-weight:500;
+  line-height:1.25;
+  white-space:nowrap;
+  overflow-x:auto;
+  scrollbar-width:none;
+}
+
+.result.hidden {opacity:0}
+
+.result.animate {
+  animation:answerIn .25s cubic-bezier(.2,.8,.2,1);
+}
+
+@keyframes answerIn {
+  0% {
+    opacity:0;
+    transform:translateY(10px) scale(.94);
+  }
+  70% {
+    opacity:1;
+    transform:translateY(-2px) scale(1.015);
+  }
+  100% {
+    opacity:1;
+    transform:translateY(0) scale(1);
+  }
+}
+
+.result.error {
+  color:#b76d56;
+  font-size:32px;
+}
+
+/* TOOLS */
+
+.tools {
+  flex:0 0 48px;
+  display:flex;
+  align-items:center;
+  justify-content:space-around;
+  gap:5px;
+  padding:0 3px;
+}
+
+.tool {
+  min-width:35px;
+  height:36px;
+  display:grid;
+  place-items:center;
+  border:0;
+  background:transparent;
+  color:var(--muted);
+  font-size:17px;
+  cursor:pointer;
+  touch-action:none;
+  user-select:none;
+}
+
+.tool svg {width:21px;height:21px}
+
+.tool:active {
+  color:var(--gold-dark);
+  transform:scale(.88);
+}
+
+/* KEYPAD */
+
+.keypad-card {
+  flex:0 0 auto;
+  min-height:0;
+  padding:11px;
+  border-radius:29px;
+  border:1px solid rgba(255,255,255,.95);
+  background:linear-gradient(145deg,rgba(255,255,255,.83),rgba(247,239,222,.70));
+  box-shadow:
+    0 9px 23px rgba(120,95,60,.09),
+    inset 0 1px 0 white;
+}
+
+.keypad {
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  grid-template-rows:repeat(5,clamp(48px,9.5vh,75px));
+  gap:clamp(6px,1.3vh,11px);
+  direction:ltr;
+}
+
+.key {
+  width:100%;
+  height:100%;
+  min-width:0;
+  min-height:0;
+  border-radius:50%;
+  border:1px solid rgba(255,255,255,.96);
+  font-size:clamp(22px,6vw,29px);
+  font-weight:500;
+  color:var(--ink);
+  background:linear-gradient(145deg,#fffefa,#f1eada);
+  box-shadow:
+    0 3px 7px rgba(120,95,60,.08),
+    inset 0 1px 0 white;
+  cursor:pointer;
+  user-select:none;
+  touch-action:none;
+  position:relative;
+  overflow:hidden;
+  transition:transform .09s ease,box-shadow .09s ease;
+}
+
+.key:active {
+  transform:scale(.92);
+  box-shadow:inset 0 2px 5px rgba(130,100,60,.13);
+}
+
+.key.utility {
+  color:var(--gold-dark);
+  background:linear-gradient(145deg,#e9ddc4,#d8c6a3);
+  font-size:clamp(19px,5vw,24px);
+  font-weight:700;
+}
+
+.key.operator {
+  color:white;
+  background:linear-gradient(145deg,#d9bd89,#b18a4d);
+  border-color:rgba(255,255,255,.9);
+  font-size:clamp(27px,7vw,34px);
+  box-shadow:
+    0 4px 10px rgba(138,107,58,.15),
+    inset 0 1px 0 rgba(255,255,255,.6);
+}
+
+.key.zero {
+  grid-column:span 2;
+  border-radius:50px;
+  text-align:left;
+  padding-left:27px;
+}
+
+/* HISTORY */
+
+.overlay {
+  position:fixed;
+  inset:0;
+  z-index:5;
+  background:rgba(70,50,30,.20);
+  opacity:0;
+  visibility:hidden;
+  transition:opacity .18s;
+}
+
+.overlay.active {
+  opacity:1;
+  visibility:visible;
+}
+
+.history-panel {
+  position:fixed;
+  z-index:6;
+  bottom:0;
+  left:0;
+  right:0;
+  max-width:470px;
+  margin:auto;
+  max-height:70dvh;
+  padding:13px 22px 25px;
+  border-radius:27px 27px 0 0;
+  border:1px solid white;
+  border-bottom:0;
+  background:linear-gradient(145deg,#fffdf8,#eee5d5);
+  box-shadow:0 -8px 25px rgba(120,95,60,.12);
+  transform:translateY(105%);
+  transition:transform .23s ease;
+}
+
+.history-panel.active {transform:translateY(0)}
+
+.handle {
+  width:38px;
+  height:4px;
+  border-radius:10px;
+  background:rgba(138,107,58,.25);
+  margin:0 auto 20px;
+}
+
+.history-head {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:15px;
+}
+
+.history-head h3 {
+  font-size:15px;
+  font-weight:800;
+}
+
+.clear-history {
+  border:0;
+  background:transparent;
+  color:var(--gold-dark);
+  font-size:12px;
+  cursor:pointer;
+}
+
+.history-list {
+  overflow-y:auto;
+  max-height:45dvh;
+}
+
+.history-item {
+  padding:12px 0;
+  border-bottom:1px solid var(--line);
+  direction:ltr;
+  text-align:right;
+  cursor:pointer;
+}
+
+.history-expression {
+  color:var(--muted);
+  font-size:13px;
+}
+
+.history-result {
+  color:var(--gold-dark);
+  font-size:20px;
+  margin-top:3px;
+}
+
+.empty-history {
+  text-align:center;
+  padding:30px 0;
+  color:var(--muted);
+  font-size:13px;
+}
+
+/* FOOTER */
+
+.footer {
+  flex:0 0 27px;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  font-size:9px;
+  letter-spacing:.8px;
+  color:rgba(138,107,58,.58);
+}
+
+/* RESPONSIVE */
+
+@media(max-height:650px) {
+  .app {
+    padding-top:5px;
+    padding-bottom:4px;
+  }
+
+  .header {flex-basis:39px}
+
+  .logo,.header-btn {
+    width:33px;
+    height:33px;
+  }
+
+  .display-card {
+    margin-top:7px;
+    padding:12px 17px;
+  }
+
+  .tools {flex-basis:36px}
+
+  .keypad-card {padding:7px}
+
+  .keypad {
+    grid-template-rows:repeat(5,clamp(40px,10.5vh,58px));
+    gap:6px;
+  }
+
+  .footer {flex-basis:20px}
+}
+
+@media(max-width:350px) {
+  .app {
+    padding-left:11px;
+    padding-right:11px;
+  }
+
+  .keypad-card {padding:8px}
+  .keypad {gap:6px}
+  .key.zero {padding-left:20px}
+}
+
+@media(prefers-reduced-motion:reduce) {
+  *,*::before,*::after {
+    animation:none!important;
+    transition:none!important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<main class="app">
+
+<header class="header">
+
+  <div class="brand">
+    <div class="logo">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+        <path d="M12 2.8 20 7v10l-8 4.2L4 17V7l8-4.2Z"/>
+        <path d="m8 12 2.5 2.5L16 9"/>
+      </svg>
+    </div>
+
+    <div>
+      <div class="brand-title">APEX <span>CALC</span></div>
+      <div class="brand-sub">Smart tools · Simple ideas</div>
+    </div>
+  </div>
+
+  <button class="header-btn" id="historyBtn" aria-label="تاریخچه">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+      <path d="M3 12a9 9 0 1 0 2.5-6.2L3 8"/>
+      <path d="M3 3v5h5"/>
+      <path d="M12 7v5l3 2"/>
+    </svg>
+  </button>
+
+</header>
+
+<section class="display-card">
+
+  <div class="display-top">
+    <div class="display-label">ماشین حساب هوشمند</div>
+    <div class="display-mode">STANDARD</div>
+  </div>
+
+  <div class="display-bottom">
+    <div class="expression" id="expression"></div>
+    <div class="result visible" id="result">0</div>
+  </div>
+
+</section>
+
+<div class="tools">
+
+  <button class="tool" data-action="backspace" aria-label="حذف">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+      <path d="M9 5H21V19H9L2 12L9 5Z"/>
+      <path d="m12 9 6 6m0-6-6 6"/>
+    </svg>
+  </button>
+
+  <button class="tool" id="historyTool" aria-label="تاریخچه">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+      <path d="M3 12a9 9 0 1 0 2.5-6.2L3 8"/>
+      <path d="M3 3v5h5"/>
+      <path d="M12 7v5l3 2"/>
+    </svg>
+  </button>
+
+  <button class="tool" data-action="parenthesis" aria-label="پرانتز">()</button>
+  <button class="tool" data-action="sqrt" aria-label="رادیکال">√</button>
+  <button class="tool" data-action="power" aria-label="توان">xʸ</button>
+
+</div>
+
+<section class="keypad-card">
+
+  <div class="keypad">
+
+    <button class="key utility" data-action="clear">C</button>
+    <button class="key utility" data-action="sign">+/−</button>
+    <button class="key utility" data-action="percent">%</button>
+    <button class="key operator" data-value="/">÷</button>
+
+    <button class="key" data-value="7">7</button>
+    <button class="key" data-value="8">8</button>
+    <button class="key" data-value="9">9</button>
+    <button class="key operator" data-value="*">×</button>
+
+    <button class="key" data-value="4">4</button>
+    <button class="key" data-value="5">5</button>
+    <button class="key" data-value="6">6</button>
+    <button class="key operator" data-value="-">−</button>
+
+    <button class="key" data-value="1">1</button>
+    <button class="key" data-value="2">2</button>
+    <button class="key" data-value="3">3</button>
+    <button class="key operator" data-value="+">+</button>
+
+    <button class="key zero" data-value="0">0</button>
+    <button class="key" data-value=".">,</button>
+    <button class="key operator" data-action="equals">=</button>
+
+  </div>
+
+</section>
+
+<footer class="footer">
+APEX ECOSYSTEM · DESIGNED FOR SIMPLICITY
+</footer>
+
+</main>
+
+<div class="overlay" id="overlay"></div>
+
+<section class="history-panel" id="historyPanel">
+
+  <div class="handle"></div>
+
+  <div class="history-head">
+    <h3>تاریخچه محاسبات</h3>
+    <button class="clear-history" id="clearHistory">پاک کردن تاریخچه</button>
+  </div>
+
+  <div class="history-list" id="historyList"></div>
+
+</section>
+
+<script>
+const $ = id => document.getElementById(id);
+
+const expressionEl = $('expression');
+const resultEl = $('result');
+const historyPanel = $('historyPanel');
+const overlay = $('overlay');
+const historyList = $('historyList');
+
+let expression = '';
+let justCalculated = false;
+let hasResult = true;
+let history = [];
+
+function formatNumber(number) {
+
+  if (!Number.isFinite(number)) {
+    throw Error('Invalid result');
+  }
+
+  if (Object.is(number,-0)) number = 0;
+
+  return Number(number.toPrecision(11)).toString();
+}
+
+function displayNumber(value) {
+  return String(value).replace(/\./g,',');
+}
+
+/* MATHEMATICAL PARSER */
+
+function calculate(input) {
+
+  const tokens = input.match(/sqrt|\d*\.?\d+|[()+*/^ -]/g);
+
+  if (!tokens || tokens.join('') !== input) {
+    throw Error('Invalid expression');
+  }
+
+  let pos = 0;
+
+  function parseExpression() {
+
+    let value = parseTerm();
+
+    while (
+      tokens[pos] === '+' ||
+      tokens[pos] === '-'
+    ) {
+
+      const op = tokens[pos++];
+      const right = parseTerm();
+
+      value = op === '+'
+        ? value + right
+        : value - right;
+    }
+
+    return value;
+  }
+
+  function parseTerm() {
+
+    let value = parseUnary();
+
+    while (
+      tokens[pos] === '*' ||
+      tokens[pos] === '/'
+    ) {
+
+      const op = tokens[pos++];
+      const right = parseUnary();
+
+      if (op === '/' && right === 0) {
+        throw Error('Division by zero');
+      }
+
+      value = op === '*'
+        ? value * right
+        : value / right;
+    }
+
+    return value;
+  }
+
+  function parseUnary() {
+
+    if (tokens[pos] === '+') {
+      pos++;
+      return parseUnary();
+    }
+
+    if (tokens[pos] === '-') {
+      pos++;
+      return -parseUnary();
+    }
+
+    return parsePower();
+  }
+
+  function parsePower() {
+
+    const base = parsePrimary();
+
+    if (tokens[pos] === '^') {
+
+      pos++;
+
+      const exponent = parseUnary();
+
+      const value = Math.pow(base,exponent);
+
+      if (!Number.isFinite(value)) {
+        throw Error('Invalid power');
+      }
+
+      return value;
+    }
+
+    return base;
+  }
+
+  function parsePrimary() {
+
+    const token = tokens[pos];
+
+    if (token === 'sqrt') {
+
+      pos++;
+
+      if (tokens[pos] !== '(') {
+        throw Error('Invalid square root');
+      }
+
+      pos++;
+
+      const value = parseExpression();
+
+      if (tokens[pos] !== ')') {
+        throw Error('Parenthesis error');
+      }
+
+      pos++;
+
+      if (value < 0) {
+        throw Error('Invalid square root');
+      }
+
+      return Math.sqrt(value);
+    }
+
+    if (token === '(') {
+
+      pos++;
+
+      const value = parseExpression();
+
+      if (tokens[pos] !== ')') {
+        throw Error('Parenthesis error');
+      }
+
+      pos++;
+
+      return value;
+    }
+
+    if (token && /^\d*\.?\d+$/.test(token)) {
+      pos++;
+      return Number(token);
+    }
+
+    throw Error('Invalid');
+  }
+
+  const result = parseExpression();
+
+  if (
+    pos !== tokens.length ||
+    !Number.isFinite(result)
+  ) {
+    throw Error('Invalid expression');
+  }
+
+  return result;
+}
+
+/* DISPLAY */
+
+function render() {
+
+  expressionEl.replaceChildren();
+
+  const fragment = document.createDocumentFragment();
+
+  let i = 0;
+
+  while (i < expression.length) {
+
+    if (expression.startsWith('sqrt',i)) {
+
+      const root = document.createElement('span');
+      root.textContent = '√';
+
+      fragment.appendChild(root);
+
+      i += 4;
+      continue;
+    }
+
+    if (expression[i] === '^') {
+
+      i++;
+
+      let start = i;
+
+      if (expression[i] === '-') i++;
+
+      if (expression[i] === '(') {
+
+        let depth = 0;
+
+        do {
+
+          if (expression[i] === '(') depth++;
+          if (expression[i] === ')') depth--;
+
+          i++;
+
+        } while (i < expression.length && depth > 0);
+
+      } else {
+
+        while (
+          i < expression.length &&
+          /[0-9.]/.test(expression[i])
+        ) {
+          i++;
+        }
+      }
+
+      const exponent = expression.slice(start,i);
+
+      if (exponent) {
+
+        const sup = document.createElement('sup');
+
+        sup.textContent = exponent.replace(/\./g,',');
+
+        fragment.appendChild(sup);
+
+      } else {
+
+        const symbol = document.createElement('span');
+        symbol.textContent = '^';
+
+        fragment.appendChild(symbol);
+      }
+
+      continue;
+    }
+
+    let char = expression[i];
+
+    if (char === '*') char = ' × ';
+    else if (char === '/') char = ' ÷ ';
+    else if (char === '+') char = ' + ';
+    else if (char === '-') char = ' − ';
+    else if (char === '.') char = ',';
+
+    const span = document.createElement('span');
+
+    span.textContent = char;
+
+    if (i === expression.length - 1) {
+      span.className = 'digit';
+    }
+
+    fragment.appendChild(span);
+
+    i++;
+  }
+
+  expressionEl.appendChild(fragment);
+
+  resultEl.classList.remove('error');
+
+  if (!expression) {
+
+    resultEl.textContent = '0';
+    resultEl.className = 'result visible';
+
+  } else if (!hasResult) {
+
+    resultEl.textContent = '';
+    resultEl.className = 'result hidden';
+  }
+}
+
+function showResult(value) {
+
+  resultEl.textContent = displayNumber(value);
+  resultEl.className = 'result visible animate';
+
+  hasResult = true;
+}
+
+function hideResult() {
+
+  hasResult = false;
+
+  resultEl.textContent = '';
+  resultEl.className = 'result hidden';
+}
+
+/* RADICAL AUTO-CLOSING */
+
+function closeSimpleRadical() {
+
+  const stack = [];
+
+  for (let i = 0; i < expression.length; i++) {
+
+    if (expression[i] === '(') {
+
+      const isRadical =
+        expression.slice(Math.max(0,i-4),i) === 'sqrt';
+
+      stack.push({
+        isRadical
+      });
+    }
+
+    else if (expression[i] === ')') {
+
+      stack.pop();
+    }
+  }
+
+  if (!stack.length) return;
+
+  const lastOpen = stack[stack.length - 1];
+
+  // فقط وقتی پرانتز باز متعلق به رادیکال باشد
+  // و عبارت داخل آن کامل شده باشد، آن را ببند.
+  if (
+    lastOpen.isRadical &&
+    /[0-9)]$/.test(expression)
+  ) {
+    expression += ')';
+  }
+}
+
+/* INPUT */
+
+function addValue(value) {
+
+  if (justCalculated) {
+
+    if (/[0-9.]/.test(value)) {
+      expression = '';
+    }
+
+    justCalculated = false;
+  }
+
+  // بستن خودکار رادیکال ساده قبل از عملگر
+  if (['+','-','*','/'].includes(value)) {
+    closeSimpleRadical();
+  }
+
+  if (/[0-9.]/.test(value)) {
+
+    const last = expression.split(/[+\-*/^()]/).pop();
+
+    if (value === '.' && last.includes('.')) return;
+
+    if (last === '0' && value !== '.') {
+      expression = expression.slice(0,-1);
+    }
+
+    if (expression.endsWith(')')) {
+      expression += '*';
+    }
+  }
+
+  if (/[+*/^]/.test(value)) {
+
+    if (!expression) return;
+
+    if (/[+*/^]$/.test(expression)) {
+      expression = expression.slice(0,-1);
+    }
+
+    if (expression.endsWith('(')) return;
+  }
+
+  if (value === '-') {
+
+    if (!expression) {
+      expression = '-';
+      hideResult();
+      render();
+      return;
+    }
+
+    if (/[+\-*/^]$/.test(expression)) {
+
+      if (expression.endsWith('-')) return;
+
+    }
+  }
+
+  if (value === '(') {
+
+    if (/[0-9)]$/.test(expression)) {
+      expression += '*';
+    }
+  }
+
+  if (value === ')') {
+
+    const opens = (expression.match(/\(/g) || []).length;
+    const closes = (expression.match(/\)/g) || []).length;
+
+    if (
+      opens <= closes ||
+      !/[0-9)]$/.test(expression)
+    ) return;
+  }
+
+  expression += value;
+
+  hideResult();
+  render();
+}
+
+/* CLEAR */
+
+function clearAll() {
+
+  expression = '';
+  justCalculated = false;
+  hasResult = true;
+
+  resultEl.textContent = '0';
+  resultEl.className = 'result visible';
+
+  render();
+}
+
+/* DELETE */
+
+/* DELETE — SMART BACKSPACE */
+
+function backspace() {
+  
+  // اگر محاسبه انجام شده، از خود جواب شروع کن
+  if (justCalculated) {
+    
+    // تبدیل نتیجه نمایش‌داده‌شده به عبارت قابل ویرایش
+    expression = resultEl.textContent.replace(/,/g, '.');
+    
+    // خروج از حالت محاسبه‌شده
+    justCalculated = false;
+  }
+  
+  // حذف آخرین کاراکتر از جواب یا عبارت
+  expression = expression.slice(0, -1);
+  
+  if (expression) {
+    
+    hideResult();
+    
+  } else {
+    
+    hasResult = true;
+    
+    resultEl.textContent = '0';
+    resultEl.className = 'result visible';
+    
+  }
+  
+  render();
+}
+
+/* SIGN */
+
+function changeSign() {
+
+  const match = expression.match(/(\d*\.?\d+)$/);
+
+  if (!match) return;
+
+  const start = match.index;
+  const previous = expression[start - 1];
+
+  if (
+    previous === '-' &&
+    (
+      start === 1 ||
+      /[+*/^(]/.test(expression[start - 2])
+    )
+  ) {
+
+    expression =
+      expression.slice(0,start - 1) +
+      expression.slice(start);
+
+  } else {
+
+    expression =
+      expression.slice(0,start) +
+      '-' +
+      expression.slice(start);
+  }
+
+  justCalculated = false;
+
+  hideResult();
+  render();
+}
+
+/* PERCENT */
+
+function percent() {
+
+  const match = expression.match(/(\d*\.?\d+)$/);
+
+  if (!match) return;
+
+  const value = Number(match[0]) / 100;
+
+  expression =
+    expression.slice(0,match.index) +
+    formatNumber(value);
+
+  justCalculated = false;
+
+  hideResult();
+  render();
+}
+
+/* PARENTHESES */
+
+function parenthesis() {
+
+  if (justCalculated) {
+    expression = '';
+    justCalculated = false;
+  }
+
+  const opens = (expression.match(/\(/g) || []).length;
+  const closes = (expression.match(/\)/g) || []).length;
+
+  if (
+    !expression ||
+    /[+\-*/^(]$/.test(expression)
+  ) {
+
+    expression += '(';
+
+  } else if (opens > closes) {
+
+    expression += ')';
+
+  } else {
+
+    expression += '*(';
+  }
+
+  hideResult();
+  render();
+}
+
+/* SQUARE ROOT */
+
+function squareRoot() {
+
+  if (justCalculated) {
+    expression = 'sqrt(' + expression + ')';
+    justCalculated = false;
+  } else {
+
+    if (/[0-9)]$/.test(expression)) {
+      expression += '*';
+    }
+
+    expression += 'sqrt(';
+  }
+
+  hideResult();
+  render();
+}
+
+/* POWER */
+
+function power() {
+
+  if (justCalculated) {
+    justCalculated = false;
+  }
+
+  if (!expression || /[+\-*/^(]$/.test(expression)) return;
+
+  expression += '^';
+
+  hideResult();
+  render();
+}
+
+/* EQUALS */
+
+function equals() {
+
+  if (
+    !expression ||
+    /[+\-*/^.(]$/.test(expression)
+  ) return;
+
+  try {
+
+    let original = expression;
+
+    // بستن تمام پرانتزهای باز
+    const opens = (original.match(/\(/g) || []).length;
+    const closes = (original.match(/\)/g) || []).length;
+
+    if (opens > closes) {
+      original += ')'.repeat(opens - closes);
+    }
+
+    // نمایش پرانتزهای بسته‌شده
+    expression = original;
+    render();
+
+    // محاسبه
+    const value = calculate(original);
+    const formatted = formatNumber(value);
+
+    justCalculated = true;
+
+    showResult(formatted);
+
+    // ذخیره تاریخچه
+    history.unshift({
+      expression:original,
+      result:formatted
+    });
+
+    history = history.slice(0,40);
+
+    saveHistory();
+    renderHistory();
+
+  } catch {
+
+    resultEl.textContent = 'خطا';
+    resultEl.className = 'result visible error';
+
+    hasResult = true;
+  }
+}
+
+/* HISTORY */
+
+function saveHistory() {
+
+  try {
+
+    localStorage.setItem(
+      'apexCalcHistory',
+      JSON.stringify(history)
+    );
+
+  } catch {}
+}
+
+function loadHistory() {
+
+  try {
+
+    history = JSON.parse(
+      localStorage.getItem('apexCalcHistory') || '[]'
+    );
+
+    if (!Array.isArray(history)) {
+      history = [];
+    }
+
+  } catch {
+    history = [];
+  }
+}
+
+function renderHistory() {
+
+  historyList.replaceChildren();
+
+  if (!history.length) {
+
+    const empty = document.createElement('div');
+
+    empty.className = 'empty-history';
+    empty.textContent = 'هنوز محاسبه‌ای انجام نشده است.';
+
+    historyList.appendChild(empty);
+
+    return;
+  }
+
+  const fragment = document.createDocumentFragment();
+
+  history.forEach(item => {
+
+    const element = document.createElement('div');
+
+    element.className = 'history-item';
+
+    const exp = document.createElement('div');
+
+    exp.className = 'history-expression';
+
+    exp.textContent = item.expression
+      .replace(/sqrt/g,'√')
+      .replace(/\^/g,' ^ ')
+      .replace(/\./g,',');
+
+    const res = document.createElement('div');
+
+    res.className = 'history-result';
+
+    res.textContent = '= ' + displayNumber(item.result);
+
+    element.append(exp,res);
+
+    element.addEventListener('click',() => {
+
+      expression = item.result;
+
+      justCalculated = true;
+
+      showResult(item.result);
+
+      render();
+      closeHistory();
+    });
+
+    fragment.appendChild(element);
+  });
+
+  historyList.appendChild(fragment);
+}
+
+function openHistory() {
+
+  overlay.classList.add('active');
+  historyPanel.classList.add('active');
+}
+
+function closeHistory() {
+
+  overlay.classList.remove('active');
+  historyPanel.classList.remove('active');
+}
+
+/* FAST TOUCH EVENTS */
+
+function handleButton(button) {
+
+  if (!button) return;
+
+  const action = button.dataset.action;
+  const value = button.dataset.value;
+
+  if (value !== undefined) {
+
+    addValue(value);
+    return;
+  }
+
+  switch(action) {
+
+    case 'clear':
+      clearAll();
+      break;
+
+    case 'sign':
+      changeSign();
+      break;
+
+    case 'percent':
+      percent();
+      break;
+
+    case 'equals':
+      equals();
+      break;
+
+    case 'backspace':
+      backspace();
+      break;
+
+    case 'parenthesis':
+      parenthesis();
+      break;
+
+    case 'sqrt':
+      squareRoot();
+      break;
+
+    case 'power':
+      power();
+      break;
+  }
+}
+
+function bindFastButtons(container) {
+
+  container.addEventListener(
+    'pointerdown',
+    event => {
+
+      const button = event.target.closest('button');
+
+      if (!button || event.button !== 0) return;
+
+      event.preventDefault();
+
+      handleButton(button);
+
+    },
+    {passive:false}
+  );
+}
+
+bindFastButtons(document.querySelector('.keypad'));
+bindFastButtons(document.querySelector('.tools'));
+
+/* HISTORY EVENTS */
+
+$('historyBtn').addEventListener('click',openHistory);
+$('historyTool').addEventListener('click',openHistory);
+
+overlay.addEventListener('click',closeHistory);
+
+$('clearHistory').addEventListener('click',() => {
+
+  history = [];
+
+  saveHistory();
+  renderHistory();
+});
+
+/* KEYBOARD SUPPORT */
+
+document.addEventListener('keydown',event => {
+
+  const key = event.key;
+
+  if (/^[0-9.]$/.test(key)) {
+    addValue(key);
+  }
+
+  else if (['+','-','*','/','^'].includes(key)) {
+    addValue(key);
+  }
+
+  else if (key === 'Enter' || key === '=') {
+    event.preventDefault();
+    equals();
+  }
+
+  else if (key === 'Backspace') {
+    backspace();
+  }
+
+  else if (key === 'Escape') {
+    clearAll();
+  }
+
+  else if (key === '%') {
+    percent();
+  }
+
+  else if (key === '(' || key === ')') {
+    addValue(key);
+  }
+});
+
+/* INITIALIZE */
+
+loadHistory();
+renderHistory();
+render();
+
+</script>
+
+</body>
+</html>
