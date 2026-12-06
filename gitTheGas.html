@@ -1101,7 +1101,7 @@ h1 {
 
 </div>
 
-<audio id="audioPlayer" preload="metadata" src="song.mp3"></audio>
+<audio id="audioPlayer" preload="metadata" src="gitTheGas.mp3"></audio>
 
 <script>
 const $ = id => document.getElementById(id);
@@ -1729,7 +1729,7 @@ if (window.PointerEvent) {
     btn.addEventListener('touchcancel', finishHold, {passive: true});
     btn.addEventListener('mousedown', () => startHold(btn));
     btn.addEventListener('mouseup', finishHold);
-    btn.addEventListener('mouseleave', finishHold);
+    btn.addEventListener('mouselesongave', finishHold);
   });
 }
 
