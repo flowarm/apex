@@ -1,0 +1,1548 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#efe9dd">
+<title>حل مشکل بالا نیامدن فری فایر | Apex</title>
+
+<!-- Favicon -->
+<link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png">
+<link rel="icon" type="image/x-icon" href="./favicon.ico">
+<link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="./android-chrome-192x192.png">
+<link rel="icon" type="image/png" sizes="512x512" href="./android-chrome-512x512.png">
+<link rel="icon" type="image/png" sizes="512x512" href="./logo.png">
+<link rel="icon" type="image/png" href="https://uploadkon.ir/uploads/b44706_26logo.png">
+<link rel="icon" type="image/png" href="https://uploadkon.ir/uploads/c56906_26logo.png">
+
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Estedad:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<!-- SEO -->
+<meta name="description" content="چرا فری فایر بالا نمیاد؟ راهنمای بررسی خطاهای ورود، مشکلات اتصال و تجربه تست Apex برای ورود دوباره به بازی Free Fire.">
+<meta name="keywords" content="Apex, Free Fire, فری فایر بالا نمیاد, مشکل ورود فری فایر, ارور فری فایر, وصل نشدن فری فایر, حل مشکل فری فایر">
+<meta name="author" content="Apex">
+<meta name="publisher" content="Apex">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="language" content="Persian">
+<link rel="canonical" href="https://flowarm.github.io/apex/Fixing-FreeFire-issues.html">
+
+<style>
+:root{
+--bg:#efe9dd;
+--cream:#faf6ec;
+--gold:#b89356;
+--gold-light:#d3b77f;
+--brown:#3d3128;
+--soft:#796957;
+--glass:rgba(250,246,236,.58);
+--border:rgba(255,255,255,.8);
+--shadow:rgba(61,49,40,.10)
+}
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+-webkit-tap-highlight-color:transparent
+}
+
+html{scroll-behavior:smooth}
+
+body{
+font-family:'Estedad',sans-serif;
+background:
+radial-gradient(ellipse at 10% 5%,rgba(255,255,255,.8),transparent 40%),
+radial-gradient(ellipse at 95% 35%,rgba(184,147,86,.13),transparent 40%),
+linear-gradient(145deg,#efe9dd,#f7f1e5 50%,#e9dfcf);
+color:var(--brown);
+min-height:100vh;
+overflow-x:hidden;
+line-height:2
+}
+
+body::before,body::after{
+content:"";
+position:fixed;
+width:300px;
+height:300px;
+border-radius:50%;
+filter:blur(90px);
+pointer-events:none;
+z-index:-1
+}
+
+body::before{
+background:rgba(184,147,86,.12);
+top:10%;
+right:-170px
+}
+
+body::after{
+background:rgba(255,255,255,.7);
+bottom:5%;
+left:-170px
+}
+
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer}
+
+svg{
+width:20px;
+height:20px;
+stroke:currentColor;
+fill:none;
+stroke-width:1.8;
+stroke-linecap:round;
+stroke-linejoin:round;
+flex-shrink:0
+}
+
+/* Header */
+
+.header{
+width:min(1120px,calc(100% - 28px));
+margin:15px auto 0;
+padding:11px 15px;
+border:1px solid var(--border);
+border-radius:22px;
+background:rgba(250,246,236,.7);
+backdrop-filter:blur(22px);
+-webkit-backdrop-filter:blur(22px);
+box-shadow:0 8px 30px rgba(80,60,35,.07),inset 0 1px 0 white;
+display:flex;
+align-items:center;
+justify-content:space-between;
+position:relative;
+z-index:10
+}
+
+.logo{
+display:flex;
+align-items:center;
+gap:10px;
+font-weight:900;
+font-size:19px
+}
+
+.logo-mark{
+width:37px;
+height:37px;
+border-radius:13px;
+background:linear-gradient(145deg,#d4b77e,#a98247);
+display:grid;
+place-items:center;
+color:white;
+box-shadow:0 4px 12px rgba(184,147,86,.25)
+}
+
+.logo small{
+display:block;
+font-size:10px;
+font-weight:500;
+color:var(--soft);
+line-height:1.3
+}
+
+.back-btn{
+display:flex;
+align-items:center;
+gap:7px;
+padding:9px 13px;
+border-radius:15px;
+background:rgba(255,255,255,.55);
+border:1px solid rgba(184,147,86,.2);
+font-size:12px;
+font-weight:700;
+transition:.25s
+}
+
+.back-btn:hover{
+background:white;
+transform:translateY(-2px)
+}
+
+/* Main */
+
+.container{
+width:min(1000px,calc(100% - 28px));
+margin:auto
+}
+
+/* Hero */
+
+.hero{
+margin-top:28px;
+min-height:390px;
+border-radius:32px;
+overflow:hidden;
+position:relative;
+display:flex;
+align-items:center;
+padding:35px;
+background:
+linear-gradient(90deg,rgba(32,25,20,.85),rgba(32,25,20,.18)),
+url('https://sdprodstorage.blob.core.windows.net/sd-cms-prod/content-image/gamingimage-1200x630%20%281%29-1776253591015.webp') center/cover;
+box-shadow:0 20px 50px rgba(61,49,40,.16);
+border:1px solid rgba(255,255,255,.65)
+}
+
+.hero-content{
+position:relative;
+z-index:2;
+max-width:540px;
+color:#fffaf0
+}
+
+.hero-tag{
+display:inline-flex;
+align-items:center;
+gap:7px;
+padding:6px 12px;
+background:rgba(255,255,255,.15);
+border:1px solid rgba(255,255,255,.3);
+backdrop-filter:blur(12px);
+border-radius:30px;
+font-size:11px;
+margin-bottom:18px
+}
+
+.hero h1{
+font-size:clamp(35px,7vw,65px);
+font-weight:900;
+line-height:1.3;
+letter-spacing:-2px
+}
+
+.hero h1 span{color:#e6c58e}
+
+.hero p{
+color:rgba(255,250,240,.85);
+font-size:14px;
+margin-top:14px;
+line-height:2.2
+}
+
+.hero-buttons{
+display:flex;
+flex-wrap:wrap;
+gap:10px;
+margin-top:25px
+}
+
+.primary-btn,.secondary-btn{
+display:inline-flex;
+align-items:center;
+justify-content:center;
+gap:9px;
+padding:12px 19px;
+border-radius:16px;
+font-size:13px;
+font-weight:800;
+transition:.25s
+}
+
+.primary-btn{
+color:#3d3128;
+background:linear-gradient(135deg,#e7d0a6,#c6a36a);
+box-shadow:0 7px 20px rgba(184,147,86,.25)
+}
+
+.secondary-btn{
+color:white;
+background:rgba(255,255,255,.12);
+border:1px solid rgba(255,255,255,.35);
+backdrop-filter:blur(10px)
+}
+
+.primary-btn:hover,.secondary-btn:hover{
+transform:translateY(-3px)
+}
+
+/* Quick info */
+
+.quick-info{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:12px;
+margin-top:20px
+}
+
+.info-card{
+padding:16px 10px;
+border-radius:21px;
+text-align:center;
+background:var(--glass);
+border:1px solid var(--border);
+backdrop-filter:blur(18px);
+box-shadow:0 7px 25px var(--shadow),inset 0 1px 0 white
+}
+
+.info-card svg{
+width:25px;
+height:25px;
+color:var(--gold);
+margin-bottom:5px
+}
+
+.info-card strong{
+display:block;
+font-size:13px
+}
+
+.info-card small{
+font-size:10px;
+color:var(--soft)
+}
+
+/* Sections */
+
+.section{
+margin-top:55px;
+scroll-margin-top:30px
+}
+
+.section-heading{
+display:flex;
+align-items:center;
+gap:12px;
+margin-bottom:17px
+}
+
+.heading-icon{
+width:41px;
+height:41px;
+flex-shrink:0;
+display:grid;
+place-items:center;
+border-radius:14px;
+color:white;
+background:linear-gradient(145deg,#d0b17c,#a98247);
+box-shadow:0 5px 15px rgba(184,147,86,.2)
+}
+
+.heading-icon svg{
+width:21px;
+height:21px
+}
+
+.section-heading h2{
+font-size:19px;
+font-weight:900
+}
+
+.section-heading p{
+font-size:11px;
+color:var(--soft)
+}
+
+/* Glass */
+
+.glass-card{
+padding:22px;
+border-radius:25px;
+background:linear-gradient(145deg,rgba(255,255,255,.68),rgba(250,246,236,.43));
+border:1px solid rgba(255,255,255,.85);
+box-shadow:
+0 12px 35px rgba(80,60,35,.075),
+inset 0 1px 0 rgba(255,255,255,.95),
+inset 0 -1px 0 rgba(184,147,86,.07);
+backdrop-filter:blur(22px);
+-webkit-backdrop-filter:blur(22px)
+}
+
+.glass-card p{
+font-size:13px;
+line-height:2.45;
+color:#655748;
+margin-bottom:11px
+}
+
+.glass-card p:last-child{margin-bottom:0}
+.glass-card strong{color:var(--brown)}
+
+/* Gallery */
+
+.image-grid{
+display:grid;
+grid-template-columns:repeat(2,1fr);
+gap:12px;
+margin-top:15px
+}
+
+.image-link{
+position:relative;
+display:block;
+overflow:hidden;
+border-radius:19px;
+height:190px;
+background:#e3d8c7;
+border:1px solid rgba(255,255,255,.85);
+box-shadow:0 7px 20px rgba(61,49,40,.09)
+}
+
+.image-link img{
+width:100%;
+height:100%;
+object-fit:cover;
+display:block;
+transition:transform .5s ease
+}
+
+.image-link:hover img{transform:scale(1.06)}
+
+.image-caption{
+position:absolute;
+bottom:0;
+right:0;
+left:0;
+padding:25px 12px 10px;
+color:white;
+font-size:11px;
+font-weight:700;
+background:linear-gradient(transparent,rgba(30,23,17,.75))
+}
+
+/* Features */
+
+.feature-grid{
+display:grid;
+grid-template-columns:repeat(2,1fr);
+gap:11px;
+margin-top:15px
+}
+
+.feature{
+padding:16px;
+border-radius:20px;
+background:rgba(255,255,255,.43);
+border:1px solid rgba(255,255,255,.85);
+transition:.25s
+}
+
+.feature:hover{
+transform:translateY(-3px);
+background:rgba(255,255,255,.7)
+}
+
+.feature-icon{
+width:38px;
+height:38px;
+border-radius:13px;
+background:rgba(184,147,86,.14);
+display:grid;
+place-items:center;
+color:var(--gold);
+margin-bottom:9px
+}
+
+.feature-icon svg{
+width:20px;
+height:20px
+}
+
+.feature h3{
+font-size:13px;
+margin-bottom:5px
+}
+
+.feature p{
+font-size:11px;
+line-height:2.1;
+color:var(--soft);
+margin:0
+}
+
+/* Highlight */
+
+.highlight{
+margin-top:15px;
+padding:17px;
+border-radius:20px;
+background:linear-gradient(135deg,rgba(184,147,86,.17),rgba(255,255,255,.38));
+border:1px solid rgba(184,147,86,.22)
+}
+
+.highlight-title{
+font-weight:900;
+font-size:13px;
+margin-bottom:6px
+}
+
+.highlight p{
+font-size:12px;
+margin:0
+}
+
+/* Tips */
+
+.tips-list{
+display:grid;
+gap:9px;
+margin-top:15px
+}
+
+.tip{
+display:flex;
+align-items:flex-start;
+gap:11px;
+padding:12px;
+border-radius:16px;
+background:rgba(255,255,255,.4);
+border:1px solid rgba(255,255,255,.75)
+}
+
+.tip svg{
+color:var(--gold);
+margin-top:4px;
+width:18px;
+height:18px
+}
+
+.tip p{
+margin:0;
+font-size:12px;
+line-height:2.1
+}
+
+/* Download */
+
+.download-section{
+margin-top:65px;
+margin-bottom:40px
+}
+
+.download-card{
+position:relative;
+overflow:hidden;
+padding:30px 24px;
+border-radius:30px;
+background:
+radial-gradient(circle at 10% 90%,rgba(184,147,86,.15),transparent 35%),
+radial-gradient(circle at 90% 5%,rgba(255,255,255,.95),transparent 40%),
+linear-gradient(135deg,#f9f4e9,#e8dcc7);
+border:1px solid rgba(255,255,255,.95);
+box-shadow:0 20px 50px rgba(61,49,40,.12),inset 0 1px 0 white
+}
+
+.download-card::before{
+content:"";
+position:absolute;
+width:230px;
+height:230px;
+border-radius:50%;
+border:1px solid rgba(184,147,86,.14);
+top:-125px;
+left:-65px
+}
+
+.download-card::after{
+content:"";
+position:absolute;
+width:170px;
+height:170px;
+border-radius:50%;
+border:1px solid rgba(184,147,86,.12);
+bottom:-105px;
+right:-55px
+}
+
+.download-content{
+position:relative;
+z-index:2;
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:20px
+}
+
+.download-info{flex:1}
+
+.download-label{
+display:inline-flex;
+align-items:center;
+gap:6px;
+color:#a17c46;
+font-size:10px;
+font-weight:800;
+margin-bottom:9px
+}
+
+.download-label svg{
+width:15px;
+height:15px
+}
+
+.download-info h2{
+font-size:23px;
+font-weight:900;
+line-height:1.7
+}
+
+.download-info p{
+font-size:12px;
+color:var(--soft);
+margin-top:5px;
+line-height:2
+}
+
+.download-art{
+width:105px;
+height:105px;
+flex-shrink:0;
+border-radius:28px;
+overflow:hidden;
+border:3px solid rgba(255,255,255,.9);
+box-shadow:0 12px 25px rgba(61,49,40,.15);
+transform:rotate(-5deg)
+}
+
+.download-art img{
+width:100%;
+height:100%;
+object-fit:cover
+}
+
+.download-capsule{
+position:relative;
+z-index:2;
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:12px;
+margin-top:25px;
+padding:7px 8px 7px 15px;
+border-radius:50px;
+background:rgba(255,255,255,.62);
+border:1px solid rgba(255,255,255,.95);
+box-shadow:0 8px 25px rgba(80,60,35,.09),inset 0 1px 0 white;
+backdrop-filter:blur(15px)
+}
+
+.download-capsule-info{
+display:flex;
+align-items:center;
+gap:9px;
+min-width:0
+}
+
+.download-capsule-info svg{
+width:19px;
+height:19px;
+color:var(--gold)
+}
+
+.download-capsule-info span{
+font-size:12px;
+font-weight:800;
+white-space:nowrap
+}
+
+.download-button{
+display:flex;
+align-items:center;
+justify-content:center;
+gap:8px;
+padding:12px 20px;
+border:0;
+border-radius:40px;
+background:linear-gradient(135deg,#c8a46d,#a98247);
+color:white;
+font-size:12px;
+font-weight:900;
+box-shadow:0 5px 15px rgba(184,147,86,.3);
+transition:.25s;
+white-space:nowrap
+}
+
+.download-button svg{
+width:17px;
+height:17px
+}
+
+.download-button:hover{
+transform:translateY(-2px);
+box-shadow:0 8px 20px rgba(184,147,86,.4)
+}
+
+/* Google capsule */
+
+.google-capsule{
+position:relative;
+z-index:2;
+display:flex;
+align-items:center;
+justify-content:center;
+gap:9px;
+width:100%;
+min-height:52px;
+margin-top:13px;
+padding:11px 16px;
+border-radius:50px;
+color:#51483d;
+font-size:12px;
+font-weight:800;
+text-align:center;
+background:
+linear-gradient(110deg,
+rgba(66,133,244,.16),
+rgba(234,67,53,.13),
+rgba(251,188,5,.18),
+rgba(52,168,83,.16)),
+rgba(255,255,255,.72);
+border:1px solid rgba(255,255,255,.95);
+box-shadow:0 8px 22px rgba(80,60,35,.08),inset 0 2px 7px rgba(255,255,255,.95),inset 0 -3px 8px rgba(80,60,35,.08);
+backdrop-filter:blur(15px);
+-webkit-backdrop-filter:blur(15px);
+transition:transform .25s,box-shadow .25s
+}
+
+.google-capsule:hover{
+transform:translateY(-2px);
+box-shadow:0 11px 25px rgba(80,60,35,.12),inset 0 2px 7px rgba(255,255,255,.95),inset 0 -3px 8px rgba(80,60,35,.08)
+}
+
+.google-capsule svg{
+width:19px;
+height:19px;
+color:#4285f4
+}
+
+.google-capsule .google-word{
+direction:ltr;
+font-weight:900;
+letter-spacing:-.3px
+}
+
+.download-note{
+position:relative;
+z-index:2;
+text-align:center;
+font-size:10px;
+color:#8d7b64;
+margin-top:15px
+}
+
+/* Modal */
+
+.download-modal{
+position:fixed;
+inset:0;
+z-index:9999;
+display:none;
+align-items:center;
+justify-content:center;
+padding:20px;
+background:rgba(35,28,22,.48);
+backdrop-filter:blur(9px);
+-webkit-backdrop-filter:blur(9px)
+}
+
+.download-modal.show{display:flex}
+
+.modal-card{
+width:min(420px,100%);
+padding:24px 20px 18px;
+border-radius:25px;
+background:linear-gradient(145deg,#fffdf7,#f1e8d8);
+border:1px solid rgba(255,255,255,.95);
+box-shadow:0 24px 70px rgba(25,18,12,.25),inset 0 1px 0 white;
+animation:modalIn .25s ease both
+}
+
+@keyframes modalIn{
+from{opacity:0;transform:translateY(12px) scale(.97)}
+to{opacity:1;transform:translateY(0) scale(1)}
+}
+
+.modal-icon{
+width:48px;
+height:48px;
+display:grid;
+place-items:center;
+margin:0 auto 12px;
+border-radius:17px;
+color:#a98247;
+background:rgba(184,147,86,.14)
+}
+
+.modal-icon svg{
+width:25px;
+height:25px
+}
+
+.modal-card h3{
+text-align:center;
+font-size:17px;
+font-weight:900;
+margin-bottom:10px
+}
+
+.modal-card p{
+color:#6f6050;
+font-size:12px;
+line-height:2.25;
+text-align:justify
+}
+
+.modal-card strong{color:#493b2e}
+
+.modal-source{
+margin-top:12px;
+padding:10px 12px;
+border-radius:13px;
+background:rgba(184,147,86,.10);
+border:1px solid rgba(184,147,86,.17);
+direction:ltr;
+text-align:center;
+font-size:11px;
+font-weight:800;
+color:#80613a;
+overflow-wrap:anywhere
+}
+
+.modal-actions{
+display:flex;
+gap:9px;
+margin-top:18px
+}
+
+.modal-actions button{
+flex:1;
+border:0;
+border-radius:14px;
+padding:12px 10px;
+font-size:12px;
+font-weight:900;
+transition:.2s
+}
+
+.modal-actions button:hover{transform:translateY(-2px)}
+
+.modal-cancel{
+color:#6b5c4c;
+background:rgba(255,255,255,.8);
+border:1px solid rgba(184,147,86,.2)!important
+}
+
+.modal-confirm{
+color:white;
+background:linear-gradient(135deg,#c8a46d,#a98247);
+box-shadow:0 5px 14px rgba(184,147,86,.25)
+}
+
+/* Footer */
+
+.footer{
+text-align:center;
+padding:25px 10px 35px;
+color:#887966;
+font-size:11px
+}
+
+.footer strong{
+color:var(--brown);
+font-size:15px
+}
+
+/* Reveal */
+
+.reveal{
+opacity:0;
+transform:translateY(20px);
+transition:opacity .6s ease,transform .6s ease
+}
+
+.reveal.visible{
+opacity:1;
+transform:translateY(0)
+}
+
+@media(max-width:600px){
+.hero{
+min-height:365px;
+padding:24px;
+border-radius:25px;
+background-position:55% center
+}
+.hero h1{font-size:43px}
+.hero p{font-size:12px}
+.quick-info{gap:8px}
+.info-card{padding:13px 5px}
+.info-card strong{font-size:11px}
+.info-card small{font-size:9px}
+.section{margin-top:43px}
+.section-heading h2{font-size:16px}
+.glass-card{padding:17px;border-radius:21px}
+.glass-card p{font-size:12px}
+.image-link{height:145px;border-radius:15px}
+.feature{padding:13px}
+.download-card{padding:23px 16px}
+.download-content{gap:12px}
+.download-info h2{font-size:19px}
+.download-art{
+width:83px;
+height:83px;
+border-radius:21px
+}
+.download-capsule{padding:6px 6px 6px 12px}
+.download-capsule-info span{font-size:10px}
+.download-button{padding:11px 14px;font-size:11px}
+.google-capsule{font-size:11px}
+}
+
+@media(max-width:350px){
+.image-grid{grid-template-columns:1fr}
+.image-link{height:185px}
+.download-art{width:70px;height:70px}
+.modal-card{padding:20px 15px 15px}
+}
+
+@media(prefers-reduced-motion:reduce){
+html{scroll-behavior:auto}
+.reveal{
+opacity:1;
+transform:none;
+transition:none
+}
+.modal-card{animation:none}
+}
+</style>
+</head>
+
+<body>
+
+<!-- SVG ICON SPRITE -->
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+
+<symbol id="i-game" viewBox="0 0 24 24">
+<path d="M6 9h12a4 4 0 0 1 3.8 5l-1 3a2 2 0 0 1-3.3 1l-2.5-2H9l-2.5 2a2 2 0 0 1-3.3-1l-1-3A4 4 0 0 1 6 9Z"/>
+<path d="M8 11v4M6 13h4M16 12h.01M19 14h.01"/>
+</symbol>
+
+<symbol id="i-globe" viewBox="0 0 24 24">
+<circle cx="12" cy="12" r="10"/>
+<path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/>
+</symbol>
+
+<symbol id="i-settings" viewBox="0 0 24 24">
+<circle cx="12" cy="12" r="3"/>
+<path d="m19.4 15 .1.1 1.4 1.1-1.4 2.4-1.7-.7a8 8 0 0 1-1.6.9l-.3 1.8h-2.8l-.3-1.8a8 8 0 0 1-1.6-.9l-1.7.7-1.4-2.4L5.5 15a8 8 0 0 1 0-1.9l-1.4-1.1 1.4-2.4 1.7.7a8 8 0 0 1 1.6-.9l.3-1.8h2.8l.3 1.8a8 8 0 0 1 1.6.9l1.7-.7 1.4 2.4-1.4 1.1a8 8 0 0 1-.1 1.9Z"/>
+</symbol>
+
+<symbol id="i-sparkles" viewBox="0 0 24 24">
+<path d="m12 3 1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3Z"/>
+<path d="m19 14 1 2.5 2.5 1-2.5 1L19 21l-1-2.5-2.5-1 2.5-1L19 14Z"/>
+</symbol>
+
+<symbol id="i-download" viewBox="0 0 24 24">
+<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+<path d="m7 10 5 5 5-5M12 15V3"/>
+</symbol>
+
+<symbol id="i-arrow" viewBox="0 0 24 24">
+<path d="M7 17 17 7M7 7h10v10"/>
+</symbol>
+
+<symbol id="i-check" viewBox="0 0 24 24">
+<path d="m5 12 4 4L19 6"/>
+</symbol>
+
+<symbol id="i-zap" viewBox="0 0 24 24">
+<path d="m13 2-3 9h7L9 22l3-9H5l8-11Z"/>
+</symbol>
+
+<symbol id="i-google" viewBox="0 0 24 24">
+<path d="M21.6 12.23c0-.71-.06-1.39-.18-2.05H12v3.88h5.38a4.6 4.6 0 0 1-2 3.02v2.52h3.24c1.9-1.75 2.98-4.33 2.98-7.37Z" fill="#4285F4" stroke="none"/>
+<path d="M12 22c2.7 0 4.96-.9 6.62-2.4l-3.24-2.52c-.9.6-2.04.96-3.38.96-2.6 0-4.8-1.76-5.59-4.13H3.06v2.6A10 10 0 0 0 12 22Z" fill="#34A853" stroke="none"/>
+<path d="M6.41 13.91A6 6 0 0 1 6.1 12c0-.66.11-1.3.31-1.91V7.49H3.06A10 10 0 0 0 2 12c0 1.62.39 3.15 1.06 4.51l3.35-2.6Z" fill="#FBBC05" stroke="none"/>
+<path d="M12 5.96c1.47 0 2.79.51 3.83 1.52l2.87-2.87C16.95 2.99 14.7 2 12 2a10 10 0 0 0-8.94 5.49l3.35 2.6C7.2 7.72 9.4 5.96 12 5.96Z" fill="#EA4335" stroke="none"/>
+</symbol>
+
+<symbol id="i-alert" viewBox="0 0 24 24">
+<path d="M10.3 3.9 2.5 17.4A2 2 0 0 0 4.2 20h15.6a2 2 0 0 0 1.7-2.6L13.7 3.9a2 2 0 0 0-3.4 0Z"/>
+<path d="M12 9v4M12 17h.01"/>
+</symbol>
+
+<symbol id="i-wifi" viewBox="0 0 24 24">
+<path d="M5 9a11 11 0 0 1 14 0M8 12a6.5 6.5 0 0 1 8 0M11 15a2 2 0 0 1 2 0M12 19h.01"/>
+</symbol>
+
+<symbol id="i-clock" viewBox="0 0 24 24">
+<circle cx="12" cy="12" r="10"/>
+<path d="M12 6v6l4 2"/>
+</symbol>
+
+<symbol id="i-refresh" viewBox="0 0 24 24">
+<path d="M20 7v5h-5M4 17v-5h5"/>
+<path d="M5.6 9A7 7 0 0 1 18 6l2 6M4 12l2 6a7 7 0 0 0 12.4-3"/>
+</symbol>
+
+</svg>
+
+<header class="header">
+<a href="./index.html" class="logo">
+<span class="logo-mark">A</span>
+<span>Apex<small>فضای ایده‌های تازه</small></span>
+</a>
+
+<a href="./index.html" class="back-btn">
+<svg><use href="#i-arrow"/></svg>
+بازگشت به Apex
+</a>
+</header>
+
+<main class="container">
+
+<!-- HERO -->
+<section class="hero">
+<div class="hero-content">
+<span class="hero-tag">
+<svg><use href="#i-alert"/></svg>
+راهنمای حل مشکل بازی
+</span>
+
+<h1>FREE<br><span>FIRE</span></h1>
+
+<p>
+بازی بالا نمیاد؟ مدام ارور می‌ده یا روی صفحه
+بارگذاری گیر می‌کنه؟ اینجا تجربه و راهکارهایی
+رو بررسی می‌کنیم که شاید دوباره وارد دنیای فری فایر بشی.
+</p>
+
+<div class="hero-buttons">
+<a href="#experience" class="primary-btn">
+بررسی راهکارها
+<svg><use href="#i-arrow"/></svg>
+</a>
+
+<a href="#download" class="secondary-btn">
+دریافت بازی
+<svg><use href="#i-download"/></svg>
+</a>
+</div>
+</div>
+</section>
+
+<!-- QUICK INFO -->
+<div class="quick-info reveal">
+<div class="info-card">
+<svg><use href="#i-clock"/></svg>
+<strong>حدود ۲ روز</strong>
+<small>زمان پیشنهادی برای تست</small>
+</div>
+
+<div class="info-card">
+<svg><use href="#i-wifi"/></svg>
+<strong>اینترنت ایران</strong>
+<small>قابل آزمایش بدون VPN</small>
+</div>
+
+<div class="info-card">
+<svg><use href="#i-refresh"/></svg>
+<strong>تست دوباره</strong>
+<small>در زمان مناسب‌تر</small>
+</div>
+</div>
+
+<!-- INTRO -->
+<section class="section reveal" id="experience">
+<div class="section-heading">
+<span class="heading-icon"><svg><use href="#i-alert"/></svg></span>
+<div>
+<h2>چرا فری فایر بالا نمیاد؟</h2>
+<p>همیشه مشکل از گوشی یا اینترنت شما نیست</p>
+</div>
+</div>
+
+<div class="glass-card">
+<p>
+ممکنه بازی رو باز کنی و به‌جای ورود به محیط اصلی،
+با ارورهای مختلف روبه‌رو بشی؛ گاهی هم صفحه بارگذاری
+متوقف می‌شه و هرچقدر دوباره امتحان می‌کنی، نتیجه‌ای نمی‌گیری.
+</p>
+<p>
+این اتفاق می‌تونه به وضعیت سرورهای بازی،
+ارتباط اینترنت، اختلالات موقت شبکه یا شرایط اتصال
+دستگاه مربوط باشه. بنابراین بهتره قبل از هر کاری،
+بدون عجله چند راه ساده رو بررسی کنی.
+</p>
+</div>
+
+<!-- تصاویر خطا: بدون استفاده از دامنه گارنا -->
+<div class="image-grid">
+
+<a class="image-link" target="_blank" rel="noopener noreferrer"
+href="https://storage.googleapis.com/support-forums-api/attachment/thread-279761144-11222486256896274956.jpg">
+<img loading="lazy"
+src="https://storage.googleapis.com/support-forums-api/attachment/thread-279761144-11222486256896274956.jpg"
+alt="نمونه خطای Timeout در ورود به فری فایر"
+onerror="this.onerror=null;this.src='https://www.oficinadanet.com.br/imagens/post/23475/free-fire2.jpg'">
+<span class="image-caption">نمونه خطای Timeout هنگام ورود</span>
+</a>
+
+<a class="image-link" target="_blank" rel="noopener noreferrer"
+href="https://www.oficinadanet.com.br/imagens/post/23475/free-fire2.jpg">
+<img loading="lazy"
+src="https://www.oficinadanet.com.br/imagens/post/23475/free-fire2.jpg"
+alt="نمونه پیام خطای اتصال شبکه در فری فایر"
+onerror="this.onerror=null;this.src='https://sdprodstorage.blob.core.windows.net/sd-cms-prod/content-image/gamingimage-1200x630%20%281%29-1776253591015.webp'">
+<span class="image-caption">خطای اتصال به شبکه بازی</span>
+</a>
+
+</div>
+</section>
+
+<!-- APEX EXPERIENCE -->
+<section class="section reveal">
+<div class="section-heading">
+<span class="heading-icon"><svg><use href="#i-sparkles"/></svg></span>
+<div>
+<h2>تجربه تست Apex از زمان ورود</h2>
+<p>نکته‌ای که بهتره قبل از هر کاری بدونی</p>
+</div>
+</div>
+
+<div class="glass-card">
+<p>
+تجربه تست‌های ما نشون داده که فری فایر ممکنه
+در روز اول به‌راحتی بالا نیاد و مدام ارور بده.
+اما در روز بعد، شرایط ورود می‌تونه بهتر بشه.
+</p>
+<p>
+طبق همین تجربه، بازه زمانی حدود
+<strong>۱۲ ظهر تا ۸ شب</strong>
+در روز بعد، زمان مناسبی برای امتحان دوباره بازی بوده.
+اگر در این ساعت‌ها هم موفق نشدی وارد بشی،
+بهتره روز بعد مجدداً تست کنی.
+</p>
+</div>
+
+<div class="highlight">
+<div class="highlight-title">پیشنهاد Apex</div>
+<p>
+اگر تازه بازی رو نصب کردی یا چند بار پشت سر هم
+با خطا روبه‌رو شدی، بهتره بهش حدود دو روز فرصت بدی.
+ممکنه مشکل موقتی باشه و بدون تغییر خاصی برطرف بشه.
+این زمان‌بندی تجربه ماست و تضمین قطعی برای همه کاربران نیست.
+</p>
+</div>
+</section>
+
+<!-- TIME -->
+<section class="section reveal">
+<div class="section-heading">
+<span class="heading-icon"><svg><use href="#i-clock"/></svg></span>
+<div>
+<h2>چه زمانی دوباره امتحان کنیم؟</h2>
+<p>بازه زمانی پیشنهادی براساس تجربه ما</p>
+</div>
+</div>
+
+<div class="glass-card">
+<p>
+اگر در روز اول بازی مرتب ارور می‌ده،
+لازم نیست هر چند دقیقه یک‌بار دوباره امتحانش کنی.
+بهتره کمی صبر کنی و روز بعد در ساعت‌های پیشنهادی
+دوباره وارد بازی بشی.
+</p>
+<p>
+بازه‌ای که در تست‌های ما نتیجه بهتری داشته،
+از ظهر تا عصر بوده؛ یعنی حدود ساعت ۱۲ تا ۲۰.
+البته این زمان قطعی نیست و ممکنه برای کاربران
+مختلف متفاوت باشه.
+</p>
+</div>
+
+<div class="feature-grid">
+<div class="feature">
+<div class="feature-icon"><svg><use href="#i-clock"/></svg></div>
+<h3>روز اول</h3>
+<p>اگر خطا دریافت کردی، کمی صبر کن و بعداً دوباره امتحان کن.</p>
+</div>
+
+<div class="feature">
+<div class="feature-icon"><svg><use href="#i-check"/></svg></div>
+<h3>روز دوم</h3>
+<p>از ساعت ۱۲ ظهر تا ۸ شب ورود به بازی رو دوباره بررسی کن.</p>
+</div>
+</div>
+</section>
+
+<!-- VPN -->
+<section class="section reveal">
+<div class="section-heading">
+<span class="heading-icon"><svg><use href="#i-globe"/></svg></span>
+<div>
+<h2>با فیلترشکن وارد بازی بشیم؟</h2>
+<p>یک روش جایگزین، نه یک راه‌حل قطعی</p>
+</div>
+</div>
+
+<div class="glass-card">
+<p>
+اگر عجله داری و می‌خوای سریع‌تر وارد بازی بشی،
+می‌تونی اتصال با فیلترشکن رو هم امتحان کنی.
+اما حواست باشه که این روش همیشه جواب نمی‌ده.
+</p>
+<p>
+طبق تست‌های ما، گاهی بازی با فیلترشکن اصلاً
+وارد نمی‌شه و ارور می‌ده؛ در بعضی موارد هم
+بارگذاری تا حدود <strong>۴۵ درصد</strong>
+پیش می‌ره و بعد با خطا متوقف می‌شه.
+</p>
+<p>
+به همین خاطر، اگر این روش نتیجه نداد،
+پشت سر هم سراغ سرورهای مختلف نرو.
+بهتره اتصال معمولی رو هم بررسی کنی و
+در زمان دیگری دوباره امتحان کنی.
+</p>
+</div>
+
+<div class="highlight">
+<div class="highlight-title">یک نکته مهم</div>
+<p>
+روشن کردن فیلترشکن تضمین نمی‌کنه بازی بالا بیاد.
+گاهی حتی ممکنه مسیر اتصال رو نامناسب‌تر کنه.
+پس نتیجه تست خودت رو ملاک قرار بده.
+</p>
+</div>
+</section>
+
+<!-- IRAN INTERNET -->
+<section class="section reveal">
+<div class="section-heading">
+<span class="heading-icon"><svg><use href="#i-wifi"/></svg></span>
+<div>
+<h2>آیا فری فایر با اینترنت ایران کار می‌کنه؟</h2>
+<p>برای ورود همیشه به فیلترشکن نیاز نیست</p>
+</div>
+</div>
+
+<div class="glass-card">
+<p>
+طبق تست‌های ما، در شرایط عادی می‌شه فری فایر رو
+با اینترنت ایران هم اجرا کرد و لزوماً نیازی به
+فیلترشکن نیست. بنابراین اگر بازی باز نمی‌شه،
+بهتره قبل از هر چیز وضعیت اتصال اینترنتت رو بررسی کنی.
+</p>
+<p>
+البته اگر اینترنت در وضعیت شبکه ملی قرار داشته
+باشه یا ارتباط با اینترنت بین‌الملل قطع شده باشه،
+ممکنه بازی نتونه به سرورهای خودش وصل بشه.
+در چنین شرایطی، تغییر تنظیمات گوشی لزوماً مشکلی رو حل نمی‌کنه.
+</p>
+</div>
+
+<div class="image-grid">
+<a class="image-link" target="_blank" rel="noopener noreferrer"
+href="https://sdprodstorage.blob.core.windows.net/sd-cms-prod/content-image/gamingimage-1200x630%20%281%29-1776253591015.webp">
+<img loading="lazy"
+src="https://sdprodstorage.blob.core.windows.net/sd-cms-prod/content-image/gamingimage-1200x630%20%281%29-1776253591015.webp"
+alt="نمونه پیام خطای Network connection error در فری فایر"
+onerror="this.onerror=null;this.src='https://www.oficinadanet.com.br/imagens/post/23475/free-fire2.jpg'">
+<span class="image-caption">پیام خطای ارتباط با شبکه</span>
+</a>
+
+<a class="image-link" target="_blank" rel="noopener noreferrer"
+href="https://www.oficinadanet.com.br/imagens/post/23475/free-fire2.jpg">
+<img loading="lazy"
+src="https://www.oficinadanet.com.br/imagens/post/23475/free-fire2.jpg"
+alt="تصویر نمونه خطای اتصال در بازی"
+onerror="this.onerror=null;this.src='https://storage.googleapis.com/support-forums-api/attachment/thread-279761144-11222486256896274956.jpg'">
+<span class="image-caption">نمونه خطای اتصال شبکه</span>
+</a>
+</div>
+</section>
+
+<!-- BASIC CHECKS -->
+<section class="section reveal">
+<div class="section-heading">
+<span class="heading-icon"><svg><use href="#i-settings"/></svg></span>
+<div>
+<h2>چند بررسی ساده قبل از ورود</h2>
+<p>این موارد رو هم از قلم ننداز</p>
+</div>
+</div>
+
+<div class="glass-card">
+<p>
+گاهی مشکل ورود به بازی به موارد ساده‌ای مربوطه.
+قبل از اینکه سراغ راه‌حل‌های پیچیده بری،
+چند مورد زیر رو بررسی کن:
+</p>
+
+<div class="tips-list">
+<div class="tip">
+<svg><use href="#i-check"/></svg>
+<p>مطمئن شو اینترنت گوشی وصله و برنامه‌های دیگه به اینترنت دسترسی دارن.</p>
+</div>
+
+<div class="tip">
+<svg><use href="#i-check"/></svg>
+<p>یک‌بار بازی رو کامل ببند و بعد از چند دقیقه دوباره اجرا کن.</p>
+</div>
+
+<div class="tip">
+<svg><use href="#i-check"/></svg>
+<p>تاریخ و ساعت گوشی رو روی حالت خودکار قرار بده.</p>
+</div>
+
+<div class="tip">
+<svg><use href="#i-check"/></svg>
+<p>فضای خالی گوشی رو بررسی کن و برنامه‌های غیرضروری رو ببند.</p>
+</div>
+
+<div class="tip">
+<svg><use href="#i-check"/></svg>
+<p>اگر بازی به‌روزرسانی می‌خواد، نسخه مناسب و معتبر رو دریافت کن.</p>
+</div>
+</div>
+</div>
+
+<div class="highlight">
+<div class="highlight-title">قبل از حذف بازی دقت کن!</div>
+<p>
+حذف اطلاعات یا پاک کردن داده‌های بازی ممکنه
+باعث از دست رفتن اطلاعات محلی بشه.
+قبل از هر اقدامی از اتصال و وضعیت حساب کاربریت
+مطمئن شو.
+</p>
+</div>
+</section>
+
+<!-- LOADING -->
+<section class="section reveal">
+<div class="section-heading">
+<span class="heading-icon"><svg><use href="#i-zap"/></svg></span>
+<div>
+<h2>اگر بازی روی ۴۵ درصد متوقف شد</h2>
+<p>این وضعیت همیشه به معنی خراب بودن بازی نیست</p>
+</div>
+</div>
+
+<div class="glass-card">
+<p>
+اگر نوار بارگذاری تا حدود ۴۵ درصد جلو رفت
+و بعد متوقف شد یا ارور دریافت کردی،
+ممکنه ارتباط بازی با سرور کامل برقرار نشده باشه.
+</p>
+<p>
+در این وضعیت بهتره بازی رو ببندی،
+اتصال اینترنت رو بررسی کنی و یک‌بار بدون
+فیلترشکن هم امتحان کنی. اگر باز هم نتیجه نگرفتی،
+کمی صبر کن و در زمان دیگری دوباره وارد شو.
+</p>
+</div>
+</section>
+
+<!-- FINAL -->
+<section class="section reveal">
+<div class="section-heading">
+<span class="heading-icon"><svg><use href="#i-sparkles"/></svg></span>
+<div>
+<h2>در نهایت چه کاری انجام بدیم؟</h2>
+<p>پیشنهاد نهایی Apex برای ورود به فری فایر</p>
+</div>
+</div>
+
+<div class="glass-card">
+<p>
+اگر فری فایر در روز اول بالا نیومد،
+لازم نیست سریع نتیجه بگیری که بازی خراب شده
+یا گوشی‌ات مشکلی داره. اول اینترنت رو بررسی کن،
+یک‌بار بازی رو ببند و دوباره امتحان کن.
+</p>
+<p>
+اگر همچنان خطا دریافت کردی، طبق تجربه تست‌های Apex
+بهتره حدود دو روز به بازی فرصت بدی و روز بعد،
+بین ساعت ۱۲ ظهر تا ۸ شب دوباره واردش بشی.
+</p>
+<p>
+یادت باشه این زمان‌بندی نتیجه تجربه ماست و
+ممکنه برای همه یکسان نباشه. اگر مشکل از قطعی
+اینترنت بین‌الملل یا اختلال سرورها باشه،
+باید تا برطرف شدن مشکل صبر کنی.
+</p>
+</div>
+</section>
+
+<!-- DOWNLOAD -->
+<section class="download-section reveal" id="download">
+<div class="download-card">
+
+<div class="download-content">
+<div class="download-info">
+<span class="download-label">
+<svg><use href="#i-sparkles"/></svg>
+آماده ورود دوباره‌ای؟
+</span>
+
+<h2>Free Fire رو<br>دریافت کن!</h2>
+
+<p>
+نسخه بازی رو دریافت کن و بعد از نصب،
+اتصال و ورود به حساب رو بررسی کن.
+</p>
+</div>
+
+<div class="download-art">
+ <img
+                src="https://media.hitekno.com/thumbs/2021/12/24/14645-garena-free-fire/o-img-14645-garena-free-fire.jpg"
+                alt="Free Fire"
+alt="تصویر بازی فری فایر"
+onerror="this.onerror=null;this.src='https://www.oficinadanet.com.br/imagens/post/23475/free-fire2.jpg'">
+</div>
+</div>
+
+<div class="download-capsule">
+<div class="download-capsule-info">
+<svg><use href="#i-game"/></svg>
+<span>Garena Free Fire</span>
+</div>
+
+<button type="button" class="download-button" id="openDownloadModal">
+دانلود بازی
+<svg><use href="#i-download"/></svg>
+</button>
+</div>
+
+<a class="google-capsule"
+href="https://www.google.com/preferences/favorites?q=flowarm.github.io/apex"
+target="_blank"
+rel="noopener noreferrer">
+<svg><use href="#i-google"/></svg>
+<span>Apex رو در گوگل نشان‌دار کن</span>
+<span class="google-word">Google</span>
+</a>
+
+<div class="download-note">
+پیش از دریافت فایل، توضیحات منبع دانلود رو بخون.
+</div>
+</div>
+</section>
+
+</main>
+
+<!-- DOWNLOAD CONFIRMATION -->
+<div class="download-modal"
+id="downloadModal"
+role="dialog"
+aria-modal="true"
+aria-labelledby="downloadModalTitle"
+aria-hidden="true">
+
+<div class="modal-card">
+<div class="modal-icon">
+<svg><use href="#i-download"/></svg>
+</div>
+
+<h3 id="downloadModalTitle">قبل از دانلود بخون!</h3>
+
+<p>
+فایل از لینکی دریافت می‌شه که روی دامنهٔ
+<strong>Farsroid</strong> میزبانی شده.
+فارسروید وب‌سایت رسمی شرکت Garena نیست؛
+این لینک، لینک دانلود ارائه‌شده از سوی فارسرویده.
+</p>
+
+<p>
+ممکنه هنگام دانلود، نام
+<strong>www.Farsroid.com</strong>
+کنار اسم فایل دیده بشه؛ این نام به منبع میزبانی فایل اشاره داره.
+با این حال، صرفاً سابقه فعالیت یک وب‌سایت،
+امنیت یا اصالت فایل APK رو تضمین نمی‌کنه.
+قبل از نصب، منبع و فایل رو با دقت بررسی کن.
+</p>
+
+<div class="modal-source">www.dl.farsroid.com</div>
+
+<div class="modal-actions">
+<button type="button" class="modal-cancel" id="cancelDownload">
+لغو
+</button>
+
+<button type="button" class="modal-confirm" id="confirmDownload">
+دانلود
+<svg style="width:15px;height:15px;vertical-align:middle">
+<use href="#i-download"/>
+</svg>
+</button>
+</div>
+</div>
+</div>
+
+<footer class="footer">
+<strong>Apex</strong>
+<p>ایده‌ها، در جریان‌اند ✦</p>
+<p>© 2026 Apex. All rights reserved.</p>
+</footer>
+
+<script>
+// Scroll reveal
+const elements=document.querySelectorAll('.reveal');
+
+if('IntersectionObserver' in window){
+const observer=new IntersectionObserver(entries=>{
+entries.forEach(entry=>{
+if(entry.isIntersecting){
+entry.target.classList.add('visible');
+observer.unobserve(entry.target);
+}
+});
+},{threshold:0.08});
+
+elements.forEach(el=>observer.observe(el));
+}else{
+elements.forEach(el=>el.classList.add('visible'));
+}
+
+// Download confirmation
+const downloadURL='https://www.dl.farsroid.com/game/Free-Fire-1.132.1(www.Farsroid.com).apk';
+
+const downloadModal=document.getElementById('downloadModal');
+const openDownloadModal=document.getElementById('openDownloadModal');
+const cancelDownload=document.getElementById('cancelDownload');
+const confirmDownload=document.getElementById('confirmDownload');
+
+function showDownloadModal(){
+downloadModal.classList.add('show');
+downloadModal.setAttribute('aria-hidden','false');
+document.body.style.overflow='hidden';
+cancelDownload.focus();
+}
+
+function hideDownloadModal(){
+downloadModal.classList.remove('show');
+downloadModal.setAttribute('aria-hidden','true');
+document.body.style.overflow='';
+openDownloadModal.focus();
+}
+
+openDownloadModal.addEventListener('click',showDownloadModal);
+cancelDownload.addEventListener('click',hideDownloadModal);
+
+confirmDownload.addEventListener('click',()=>{
+window.location.href=downloadURL;
+hideDownloadModal();
+});
+
+downloadModal.addEventListener('click',event=>{
+if(event.target===downloadModal){
+hideDownloadModal();
+}
+});
+
+document.addEventListener('keydown',event=>{
+if(event.key==='Escape'&&downloadModal.classList.contains('show')){
+hideDownloadModal();
+}
+});
+</script>
+
+</body>
+</html>
