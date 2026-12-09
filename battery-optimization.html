@@ -1,0 +1,1332 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#e9f0e9">
+
+<title>ترفندهای واقعی کاهش مصرف باتری و داغی گوشی | Apex</title>
+<meta name="description" content="راهنمای چندبرندی کاهش مصرف باتری و دمای گوشی هنگام بازی و وب‌گردی سنگین؛ مخصوص سامسونگ، شیائومی، ردمی، پوکو، گوگل پیکسل، ناتینگ و آیفون.">
+<meta name="keywords" content="کاهش مصرف باتری گوشی, جلوگیری از داغ شدن گوشی, بهینه سازی اندروید, کاهش دمای آیفون, HyperOS, One UI, Pixel, Nothing OS, iOS, Refresh Rate, FPS">
+<meta name="author" content="Apex">
+<meta name="publisher" content="Apex">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://flowarm.github.io/apex/battery-optimization.html">
+
+<link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png">
+<link rel="icon" type="image/x-icon" href="./favicon.ico">
+<link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="./android-chrome-192x192.png">
+<link rel="icon" type="image/png" sizes="512x512" href="./android-chrome-512x512.png">
+<link rel="icon" type="image/png" href="./logo.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Estedad:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+:root{
+--bg:#e9f0e9;
+--cream:#f6faf3;
+--green:#438c72;
+--green-light:#80b79b;
+--dark:#243c32;
+--soft:#71847a;
+--glass:rgba(246,250,243,.66);
+--border:rgba(255,255,255,.9);
+--shadow:rgba(34,66,48,.09)
+}
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+-webkit-tap-highlight-color:transparent
+}
+
+html{scroll-behavior:smooth}
+
+body{
+font-family:'Estedad',sans-serif;
+background:
+radial-gradient(ellipse at 10% 5%,rgba(255,255,255,.9),transparent 40%),
+radial-gradient(ellipse at 95% 35%,rgba(91,161,122,.15),transparent 40%),
+linear-gradient(145deg,#e9f0e9,#f4f8ef 50%,#e0eadf);
+color:var(--dark);
+min-height:100vh;
+overflow-x:hidden;
+line-height:2
+}
+
+body::before,body::after{
+content:"";
+position:fixed;
+width:300px;
+height:300px;
+border-radius:50%;
+filter:blur(90px);
+pointer-events:none;
+z-index:-1
+}
+
+body::before{
+background:rgba(87,161,120,.13);
+top:10%;
+right:-170px
+}
+
+body::after{
+background:rgba(255,255,255,.8);
+bottom:5%;
+left:-170px
+}
+
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer}
+
+svg{
+width:20px;
+height:20px;
+stroke:currentColor;
+fill:none;
+stroke-width:1.8;
+stroke-linecap:round;
+stroke-linejoin:round;
+flex-shrink:0
+}
+
+.header{
+width:min(1120px,calc(100% - 28px));
+margin:15px auto 0;
+padding:11px 15px;
+border:1px solid var(--border);
+border-radius:22px;
+background:rgba(246,250,243,.75);
+backdrop-filter:blur(22px);
+-webkit-backdrop-filter:blur(22px);
+box-shadow:0 8px 30px rgba(34,66,48,.07),inset 0 1px 0 white;
+display:flex;
+align-items:center;
+justify-content:space-between;
+position:relative;
+z-index:10
+}
+
+.logo{
+display:flex;
+align-items:center;
+gap:10px;
+font-weight:900;
+font-size:19px
+}
+
+.logo-mark{
+width:37px;
+height:37px;
+border-radius:13px;
+background:linear-gradient(145deg,#80b79b,#34765d);
+display:grid;
+place-items:center;
+color:white;
+box-shadow:0 4px 12px rgba(52,118,93,.25)
+}
+
+.logo small{
+display:block;
+font-size:10px;
+font-weight:500;
+color:var(--soft);
+line-height:1.3
+}
+
+.back-btn{
+display:flex;
+align-items:center;
+gap:7px;
+padding:9px 13px;
+border-radius:15px;
+background:rgba(255,255,255,.6);
+border:1px solid rgba(67,140,114,.2);
+font-size:12px;
+font-weight:700;
+transition:.25s
+}
+
+.back-btn:hover{
+background:white;
+transform:translateY(-2px)
+}
+
+.container{
+width:min(1000px,calc(100% - 28px));
+margin:auto
+}
+
+.hero{
+margin-top:28px;
+min-height:455px;
+border-radius:32px;
+overflow:hidden;
+position:relative;
+display:flex;
+align-items:center;
+padding:35px;
+background:
+radial-gradient(circle at 85% 20%,rgba(100,190,144,.3),transparent 32%),
+radial-gradient(circle at 15% 100%,rgba(54,130,100,.32),transparent 40%),
+linear-gradient(125deg,#142c25,#1d4235 50%,#294d3e);
+box-shadow:0 20px 50px rgba(34,66,48,.17);
+border:1px solid rgba(255,255,255,.4)
+}
+
+.hero::before,.hero::after{
+content:"";
+position:absolute;
+border-radius:50%;
+border:1px solid rgba(190,240,205,.14)
+}
+
+.hero::before{
+width:280px;
+height:280px;
+left:-80px;
+top:-90px;
+box-shadow:0 0 0 35px rgba(190,240,205,.035),0 0 0 75px rgba(190,240,205,.025)
+}
+
+.hero::after{
+width:240px;
+height:240px;
+right:-80px;
+bottom:-125px;
+box-shadow:0 0 0 35px rgba(190,240,205,.035)
+}
+
+.hero-content{
+position:relative;
+z-index:2;
+max-width:680px;
+color:#fff
+}
+
+.hero-tag{
+display:inline-flex;
+align-items:center;
+gap:7px;
+padding:6px 12px;
+background:rgba(255,255,255,.12);
+border:1px solid rgba(255,255,255,.25);
+backdrop-filter:blur(12px);
+border-radius:30px;
+font-size:11px;
+margin-bottom:18px
+}
+
+.hero h1{
+font-size:clamp(29px,6.5vw,54px);
+font-weight:900;
+line-height:1.5;
+letter-spacing:-1.5px
+}
+
+.hero h1 span{color:#a7dfba}
+
+.hero p{
+color:rgba(255,255,255,.85);
+font-size:14px;
+margin-top:13px;
+line-height:2.3
+}
+
+.hero-buttons{
+display:flex;
+flex-wrap:wrap;
+gap:10px;
+margin-top:23px
+}
+
+.primary-btn,.secondary-btn{
+display:inline-flex;
+align-items:center;
+justify-content:center;
+gap:9px;
+padding:11px 18px;
+border-radius:16px;
+font-size:12px;
+font-weight:800;
+transition:.25s
+}
+
+.primary-btn{
+color:#173a2b;
+background:linear-gradient(135deg,#d9f2df,#91cba7);
+box-shadow:0 7px 20px rgba(90,180,120,.2)
+}
+
+.secondary-btn{
+color:white;
+background:rgba(255,255,255,.1);
+border:1px solid rgba(255,255,255,.3);
+backdrop-filter:blur(10px)
+}
+
+.primary-btn:hover,.secondary-btn:hover{transform:translateY(-3px)}
+
+.hero-visual{
+position:absolute;
+left:35px;
+bottom:25px;
+width:185px;
+height:185px;
+display:grid;
+place-items:center;
+color:rgba(190,239,205,.8);
+pointer-events:none
+}
+
+.hero-visual .phone{
+width:90px;
+height:145px;
+border:3px solid rgba(215,247,224,.55);
+border-radius:22px;
+display:grid;
+place-items:center;
+background:linear-gradient(145deg,rgba(255,255,255,.13),rgba(255,255,255,.03));
+box-shadow:0 0 45px rgba(114,220,155,.12),inset 0 0 20px rgba(255,255,255,.07);
+transform:rotate(-9deg)
+}
+
+.hero-visual .phone svg{
+width:48px;
+height:48px;
+color:#a7dfba
+}
+
+.hero-visual .orb{
+position:absolute;
+width:150px;
+height:150px;
+border-radius:50%;
+border:1px solid rgba(190,240,205,.2);
+box-shadow:0 0 0 22px rgba(190,240,205,.035)
+}
+
+.quick-info{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:12px;
+margin-top:20px
+}
+
+.info-card{
+padding:15px 10px;
+border-radius:20px;
+text-align:center;
+background:var(--glass);
+border:1px solid var(--border);
+backdrop-filter:blur(18px);
+box-shadow:0 7px 25px var(--shadow),inset 0 1px 0 white
+}
+
+.info-card svg{
+width:24px;
+height:24px;
+color:var(--green);
+margin-bottom:5px
+}
+
+.info-card strong{
+display:block;
+font-size:13px
+}
+
+.info-card small{
+font-size:10px;
+color:var(--soft)
+}
+
+.section{
+margin-top:52px;
+scroll-margin-top:30px
+}
+
+.section-heading{
+display:flex;
+align-items:center;
+gap:12px;
+margin-bottom:17px
+}
+
+.heading-icon{
+width:41px;
+height:41px;
+flex-shrink:0;
+display:grid;
+place-items:center;
+border-radius:14px;
+color:white;
+background:linear-gradient(145deg,#80b79b,#34765d);
+box-shadow:0 5px 15px rgba(52,118,93,.2)
+}
+
+.heading-icon svg{
+width:21px;
+height:21px
+}
+
+.section-heading h2{
+font-size:19px;
+font-weight:900
+}
+
+.section-heading p{
+font-size:11px;
+color:var(--soft)
+}
+
+.glass-card{
+padding:22px;
+border-radius:25px;
+background:linear-gradient(145deg,rgba(255,255,255,.75),rgba(246,250,243,.47));
+border:1px solid rgba(255,255,255,.9);
+box-shadow:0 12px 35px rgba(34,66,48,.075),inset 0 1px 0 rgba(255,255,255,.95),inset 0 -1px 0 rgba(67,140,114,.07);
+backdrop-filter:blur(22px);
+-webkit-backdrop-filter:blur(22px)
+}
+
+.glass-card p{
+font-size:13px;
+line-height:2.5;
+color:#5d7165;
+margin-bottom:12px
+}
+
+.glass-card p:last-child{margin-bottom:0}
+.glass-card strong{color:var(--dark)}
+
+.feature-list{
+margin-top:17px;
+display:grid;
+grid-template-columns:repeat(2,1fr);
+column-gap:28px;
+row-gap:19px
+}
+
+.feature{
+display:flex;
+align-items:flex-start;
+gap:12px;
+padding-bottom:14px;
+border-bottom:1px solid rgba(67,140,114,.16)
+}
+
+.feature-icon{
+width:39px;
+height:39px;
+border-radius:13px;
+background:rgba(67,140,114,.12);
+display:grid;
+place-items:center;
+color:var(--green);
+flex-shrink:0
+}
+
+.feature-icon svg{width:20px;height:20px}
+
+.feature h3{
+font-size:13px;
+margin-bottom:3px
+}
+
+.feature p{
+font-size:11px;
+line-height:2.1;
+color:var(--soft);
+margin:0
+}
+
+.highlight{
+margin-top:18px;
+padding:16px 18px;
+border-radius:19px;
+background:linear-gradient(135deg,rgba(67,140,114,.13),rgba(255,255,255,.55));
+border:1px solid rgba(67,140,114,.2)
+}
+
+.highlight-title{
+font-weight:900;
+font-size:13px;
+margin-bottom:5px
+}
+
+.highlight p{
+font-size:12px;
+margin:0;
+line-height:2.3;
+color:#5d7165
+}
+
+.warning{
+margin-top:16px;
+padding:15px 17px;
+border-radius:18px;
+background:rgba(221,173,95,.12);
+border:1px solid rgba(190,145,67,.23)
+}
+
+.warning strong{
+display:block;
+font-size:12px;
+color:#85602e;
+margin-bottom:4px
+}
+
+.warning p{
+font-size:11px;
+color:#79684f;
+line-height:2.2;
+margin:0
+}
+
+.tips-list{
+display:grid;
+gap:10px;
+margin-top:15px
+}
+
+.tip{
+display:flex;
+align-items:flex-start;
+gap:11px;
+padding:10px 0;
+border-bottom:1px solid rgba(67,140,114,.14)
+}
+
+.tip:last-child{border-bottom:0}
+
+.tip svg{
+color:var(--green);
+margin-top:5px;
+width:18px;
+height:18px
+}
+
+.tip p{
+margin:0;
+font-size:12px;
+line-height:2.2;
+color:#5d7165
+}
+
+.tip a{
+font-weight:700;
+text-decoration:underline;
+text-decoration-color:rgba(67,140,114,.5);
+text-underline-offset:4px
+}
+
+.mode-list{
+display:grid;
+gap:17px;
+margin-top:18px
+}
+
+.mode-row{
+display:flex;
+align-items:flex-start;
+gap:13px
+}
+
+.mode-number{
+width:33px;
+height:33px;
+display:grid;
+place-items:center;
+border-radius:11px;
+color:#34765d;
+background:rgba(67,140,114,.14);
+font-weight:900;
+font-size:12px;
+flex-shrink:0
+}
+
+.mode-row h3{
+font-size:13px;
+margin-bottom:3px
+}
+
+.mode-row p{
+font-size:11px;
+color:var(--soft);
+line-height:2.2;
+margin:0
+}
+
+.setting-path{
+display:inline-block;
+direction:rtl;
+padding:4px 10px;
+margin:4px 0;
+border-radius:9px;
+background:rgba(67,140,114,.1);
+border:1px solid rgba(67,140,114,.15);
+font-size:11px;
+font-weight:800;
+color:#34765d
+}
+
+.rate-table{
+width:100%;
+border-collapse:separate;
+border-spacing:0;
+margin-top:17px;
+overflow:hidden;
+border-radius:15px;
+border:1px solid rgba(67,140,114,.16);
+font-size:11px
+}
+
+.rate-table th,.rate-table td{
+padding:12px 9px;
+text-align:center;
+border-bottom:1px solid rgba(67,140,114,.12);
+line-height:1.9
+}
+
+.rate-table th{
+background:rgba(67,140,114,.12);
+color:#315d49;
+font-weight:900
+}
+
+.rate-table td{
+background:rgba(255,255,255,.4);
+color:#617267
+}
+
+.rate-table tr:last-child td{border-bottom:0}
+
+.visual-grid{
+display:grid;
+grid-template-columns:repeat(2,1fr);
+gap:13px;
+margin-top:19px
+}
+
+.visual-card{
+min-height:175px;
+padding:18px;
+border-radius:21px;
+position:relative;
+overflow:hidden;
+background:linear-gradient(145deg,#1d4033,#356b52);
+color:white;
+border:1px solid rgba(255,255,255,.8);
+box-shadow:0 8px 22px rgba(34,66,48,.1)
+}
+
+.visual-card:nth-child(2){background:linear-gradient(145deg,#243d4a,#426c76)}
+.visual-card:nth-child(3){background:linear-gradient(145deg,#394a39,#70875d)}
+.visual-card:nth-child(4){background:linear-gradient(145deg,#3b354b,#71618d)}
+
+.visual-card::after{
+content:"";
+position:absolute;
+width:130px;
+height:130px;
+border-radius:50%;
+background:rgba(255,255,255,.08);
+left:-45px;
+bottom:-65px
+}
+
+.visual-card svg{
+width:34px;
+height:34px;
+color:#bce5c7;
+margin-bottom:13px
+}
+
+.visual-card h3{
+font-size:13px;
+position:relative;
+z-index:1
+}
+
+.visual-card p{
+font-size:10px;
+color:rgba(255,255,255,.75);
+line-height:2.1;
+margin-top:5px;
+position:relative;
+z-index:1
+}
+
+.brand-grid{
+display:grid;
+grid-template-columns:repeat(2,1fr);
+gap:12px;
+margin-top:18px
+}
+
+.brand-card{
+padding:16px;
+border-radius:18px;
+background:rgba(255,255,255,.5);
+border:1px solid rgba(67,140,114,.15)
+}
+
+.brand-card h3{
+font-size:13px;
+color:#315d49;
+margin-bottom:7px
+}
+
+.brand-card p{
+font-size:11px;
+line-height:2.2;
+margin:0;
+color:#64766a
+}
+
+.checklist{
+display:grid;
+gap:11px;
+margin-top:15px
+}
+
+.check-item{
+display:flex;
+align-items:flex-start;
+gap:10px;
+padding:10px 12px;
+border-radius:13px;
+background:rgba(255,255,255,.42);
+border:1px solid rgba(67,140,114,.12)
+}
+
+.check-item input{
+width:17px;
+height:17px;
+margin-top:6px;
+accent-color:#438c72;
+flex-shrink:0
+}
+
+.check-item label{
+font-size:12px;
+color:#52695b;
+line-height:2.1;
+cursor:pointer
+}
+
+.check-progress{
+margin-top:17px;
+font-size:11px;
+font-weight:800;
+color:var(--green)
+}
+
+.progress-track{
+height:7px;
+border-radius:20px;
+background:rgba(67,140,114,.12);
+overflow:hidden;
+margin-top:8px
+}
+
+.progress-fill{
+height:100%;
+width:0;
+border-radius:20px;
+background:linear-gradient(90deg,#80b79b,#34765d);
+transition:width .3s
+}
+
+.footer-area{
+margin-top:55px;
+padding:25px 20px;
+border-radius:30px;
+background:
+radial-gradient(circle at 10% 90%,rgba(67,140,114,.15),transparent 35%),
+radial-gradient(circle at 90% 5%,rgba(255,255,255,.95),transparent 40%),
+linear-gradient(135deg,#f6faf2,#e0eadf);
+border:1px solid rgba(255,255,255,.95);
+box-shadow:0 20px 50px rgba(34,66,48,.12),inset 0 1px 0 white
+}
+
+.google-capsule{
+display:flex;
+align-items:center;
+justify-content:center;
+gap:9px;
+width:100%;
+min-height:52px;
+padding:11px 16px;
+border-radius:50px;
+color:#51483d;
+font-size:12px;
+font-weight:800;
+text-align:center;
+background:linear-gradient(110deg,rgba(66,133,244,.16),rgba(234,67,53,.13),rgba(251,188,5,.18),rgba(52,168,83,.16)),rgba(255,255,255,.72);
+border:1px solid rgba(255,255,255,.95);
+box-shadow:0 8px 22px rgba(34,66,48,.08),inset 0 2px 7px rgba(255,255,255,.95),inset 0 -3px 8px rgba(34,66,48,.08);
+backdrop-filter:blur(15px);
+-webkit-backdrop-filter:blur(15px);
+transition:transform .25s,box-shadow .25s
+}
+
+.google-capsule:hover{
+transform:translateY(-2px);
+box-shadow:0 11px 25px rgba(34,66,48,.12)
+}
+
+.google-capsule svg{
+width:19px;
+height:19px;
+color:#4285f4
+}
+
+.google-word{
+direction:ltr;
+font-weight:900;
+letter-spacing:-.3px
+}
+
+.apex-news-capsule{
+position:relative;
+isolation:isolate;
+overflow:hidden;
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:12px;
+width:100%;
+min-height:59px;
+margin-top:12px;
+padding:10px 17px;
+border-radius:50px;
+color:#40584b;
+background:linear-gradient(105deg,rgba(128,183,155,.25),rgba(255,255,255,.58),rgba(130,166,185,.18)),rgba(255,255,255,.46);
+border:1px solid rgba(255,255,255,.88);
+box-shadow:0 9px 25px rgba(34,66,48,.09),inset 0 1px 0 rgba(255,255,255,.95),inset 0 -3px 9px rgba(34,66,48,.05);
+backdrop-filter:blur(19px);
+-webkit-backdrop-filter:blur(19px);
+transition:transform .25s,box-shadow .25s
+}
+
+.apex-news-capsule::before,.apex-news-capsule::after{
+content:"";
+position:absolute;
+z-index:-1;
+width:130px;
+height:130px;
+border-radius:50%;
+filter:blur(20px)
+}
+
+.apex-news-capsule::before{
+right:-40px;
+top:-75px;
+background:rgba(128,183,155,.28)
+}
+
+.apex-news-capsule::after{
+left:-40px;
+bottom:-75px;
+background:rgba(130,166,185,.2)
+}
+
+.apex-news-capsule:hover{
+transform:translateY(-3px);
+box-shadow:0 13px 30px rgba(34,66,48,.13)
+}
+
+.news-left{
+display:flex;
+align-items:center;
+gap:11px;
+min-width:0
+}
+
+.news-icon{
+width:37px;
+height:37px;
+display:grid;
+place-items:center;
+border-radius:50%;
+color:#438c72;
+background:rgba(255,255,255,.68);
+border:1px solid rgba(255,255,255,.9);
+box-shadow:0 3px 10px rgba(34,66,48,.07)
+}
+
+.news-icon svg{width:19px;height:19px}
+
+.news-text{
+font-size:12px;
+font-weight:900;
+white-space:nowrap
+}
+
+.news-subtitle{
+display:block;
+font-size:9px;
+font-weight:500;
+color:#819187;
+line-height:1.5
+}
+
+.news-arrow{
+width:30px;
+height:30px;
+display:grid;
+place-items:center;
+border-radius:50%;
+color:#438c72;
+background:rgba(255,255,255,.58);
+flex-shrink:0
+}
+
+.news-arrow svg{width:16px;height:16px}
+
+.footer-note{
+text-align:center;
+font-size:10px;
+color:#829187;
+margin-top:17px
+}
+
+.sources-section{
+margin-top:48px;
+margin-bottom:35px
+}
+
+.footer{
+text-align:center;
+padding:25px 10px 35px;
+color:#819187;
+font-size:11px
+}
+
+.footer strong{
+color:var(--dark);
+font-size:15px
+}
+
+.reveal{
+opacity:0;
+transform:translateY(20px);
+transition:opacity .6s ease,transform .6s ease
+}
+
+.reveal.visible{
+opacity:1;
+transform:translateY(0)
+}
+
+@media(max-width:600px){
+.hero{
+min-height:420px;
+padding:24px;
+border-radius:25px
+}
+.hero h1{font-size:36px}
+.hero p{font-size:12px}
+.hero-visual{
+left:-20px;
+bottom:-5px;
+opacity:.55;
+transform:scale(.8)
+}
+.quick-info{gap:8px}
+.info-card{padding:13px 5px}
+.info-card strong{font-size:11px}
+.info-card small{font-size:9px}
+.section{margin-top:43px}
+.section-heading h2{font-size:16px}
+.glass-card{padding:17px;border-radius:21px}
+.glass-card p{font-size:12px}
+.feature-list{column-gap:15px;row-gap:14px}
+.feature{gap:9px}
+.feature-icon{width:34px;height:34px;border-radius:11px}
+.feature h3{font-size:12px}
+.feature p{font-size:10px}
+.visual-grid{gap:9px}
+.visual-card{padding:14px;min-height:165px}
+.footer-area{padding:20px 14px}
+.news-text{font-size:11px}
+.news-subtitle{font-size:9px}
+.rate-table th,.rate-table td{padding:10px 5px;font-size:10px}
+.brand-grid{gap:8px}
+.brand-card{padding:12px}
+}
+
+@media(max-width:370px){
+.visual-grid,.brand-grid{grid-template-columns:1fr}
+.feature-list{grid-template-columns:1fr}
+.hero h1{font-size:32px}
+}
+
+@media(prefers-reduced-motion:reduce){
+html{scroll-behavior:auto}
+.reveal{opacity:1;transform:none;transition:none}
+}
+</style>
+</head>
+
+<body>
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+
+<symbol id="i-arrow" viewBox="0 0 24 24">
+<path d="M7 17 17 7M7 7h10v10"/>
+</symbol>
+
+<symbol id="i-sparkles" viewBox="0 0 24 24">
+<path d="m12 3 1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3Z"/>
+<path d="m19 14 1 2.5 2.5 1-2.5 1L19 21l-1-2.5-2.5-1 2.5-1L19 14Z"/>
+</symbol>
+
+<symbol id="i-phone" viewBox="0 0 24 24">
+<rect x="5" y="2" width="14" height="20" rx="3"/>
+<path d="M11 18h2"/>
+</symbol>
+
+<symbol id="i-battery" viewBox="0 0 24 24">
+<rect x="2" y="7" width="18" height="10" rx="2"/>
+<path d="M22 10v4"/>
+<path d="m13 8-4 5h3l-1 3 4-5h-3l1-3Z"/>
+</symbol>
+
+<symbol id="i-thermometer" viewBox="0 0 24 24">
+<path d="M14 14.76V5a3 3 0 0 0-6 0v9.76a5 5 0 1 0 6 0Z"/>
+<path d="M11 11v7"/>
+</symbol>
+
+<symbol id="i-gauge" viewBox="0 0 24 24">
+<path d="M12 14 16 8"/>
+<path d="M20.2 16a9 9 0 1 0-16.4 0"/>
+<path d="M5 19h14"/>
+<circle cx="12" cy="14" r="1"/>
+</symbol>
+
+<symbol id="i-wifi" viewBox="0 0 24 24">
+<path d="M5 9a11 11 0 0 1 14 0M8 12a6.5 6.5 0 0 1 8 0M11 15a2 2 0 0 1 2 0M12 19h.01"/>
+</symbol>
+
+<symbol id="i-network" viewBox="0 0 24 24">
+<path d="M5 18v-3M10 18V9M15 18V5M20 18V2"/>
+<path d="M3 21h19"/>
+</symbol>
+
+<symbol id="i-settings" viewBox="0 0 24 24">
+<circle cx="12" cy="12" r="3"/>
+<path d="M19.4 15 21 16.2l-1.5 2.5-1.9-.6a8 8 0 0 1-1.8 1l-.3 1.9h-3l-.3-1.9a8 8 0 0 1-1.8-1l-1.9.6L7 16.2 8.6 15a8 8 0 0 1 0-2L7 11.8l1.5-2.5 1.9.6a8 8 0 0 1 1.8-1l.3-1.9h3l.3 1.9a8 8 0 0 1 1.8 1l1.9-.6 1.5 2.5-1.6 1.2a8 8 0 0 1 0 2Z"/>
+</symbol>
+
+<symbol id="i-cpu" viewBox="0 0 24 24">
+<rect x="5" y="5" width="14" height="14" rx="2"/>
+<rect x="9" y="9" width="6" height="6" rx="1"/>
+<path d="M9 1v4M15 1v4M9 19v4M15 19v4M1 9h4M1 15h4M19 9h4M19 15h4"/>
+</symbol>
+
+<symbol id="i-check" viewBox="0 0 24 24">
+<path d="m5 12 4 4L19 6"/>
+</symbol>
+
+<symbol id="i-shield" viewBox="0 0 24 24">
+<path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/>
+<path d="m9 12 2 2 4-4"/>
+</symbol>
+
+<symbol id="i-browser" viewBox="0 0 24 24">
+<rect x="2" y="3" width="20" height="18" rx="3"/>
+<path d="M2 9h20M6 6h.01M10 6h.01M14 6h.01"/>
+</symbol>
+
+<symbol id="i-game" viewBox="0 0 24 24">
+<path d="M6 9h12a4 4 0 0 1 3.8 5.3l-1.2 3.6a2 2 0 0 1-3.3.8L14 16H10l-3.3 2.7a2 2 0 0 1-3.3-.8l-1.2-3.6A4 4 0 0 1 6 9Z"/>
+<path d="M7 12v4M5 14h4M16 13h.01M19 15h.01"/>
+</symbol>
+
+<symbol id="i-news" viewBox="0 0 24 24">
+<path d="M4 4h16v16H4z"/>
+<path d="M8 8h8M8 12h8M8 16h5"/>
+</symbol>
+
+<symbol id="i-google" viewBox="0 0 24 24">
+<path d="M21.6 12.23c0-.71-.06-1.39-.18-2.05H12v3.88h5.38a4.6 4.6 0 0 1-2 3.02v2.52h3.24c1.9-1.75 2.98-4.33 2.98-7.37Z" fill="#4285F4" stroke="none"/>
+<path d="M12 22c2.7 0 4.96-.9 6.62-2.4l-3.24-2.52c-.9.6-2.04.96-3.38.96-2.6 0-4.8-1.76-5.59-4.13H3.06v2.6A10 10 0 0 0 12 22Z" fill="#34A853" stroke="none"/>
+<path d="M6.41 13.91A6 6 0 0 1 6.1 12c0-.66.11-1.3.31-1.91V7.49H3.06A10 10 0 0 0 2 12c0 1.62.39 3.15 1.06 4.51l3.35-2.6Z" fill="#FBBC05" stroke="none"/>
+<path d="M12 5.96c1.47 0 2.79.51 3.83 1.52l2.87-2.87C16.95 2.99 14.7 2 12 2a10 10 0 0 0-8.94 5.49l3.35 2.6C7.2 7.72 9.4 5.96 12 5.96Z" fill="#EA4335" stroke="none"/>
+</symbol>
+
+</svg>
+
+<header class="header">
+<a href="./index.html" class="logo">
+<span class="logo-mark">A</span>
+<span>Apex<small>فضای ایده‌های تازه</small></span>
+</a>
+<a href="./index.html" class="back-btn">
+<svg><use href="#i-arrow"/></svg>
+بازگشت به Apex
+</a>
+</header>
+
+<main class="container">
+
+<section class="hero">
+<div class="hero-content">
+<span class="hero-tag">
+<svg><use href="#i-battery"/></svg>
+راهنمای کاربردی مدیریت باتری و دمای گوشی
+</span>
+<h1>باتری بیشتر،<br><span>دمای کمتر!</span></h1>
+<p>
+گوشی‌ات موقع بازی داغ می‌کند یا هنگام وب‌گردی سنگین شارژ زیادی از دست می‌دهد؟
+در این راهنما روش‌های واقعی و قابل‌اجرا برای کاهش مصرف انرژی و کنترل گرما را
+برای سامسونگ، شیائومی، ردمی، پوکو، گوگل پیکسل، ناتینگ و آیفون بررسی می‌کنیم.
+</p>
+<div class="hero-buttons">
+<a href="#refresh-rate" class="primary-btn">شروع بهینه‌سازی <svg><use href="#i-arrow"/></svg></a>
+<a href="#checklist" class="secondary-btn">چک‌لیست نهایی <svg><use href="#i-check"/></svg></a>
+</div>
+</div>
+<div class="hero-visual"><div class="orb"></div><div class="phone"><svg><use href="#i-battery"/></svg></div></div>
+</section>
+
+<div class="quick-info reveal">
+<div class="info-card"><svg><use href="#i-gauge"/></svg><strong>Refresh Rate</strong><small>مدیریت نرخ نوسازی</small></div>
+<div class="info-card"><svg><use href="#i-network"/></svg><strong>Network</strong><small>بهینه‌سازی اتصال</small></div>
+<div class="info-card"><svg><use href="#i-thermometer"/></svg><strong>Thermal</strong><small>کنترل فشار و دما</small></div>
+</div>
+
+<section class="section reveal" id="intro">
+<div class="section-heading"><span class="heading-icon"><svg><use href="#i-sparkles"/></svg></span><div><h2>چرا گوشی هنگام بازی یا وب‌گردی داغ می‌شود؟</h2><p>اول علت را بشناسیم، بعد سراغ تنظیمات برویم</p></div></div>
+<div class="glass-card">
+<p>هنگام اجرای بازی‌های سنگین یا بازکردن چندین صفحه وب، بخش‌هایی مثل پردازنده اصلی (CPU)، پردازنده گرافیکی (GPU)، نمایشگر و مودم اینترنت فعالیت بیشتری دارند. این فعالیت می‌تواند مصرف انرژی و تولید گرما را افزایش دهد.</p>
+<p>برای نمونه، اجرای یک بازی با نرخ ۱۲۰ فریم در ثانیه معمولاً پردازش بیشتری از اجرای همان بازی با ۶۰ فریم می‌خواهد. روشنایی زیاد نمایشگر، اتصال ضعیف شبکه، پخش خودکار ویدئوها و فعالیت بعضی برنامه‌ها در پس‌زمینه هم می‌توانند در مصرف بیشتر باتری نقش داشته باشند.</p>
+<p>اگر دمای دستگاه بیش از حد بالا برود، سیستم ممکن است برای محافظت از قطعات، سرعت پردازنده را محدود کند. به همین دلیل گاهی گوشی داغ می‌شود و هم‌زمان افت فریم یا کندی را تجربه می‌کنی.</p>
+<div class="visual-grid">
+<div class="visual-card"><svg><use href="#i-cpu"/></svg><h3>پردازش سنگین</h3><p>فعالیت مداوم CPU و GPU انرژی و گرمای بیشتری ایجاد می‌کند.</p></div>
+<div class="visual-card"><svg><use href="#i-network"/></svg><h3>شبکه ناپایدار</h3><p>حفظ ارتباط در شرایط سیگنال ضعیف می‌تواند مصرف انرژی را بالا ببرد.</p></div>
+<div class="visual-card"><svg><use href="#i-phone"/></svg><h3>نمایشگر پرمصرف</h3><p>روشنایی زیاد و نرخ نوسازی بالا می‌توانند شارژ بیشتری مصرف کنند.</p></div>
+<div class="visual-card"><svg><use href="#i-thermometer"/></svg><h3>افزایش دما</h3><p>گرمای بیش از حد ممکن است باعث محدودشدن خودکار عملکرد شود.</p></div>
+</div>
+<div class="highlight"><div class="highlight-title">اصل مهم بهینه‌سازی</div><p>قرار نیست همه قابلیت‌های گوشی را خاموش کنی؛ هدف این است که فشارهای غیرضروری را کم کنی و بین عملکرد، دما و شارژدهی تعادل بسازی.</p></div>
+</div>
+</section>
+
+<section class="section reveal" id="refresh-rate">
+<div class="section-heading"><span class="heading-icon"><svg><use href="#i-gauge"/></svg></span><div><h2>۱. نرخ فریم بازی و نرخ نوسازی نمایشگر را تنظیم کن</h2><p>یکی از مؤثرترین راه‌ها برای کاهش فشار پردازشی</p></div></div>
+<div class="glass-card">
+<p>نرخ فریم (FPS) تعداد تصاویری است که بازی در هر ثانیه نمایش می‌دهد. هرچه نرخ فریم بالاتر باشد، دستگاه معمولاً باید پردازش بیشتری انجام دهد. اگر گوشی هنگام بازی گرم می‌شود، پایین‌آوردن نرخ فریم می‌تواند کمک‌کننده باشد.</p>
+<div class="feature-list">
+<div class="feature"><span class="feature-icon"><svg><use href="#i-game"/></svg></span><div><h3>نرخ فریم متعادل</h3><p>اگر بازی روی ۹۰ یا ۱۲۰ فریم اجرا می‌شود، ۶۰ فریم یا گزینه پایین‌تر را امتحان کن.</p></div></div>
+<div class="feature"><span class="feature-icon"><svg><use href="#i-gauge"/></svg></span><div><h3>گرافیک منطقی</h3><p>کاهش سایه‌ها، افکت‌ها و کیفیت بافت‌ها می‌تواند فشار GPU را کمتر کند.</p></div></div>
+<div class="feature"><span class="feature-icon"><svg><use href="#i-phone"/></svg></span><div><h3>نرخ نوسازی نمایشگر</h3><p>در صورت نیاز، حالت ۶۰ هرتز یا Standard را به‌جای نرخ بالاتر انتخاب کن.</p></div></div>
+<div class="feature"><span class="feature-icon"><svg><use href="#i-settings"/></svg></span><div><h3>حالت تطبیقی</h3><p>اگر گوشی نرخ نوسازی تطبیقی دارد، می‌تواند متناسب با محتوا آن را تغییر دهد.</p></div></div>
+</div>
+<table class="rate-table"><thead><tr><th>تنظیم</th><th>اثر احتمالی</th><th>پیشنهاد</th></tr></thead><tbody>
+<tr><td>۱۲۰ FPS</td><td>پردازش و مصرف بیشتر</td><td>برای گوشی خنک و قدرتمند</td></tr>
+<tr><td>۶۰ FPS</td><td>تعادل عملکرد و مصرف</td><td>گزینه مناسب برای شروع</td></tr>
+<tr><td>۳۰ FPS</td><td>فشار پردازشی کمتر</td><td>برای اولویت‌دادن به شارژدهی</td></tr>
+</tbody></table>
+<div class="warning"><strong>نکته درباره آیفون</strong><p>در بیشتر مدل‌های آیفون امکان انتخاب دستی نرخ نوسازی نمایشگر وجود ندارد. مدل‌های دارای ProMotion نرخ نوسازی را به‌صورت تطبیقی مدیریت می‌کنند و گزینه Limit Frame Rate در برخی مدل‌ها و نسخه‌ها در دسترس است.</p></div>
+</div>
+</section>
+
+<section class="section reveal" id="display">
+<div class="section-heading"><span class="heading-icon"><svg><use href="#i-phone"/></svg></span><div><h2>۲. روشنایی نمایشگر را بی‌دلیل بالا نگه ندار</h2><p>نمایشگر هم سهم مهمی در مصرف باتری دارد</p></div></div>
+<div class="glass-card">
+<p>روشنایی زیاد، به‌خصوص هنگام استفاده طولانی، می‌تواند مصرف باتری را افزایش دهد. روشنایی را متناسب با محیط تنظیم کن و اگر شرایط مناسب است، از روشنایی خودکار استفاده کن.</p>
+<p>در گوشی‌هایی که نرخ نوسازی ۹۰ یا ۱۲۰ هرتز دارند، در صورت نیاز می‌توانی حالت استاندارد یا نرخ پایین‌تر را انتخاب کنی. البته حالت تطبیقی در بسیاری از گوشی‌ها انتخاب خوبی است و لازم نیست همیشه آن را غیرفعال کنی.</p>
+<div class="mode-list">
+<div class="mode-row"><span class="mode-number">۱</span><div><h3>اندروید؛ تنظیم نمایشگر</h3><p>مسیر معمول برای روشنایی و نرخ نوسازی:</p><span class="setting-path">Settings (تنظیمات) ← Display (نمایشگر) ← Brightness (روشنایی) / Refresh rate (نرخ نوسازی)</span></div></div>
+<div class="mode-row"><span class="mode-number">۲</span><div><h3>آیفون؛ تنظیم نمایشگر</h3><p><span class="setting-path">Settings (تنظیمات) ← Display & Brightness (نمایشگر و روشنایی)</span></p><p>در مدل‌های پشتیبانی‌شده، گزینه Limit Frame Rate (محدودکردن نرخ فریم) ممکن است در مسیر Accessibility (دسترس‌پذیری) ← Motion (حرکت) باشد.</p></div></div>
+</div>
+<div class="warning"><strong>توجه</strong><p>نام و محل گزینه‌ها با توجه به مدل و نسخه سیستم‌عامل فرق می‌کند. همه آیفون‌ها هم گزینه دستی نرخ نوسازی ندارند.</p></div>
+</div>
+</section>
+
+<section class="section reveal" id="background">
+<div class="section-heading"><span class="heading-icon"><svg><use href="#i-battery"/></svg></span><div><h2>۳. فعالیت برنامه‌های پس‌زمینه را مدیریت کن</h2><p>برنامه‌های غیرضروری را شناسایی کن، نه اینکه همه را ببندی</p></div></div>
+<div class="glass-card">
+<p>برخی برنامه‌ها حتی وقتی باز نیستند، ممکن است اطلاعات همگام‌سازی کنند، مکان را بررسی کنند یا اعلان دریافت کنند. محدودکردن فعالیت برنامه‌هایی که به کار دائمی نیاز ندارند می‌تواند به کاهش مصرف کمک کند.</p>
+<div class="tips-list">
+<div class="tip"><svg><use href="#i-check"/></svg><p>ابتدا از بخش مصرف باتری ببین کدام برنامه واقعاً مصرف بالایی دارد.</p></div>
+<div class="tip"><svg><use href="#i-check"/></svg><p>برنامه‌هایی را که به اعلان فوری نیاز ندارند، در صورت امکان از فعالیت غیرضروری پس‌زمینه محدود کن.</p></div>
+<div class="tip"><svg><use href="#i-check"/></svg><p>برنامه‌های پاک‌سازی رم و افزایش سرعت ناشناس نصب نکن؛ این ابزارها همیشه مفید نیستند و ممکن است خودشان منابع مصرف کنند.</p></div>
+</div>
+<div class="brand-grid">
+<div class="brand-card"><h3>Samsung / One UI</h3><p><span class="setting-path">Settings (تنظیمات) ← Battery (باتری) ← Background usage limits (محدودیت استفاده در پس‌زمینه)</span><br>مصرف برنامه‌ها: Battery (باتری) ← Battery usage (مصرف باتری).</p></div>
+<div class="brand-card"><h3>Xiaomi / Redmi / POCO</h3><p><span class="setting-path">Settings (تنظیمات) ← Battery (باتری) ← App battery saver (بهینه‌سازی باتری برنامه‌ها)</span><br>نام گزینه‌ها در HyperOS و MIUI ممکن است متفاوت باشد.</p></div>
+<div class="brand-card"><h3>Google Pixel</h3><p><span class="setting-path">Settings (تنظیمات) ← Apps (برنامه‌ها) ← See all apps (مشاهده همه برنامه‌ها) ← انتخاب برنامه ← App battery usage (مصرف باتری برنامه)</span></p></div>
+<div class="brand-card"><h3>Nothing OS</h3><p><span class="setting-path">Settings (تنظیمات) ← Apps (برنامه‌ها) ← انتخاب برنامه ← App battery usage (مصرف باتری برنامه)</span><br>مسیر دقیق به نسخه سیستم‌عامل بستگی دارد.</p></div>
+<div class="brand-card"><h3>iPhone / iOS</h3><p><span class="setting-path">Settings (تنظیمات) ← General (عمومی) ← Background App Refresh (تازه‌سازی برنامه در پس‌زمینه)</span><br>برای بررسی مصرف: Settings (تنظیمات) ← Battery (باتری).</p></div>
+</div>
+<div class="warning"><strong>محدودیت بیش از حد ایجاد نکن</strong><p>اگر فعالیت پس‌زمینه یک برنامه را محدود کنی، ممکن است اعلان‌ها با تأخیر برسند یا همگام‌سازی آن تا زمان بازکردن برنامه انجام نشود. برنامه‌های پیام‌رسان و موارد ضروری را بی‌دلیل محدود نکن.</p></div>
+</div>
+</section>
+
+<section class="section reveal" id="network">
+<div class="section-heading"><span class="heading-icon"><svg><use href="#i-network"/></svg></span><div><h2>۴. اتصال اینترنت مناسب‌تری انتخاب کن</h2><p>شبکه ضعیف می‌تواند مصرف انرژی را بیشتر کند</p></div></div>
+<div class="glass-card">
+<p>وقتی سیگنال شبکه ضعیف است، گوشی ممکن است برای حفظ ارتباط تلاش بیشتری انجام دهد. این موضوع در بازی آنلاین، تماس اینترنتی و وب‌گردی طولانی می‌تواند روی مصرف باتری اثر بگذارد.</p>
+<div class="feature-list">
+<div class="feature"><span class="feature-icon"><svg><use href="#i-wifi"/></svg></span><div><h3>Wi-Fi پایدار</h3><p>اگر وای‌فای مطمئن و پایدار در دسترس است، برای دانلود و بازی طولانی آن را امتحان کن.</p></div></div>
+<div class="feature"><span class="feature-icon"><svg><use href="#i-network"/></svg></span><div><h3>انتخاب شبکه مناسب</h3><p>در منطقه‌ای با پوشش ضعیف 5G، بررسی 4G می‌تواند مفید باشد؛ نتیجه به شبکه بستگی دارد.</p></div></div>
+<div class="feature"><span class="feature-icon"><svg><use href="#i-browser"/></svg></span><div><h3>ویدئوی خودکار</h3><p>پخش خودکار ویدئو و بارگذاری محتوای غیرضروری را در صورت امکان محدود کن.</p></div></div>
+<div class="feature"><span class="feature-icon"><svg><use href="#i-settings"/></svg></span><div><h3>اتصال‌های بلااستفاده</h3><p>قابلیت‌هایی مثل هات‌اسپات را وقتی نیازی به آن‌ها نداری خاموش کن.</p></div></div>
+</div>
+<p>مسیر معمول انتخاب نوع شبکه در اندروید:</p>
+<span class="setting-path">Settings (تنظیمات) ← Network & Internet (شبکه و اینترنت) ← SIMs / Mobile Network (سیم‌کارت / شبکه تلفن همراه) ← Preferred network type (نوع شبکه ترجیحی)</span>
+<div class="warning"><strong>یادت باشد</strong><p>این مسیر در سامسونگ، شیائومی و نسخه‌های مختلف اندروید ممکن است جابه‌جا شده باشد. لازم نیست 5G را در همه شرایط خاموش کنی؛ فقط در مناطقی که پوشش آن ضعیف است، تفاوت مصرف را بررسی کن.</p></div>
+</div>
+</section>
+
+<section class="section reveal" id="heat">
+<div class="section-heading"><span class="heading-icon"><svg><use href="#i-thermometer"/></svg></span><div><h2>۵. از افزایش بیش از حد دمای گوشی جلوگیری کن</h2><p>محیط استفاده و عادت‌های روزانه هم مهم‌اند</p></div></div>
+<div class="glass-card">
+<div class="tips-list">
+<div class="tip"><svg><use href="#i-check"/></svg><p>هنگام بازی سنگین، گوشی را زیر نور مستقیم خورشید یا در محیط بسیار گرم قرار نده.</p></div>
+<div class="tip"><svg><use href="#i-check"/></svg><p>اگر قاب گوشی گرما را نگه می‌دارد، هنگام داغ‌شدن و در محیط امن می‌توانی آن را موقتاً جدا کنی.</p></div>
+<div class="tip"><svg><use href="#i-check"/></svg><p>اگر دستگاه هنگام شارژ به‌شدت گرم می‌شود، استفاده سنگین را متوقف کن و اجازه بده خنک شود.</p></div>
+<div class="tip"><svg><use href="#i-check"/></svg><p>اگر دما غیرعادی بالا رفت، بازی و فعالیت سنگین را متوقف کن و به دستگاه فرصت خنک‌شدن طبیعی بده.</p></div>
+</div>
+<div class="warning"><strong>این کار را انجام نده</strong><p>برای خنک‌کردن گوشی آن را داخل یخچال یا فریزر نگذار. تغییر ناگهانی دما و ایجاد رطوبت می‌تواند به دستگاه آسیب برساند. اجازه بده گوشی به‌صورت طبیعی خنک شود.</p></div>
+</div>
+</section>
+
+<section class="section reveal" id="power-saving">
+<div class="section-heading"><span class="heading-icon"><svg><use href="#i-shield"/></svg></span><div><h2>۶. حالت ذخیره انرژی را در زمان مناسب فعال کن</h2><p>مفید است، اما برای همه شرایط بهترین گزینه نیست</p></div></div>
+<div class="glass-card">
+<p>حالت ذخیره انرژی می‌تواند فعالیت پس‌زمینه، همگام‌سازی یا بعضی قابلیت‌های پرمصرف را محدود کند. وقتی شارژ کمی داری یا به زمان استفاده بیشتری نیاز داری، فعال‌کردن آن می‌تواند مفید باشد.</p>
+<div class="brand-grid">
+<div class="brand-card"><h3>Android</h3><p><span class="setting-path">Settings (تنظیمات) ← Battery (باتری) ← Battery Saver / Power Saving (ذخیره باتری / ذخیره نیرو)</span></p></div>
+<div class="brand-card"><h3>iPhone</h3><p><span class="setting-path">Settings (تنظیمات) ← Battery (باتری) ← Low Power Mode (حالت کم‌مصرف)</span></p></div>
+</div>
+<div class="highlight"><div class="highlight-title">نکته مهم</div><p>حالت ذخیره انرژی ممکن است عملکرد بعضی برنامه‌ها، همگام‌سازی پس‌زمینه یا نرخ نوسازی نمایشگر را محدود کند. اگر هنگام بازی به حداکثر عملکرد نیاز داری، نتیجه را با توجه به تجربه خودت بررسی کن.</p></div>
+</div>
+</section>
+
+<section class="section reveal" id="battery-usage">
+<div class="section-heading"><span class="heading-icon"><svg><use href="#i-battery"/></svg></span><div><h2>۷. مصرف باتری را از تنظیمات خود گوشی بررسی کن</h2><p>اول عامل اصلی مصرف را پیدا کن</p></div></div>
+<div class="glass-card">
+<p>به‌جای نصب چند برنامه برای «افزایش عمر باتری»، ابتدا از ابزار داخلی سیستم‌عامل استفاده کن. این بخش نشان می‌دهد کدام برنامه‌ها بیشترین سهم را در مصرف باتری داشته‌اند.</p>
+<div class="brand-grid">
+<div class="brand-card"><h3>Android / بیشتر گوشی‌ها</h3><p><span class="setting-path">Settings (تنظیمات) ← Battery (باتری) ← Battery usage (مصرف باتری)</span></p></div>
+<div class="brand-card"><h3>iPhone / iOS</h3><p><span class="setting-path">Settings (تنظیمات) ← Battery (باتری)</span></p></div>
+</div>
+<p>اگر برنامه‌ای بدون دلیل مشخص مصرف زیادی دارد، به‌روزرسانی آن، بررسی تنظیماتش یا محدودکردن فعالیت غیرضروری آن می‌تواند کمک‌کننده باشد. گاهی هم مصرف بالا به‌دلیل استفاده واقعی و طولانی از همان برنامه است.</p>
+</div>
+</section>
+
+<section class="section reveal" id="checklist">
+<div class="section-heading"><span class="heading-icon"><svg><use href="#i-check"/></svg></span><div><h2>چک‌لیست نهایی بهینه‌سازی</h2><p>مواردی را که انجام داده‌ای علامت بزن</p></div></div>
+<div class="glass-card">
+<p>این چک‌لیست کمک می‌کند تنظیمات مهم را فراموش نکنی. لازم نیست همه گزینه‌ها را فعال یا غیرفعال کنی؛ هر مورد را متناسب با نیازت بررسی کن.</p>
+<div class="checklist" id="optimizationChecklist">
+<div class="check-item"><input type="checkbox" id="c1"><label for="c1">نرخ فریم بازی را متناسب با توان گوشی تنظیم کردم.</label></div>
+<div class="check-item"><input type="checkbox" id="c2"><label for="c2">در صورت نیاز، کیفیت گرافیکی بازی را کاهش دادم.</label></div>
+<div class="check-item"><input type="checkbox" id="c3"><label for="c3">روشنایی و نرخ نوسازی نمایشگر را بررسی کردم.</label></div>
+<div class="check-item"><input type="checkbox" id="c4"><label for="c4">برنامه‌های پرمصرف پس‌زمینه را شناسایی کردم.</label></div>
+<div class="check-item"><input type="checkbox" id="c5"><label for="c5">اتصال اینترنت مناسب و پایداری انتخاب کردم.</label></div>
+<div class="check-item"><input type="checkbox" id="c6"><label for="c6">هنگام داغ‌شدن بیش از حد، به گوشی فرصت خنک‌شدن می‌دهم.</label></div>
+<div class="check-item"><input type="checkbox" id="c7"><label for="c7">مصرف باتری برنامه‌ها را از تنظیمات گوشی بررسی کردم.</label></div>
+</div>
+<div class="check-progress" id="checkProgress">۰ از ۷ مورد انجام شده است</div>
+<div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+</div>
+</section>
+
+<section class="section reveal">
+<div class="section-heading"><span class="heading-icon"><svg><use href="#i-shield"/></svg></span><div><h2>جمع‌بندی</h2><p>بهینه‌سازی یعنی تعادل، نه خاموش‌کردن همه‌چیز</p></div></div>
+<div class="glass-card">
+<p>برای کاهش مصرف باتری و گرمای گوشی، لازم نیست تمام قابلیت‌های دستگاه را خاموش کنی. تنظیم منطقی نرخ فریم و گرافیک بازی، مدیریت روشنایی نمایشگر، بررسی برنامه‌های پرمصرف و استفاده از اتصال پایدار می‌توانند کمک‌کننده باشند.</p>
+<p>مهم‌تر از همه، اگر گوشی بیش از حد گرم شد، فعالیت سنگین را متوقف کن و اجازه بده به‌صورت طبیعی خنک شود. هیچ تنظیمی جای استفاده درست و رعایت شرایط دمایی مناسب را نمی‌گیرد.</p>
+<div class="highlight"><div class="highlight-title">نتیجه نهایی</div><p>بهترین تنظیمات، تنظیماتی هستند که با مدل گوشی و نوع استفاده تو هماهنگ باشند؛ نه الزاماً پایین‌ترین گرافیک یا خاموش‌بودن همه قابلیت‌ها.</p></div>
+</div>
+</section>
+
+<section class="footer-area reveal">
+<a class="google-capsule" href="https://www.google.com/preferences/favorites?q=flowarm.github.io/apex" target="_blank" rel="noopener noreferrer">
+<svg><use href="#i-google"/></svg>
+<span>Apex رو در گوگل نشان‌دار کن</span>
+<span class="google-word">Google</span>
+</a>
+<a class="apex-news-capsule" href="https://flowarm.github.io/apex/blog.html">
+<span class="news-left">
+<span class="news-icon"><svg><use href="#i-news"/></svg></span>
+<span><span class="news-text">از اخبار Apex جا نمونی!</span><span class="news-subtitle">تازه‌ترین خبرها و اتفاقات Apex</span></span>
+</span>
+<span class="news-arrow"><svg><use href="#i-arrow"/></svg></span>
+</a>
+<div class="footer-note">برای دنبال‌کردن خبرها و قابلیت‌های تازه، وبلاگ Apex رو ببین.</div>
+</section>
+
+<section class="section sources-section reveal">
+<div class="section-heading"><span class="heading-icon"><svg><use href="#i-news"/></svg></span><div><h2>منابع و اطلاعات بیشتر</h2><p>مستندات رسمی سازندگان گوشی و سیستم‌عامل</p></div></div>
+<div class="glass-card">
+<p>برای مطالعه دقیق‌تر درباره مدیریت انرژی، بهینه‌سازی عملکرد بازی‌ها، کنترل دما و تنظیمات باتری، منابع رسمی زیر را بررسی کن:</p>
+<div class="tips-list">
+<div class="tip"><svg><use href="#i-arrow"/></svg><p><a href="https://developer.android.com/games/optimize/power?hl=en" target="_blank" rel="noopener noreferrer">Android Developers؛ بهینه‌سازی مصرف انرژی بازی‌ها</a></p></div>
+<div class="tip"><svg><use href="#i-arrow"/></svg><p><a href="https://developer.android.com/games/optimize/adpf/gamemode/fps-throttling?hl=en" target="_blank" rel="noopener noreferrer">Android؛ مدیریت FPS و کاهش مصرف انرژی</a></p></div>
+<div class="tip"><svg><use href="#i-arrow"/></svg><p><a href="https://developer.android.com/games/optimize/adpf/thermal?hl=en" target="_blank" rel="noopener noreferrer">Android؛ مدیریت وضعیت حرارتی دستگاه</a></p></div>
+<div class="tip"><svg><use href="#i-arrow"/></svg><p><a href="https://www.samsung.com/us/support/answer/ANS10002534/" target="_blank" rel="noopener noreferrer">Samsung؛ راهنمای افزایش عمر باتری گلکسی</a></p></div>
+<div class="tip"><svg><use href="#i-arrow"/></svg><p><a href="https://www.samsung.com/us/support/troubleshoot/TSG10013287/" target="_blank" rel="noopener noreferrer">Samsung؛ راهنمای جلوگیری از داغ‌شدن دستگاه</a></p></div>
+<div class="tip"><svg><use href="#i-arrow"/></svg><p><a href="https://www.mi.com/uk/support/faq/details/KA-639867/" target="_blank" rel="noopener noreferrer">Xiaomi؛ راهنمای مصرف زیاد باتری و کاهش شارژدهی</a></p></div>
+<div class="tip"><svg><use href="#i-arrow"/></svg><p><a href="https://support.google.com/pixelphone/answer/6090612" target="_blank" rel="noopener noreferrer">Google Pixel؛ راهنمای افزایش عمر باتری</a></p></div>
+<div class="tip"><svg><use href="#i-arrow"/></svg><p><a href="https://support.google.com/pixelphone/answer/7015477" target="_blank" rel="noopener noreferrer">Google Pixel؛ Adaptive Battery و بهینه‌سازی برنامه‌ها</a></p></div>
+<div class="tip"><svg><use href="#i-arrow"/></svg><p><a href="https://support.apple.com/en-gb/101604" target="_blank" rel="noopener noreferrer">Apple؛ استفاده از Low Power Mode در آیفون</a></p></div>
+<div class="tip"><svg><use href="#i-arrow"/></svg><p><a href="https://support.apple.com/en-euro/120745" target="_blank" rel="noopener noreferrer">Apple؛ بررسی مصرف باتری و سلامت آیفون</a></p></div>
+</div>
+<div class="warning"><strong>توجه درباره مسیر تنظیمات</strong><p>نام منوها و محل گزینه‌ها ممکن است با توجه به مدل گوشی و نسخه Android، HyperOS، One UI، Nothing OS یا iOS متفاوت باشد. اگر گزینه‌ای را در مسیر گفته‌شده پیدا نکردی، از جست‌وجوی داخل Settings (تنظیمات) با نام انگلیسی یا فارسی آن استفاده کن.</p></div>
+</div>
+</section>
+
+</main>
+
+<footer class="footer">
+<strong>Apex</strong>
+<p>ایده‌ها، در جریان‌اند ✦</p>
+<p>© 2026 Apex. All rights reserved.</p>
+</footer>
+
+<script>
+// Scroll reveal
+const elements = document.querySelectorAll('.reveal');
+if ('IntersectionObserver' in window) {
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.08 });
+  elements.forEach(el => observer.observe(el));
+} else {
+  elements.forEach(el => el.classList.add('visible'));
+}
+
+// Interactive checklist progress
+const checklist = document.querySelectorAll('#optimizationChecklist input[type="checkbox"]');
+const progressText = document.getElementById('checkProgress');
+const progressFill = document.getElementById('progressFill');
+function updateProgress() {
+  const completed = document.querySelectorAll('#optimizationChecklist input:checked').length;
+  const total = checklist.length;
+  const percentage = total ? (completed / total) * 100 : 0;
+  progressText.textContent = `${completed.toLocaleString('fa-IR')} از ${total.toLocaleString('fa-IR')} مورد انجام شده است`;
+  progressFill.style.width = percentage + '%';
+}
+checklist.forEach(item => item.addEventListener('change', updateProgress));
+updateProgress();
+</script>
+
+</body>
+</html>
