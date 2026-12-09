@@ -1,10 +1,22 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.w3.org/2007/sitemaps/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/0.9">
   <url>
     <loc>https://flowarm.github.io/apex/</loc>
   </url>
   <url>
-    <loc>https://flowarm.github.io/apex/gitTheGas</loc>
+    <loc>https://flowarm.github.io/apex/StudyFlow_v8.html</loc>
+  </url>
+  <url>
+    <loc>https://flowarm.github.io/apex/Appverse.html</loc>
+  </url>
+  <url>
+    <loc>https://flowarm.github.io/apex/music.html</loc>
+  </url>
+  <url>
+    <loc>https://flowarm.github.io/apex/blog.html</loc>
+  </url>
+  <url>
+    <loc>https://flowarm.github.io/apex/apex-imageOptymi.html</loc>
   </url>
   <url>
     <loc>https://flowarm.github.io/apex/about-us.html</loc>
@@ -16,6 +28,6 @@
     <loc>https://flowarm.github.io/apex/calculator.html</loc>
   </url>
   <url>
-    <loc>https://flowarm.github.io/apex/blog.html</loc>
+    <loc>https://flowarm.github.io/apex/gitTheGas</loc>
   </url>
 </urlset>
