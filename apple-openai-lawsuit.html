@@ -1,0 +1,1045 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#efe9dd">
+
+<title>افشای جزئیات جدید از دعوای حقوقی اپل و OpenAI | Apex</title>
+
+<link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png">
+<link rel="icon" type="image/x-icon" href="./favicon.ico">
+<link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="./android-chrome-192x192.png">
+<link rel="icon" type="image/png" sizes="512x512" href="./android-chrome-512x512.png">
+<link rel="icon" type="image/png" sizes="512x512" href="./logo.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Estedad:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<meta name="description" content="اپل اتهامات جدیدی علیه مدیر سخت‌افزار OpenAI مطرح کرد و مدعی شد او پیش از ترک شرکت، ده‌ها هزار فایل محرمانه را به مک‌بوک شخصی خود منتقل کرده است.">
+<meta name="keywords" content="Apex, اپل, OpenAI, دعوای حقوقی, Tang Tan, امنیت اطلاعات">
+<meta name="author" content="Apex">
+<meta name="publisher" content="Apex">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="language" content="Persian">
+
+<link rel="canonical" href="https://flowarm.github.io/apex/apple-openai-lawsuit.html">
+
+<style>
+:root {
+    --bg:#efe9dd;
+    --paper:#fffdf8;
+    --brown:#3d3128;
+    --text:#51473d;
+    --soft:#897d6d;
+    --gold:#b89356;
+    --border:rgba(112,91,65,.13);
+    --green:#668b72;
+}
+
+* {
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    -webkit-tap-highlight-color:transparent;
+}
+
+html {
+    scroll-behavior:smooth;
+}
+
+body {
+    font-family:'Estedad',sans-serif;
+    background:
+        radial-gradient(ellipse at 10% 5%,rgba(255,255,255,.55),transparent 38%),
+        radial-gradient(ellipse at 95% 35%,rgba(196,177,142,.15),transparent 35%),
+        var(--bg);
+    color:var(--brown);
+    line-height:2.2;
+    min-height:100vh;
+    overflow-x:hidden;
+}
+
+a {
+    color:inherit;
+    text-decoration:none;
+}
+
+.container {
+    width:min(820px,calc(100% - 34px));
+    margin:auto;
+}
+
+/* Header */
+
+.header {
+    width:min(820px,calc(100% - 34px));
+    margin:19px auto 0;
+    padding:10px 0 15px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    border-bottom:1px solid var(--border);
+}
+
+.logo {
+    display:flex;
+    align-items:center;
+    gap:10px;
+    font-weight:900;
+    font-size:19px;
+}
+
+.logo-mark {
+    width:37px;
+    height:37px;
+    display:grid;
+    place-items:center;
+    border-radius:13px;
+    background:linear-gradient(145deg,#d4b77e,#a98247);
+    color:white;
+    font-weight:900;
+    box-shadow:0 5px 13px rgba(145,111,59,.18);
+}
+
+.logo small {
+    display:block;
+    font-size:10px;
+    font-weight:400;
+    color:var(--soft);
+    line-height:1.5;
+}
+
+.back-btn {
+    display:flex;
+    align-items:center;
+    gap:6px;
+    font-size:11px;
+    font-weight:700;
+    color:var(--soft);
+    padding:8px 13px;
+    border:1px solid var(--border);
+    border-radius:30px;
+    background:rgba(255,255,255,.42);
+    transition:.2s;
+}
+
+.back-btn:hover {
+    background:rgba(255,255,255,.8);
+    transform:translateY(-2px);
+}
+
+.back-btn svg {
+    width:15px;
+    height:15px;
+}
+
+/* Main article card */
+
+.article {
+    margin-top:34px;
+    margin-bottom:30px;
+    padding:13px;
+    border-radius:27px;
+    background:rgba(255,253,248,.72);
+    border:1px solid rgba(255,255,255,.9);
+    box-shadow:
+        0 18px 48px rgba(83,65,43,.075),
+        0 3px 10px rgba(83,65,43,.035),
+        inset 0 1px 0 rgba(255,255,255,.95);
+    backdrop-filter:blur(16px);
+    -webkit-backdrop-filter:blur(16px);
+}
+
+/* Article heading card */
+
+.article-head {
+    position:relative;
+    overflow:hidden;
+    padding:27px 27px 23px;
+    border-radius:20px;
+    background:
+        radial-gradient(circle at 90% 5%,rgba(255,255,255,.75),transparent 34%),
+        linear-gradient(135deg,#f3ead9,#f9f4e9 55%,#eee5d5);
+    border:1px solid rgba(255,255,255,.9);
+}
+
+.article-head::after {
+    content:"";
+    position:absolute;
+    width:180px;
+    height:180px;
+    border-radius:50%;
+    left:-75px;
+    bottom:-115px;
+    background:rgba(184,147,86,.12);
+    filter:blur(30px);
+    pointer-events:none;
+}
+
+.article-category {
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    padding:5px 11px;
+    border-radius:30px;
+    background:rgba(184,147,86,.11);
+    border:1px solid rgba(184,147,86,.15);
+    color:#987744;
+    font-size:11px;
+    font-weight:800;
+    margin-bottom:15px;
+}
+
+.category-dot {
+    width:7px;
+    height:7px;
+    border-radius:50%;
+    background:var(--gold);
+    box-shadow:0 0 0 4px rgba(184,147,86,.12);
+}
+
+.article-title {
+    position:relative;
+    z-index:1;
+    font-size:clamp(25px,5vw,36px);
+    line-height:1.85;
+    font-weight:900;
+    letter-spacing:-.7px;
+    color:var(--brown);
+}
+
+.article-subtitle {
+    position:relative;
+    z-index:1;
+    margin-top:12px;
+    color:var(--soft);
+    font-size:13px;
+    line-height:2.3;
+    max-width:650px;
+}
+
+/* Metadata */
+
+.article-meta {
+    position:relative;
+    z-index:1;
+    display:flex;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:10px;
+    margin-top:21px;
+}
+
+.meta-item {
+    display:flex;
+    align-items:center;
+    gap:6px;
+    padding:6px 10px;
+    border-radius:30px;
+    background:rgba(255,255,255,.52);
+    border:1px solid rgba(255,255,255,.8);
+    color:var(--soft);
+    font-size:10px;
+}
+
+.meta-item svg {
+    width:14px;
+    height:14px;
+    color:var(--gold);
+}
+
+/* Image cover */
+
+.article-cover {
+    position:relative;
+    overflow:hidden;
+    margin:15px 0 0;
+    padding:0;
+    border-radius:17px;
+    background:#e9dfcc;
+    border:1px solid rgba(255,255,255,.9);
+    box-shadow:0 7px 20px rgba(83,65,43,.06);
+}
+
+.cover-image {
+    display:block;
+    width:100%;
+    aspect-ratio:16 / 9;
+    object-fit:cover;
+    object-position:center;
+    border-radius:16px;
+}
+
+/* Article content */
+
+.article-content {
+    padding:28px 25px 23px;
+}
+
+.article-body p {
+    color:var(--text);
+    font-size:13px;
+    line-height:2.8;
+    margin-bottom:19px;
+    text-align:justify;
+}
+
+.article-body strong {
+    color:var(--brown);
+    font-weight:800;
+}
+
+/* Headings */
+
+.article-body h2 {
+    display:flex;
+    align-items:center;
+    gap:10px;
+    font-size:19px;
+    font-weight:900;
+    line-height:1.9;
+    margin:34px 0 15px;
+    color:var(--brown);
+}
+
+.article-body h2::before {
+    content:"";
+    width:5px;
+    min-width:5px;
+    height:26px;
+    border-radius:10px;
+    background:linear-gradient(180deg,#c8a66e,#a98148);
+}
+
+.article-body h3 {
+    font-size:15px;
+    font-weight:800;
+    margin:23px 0 10px;
+}
+
+/* Model list */
+
+.model-list {
+    margin:20px 0 24px;
+    padding:9px 18px;
+    border-radius:19px;
+    background:linear-gradient(145deg,#f8f4eb,#fffdf8);
+    border:1px solid rgba(184,147,86,.15);
+    box-shadow:0 7px 20px rgba(83,65,43,.035);
+}
+
+.model-group {
+    padding:15px 0;
+    border-bottom:1px solid var(--border);
+}
+
+.model-group:first-child {
+    padding-top:9px;
+}
+
+.model-group:last-child {
+    border-bottom:0;
+    padding-bottom:9px;
+}
+
+.model-group-title {
+    display:flex;
+    align-items:center;
+    gap:9px;
+    font-size:13px;
+    font-weight:900;
+    margin-bottom:8px;
+}
+
+.model-group-title span {
+    display:grid;
+    place-items:center;
+    width:30px;
+    height:30px;
+    border-radius:10px;
+    background:rgba(184,147,86,.15);
+    color:#967340;
+    font-size:11px;
+}
+
+.model-group p {
+    font-size:12px;
+    margin:0;
+    line-height:2.5;
+    text-align:right;
+}
+
+.model-group strong {
+    direction:ltr;
+    display:inline-block;
+    font-weight:700;
+    color:#55483b;
+    margin-left:2px;
+}
+
+/* Note */
+
+.article-note {
+    margin:25px 0;
+    padding:17px 18px;
+    border-radius:16px;
+    background:linear-gradient(135deg,rgba(184,147,86,.12),rgba(184,147,86,.055));
+    border:1px solid rgba(184,147,86,.22);
+}
+
+.note-title {
+    display:flex;
+    align-items:center;
+    gap:8px;
+    font-size:13px;
+    font-weight:900;
+    color:#967340;
+    margin-bottom:6px;
+}
+
+.note-title::before {
+    content:"!";
+    width:21px;
+    height:21px;
+    display:grid;
+    place-items:center;
+    border-radius:50%;
+    background:rgba(184,147,86,.17);
+    font-size:12px;
+}
+
+.article-note p {
+    font-size:12px;
+    line-height:2.5;
+    margin:0;
+    color:#685a48;
+}
+
+/* Info card */
+
+.info-section {
+    margin:25px 0;
+    padding:18px 19px;
+    border-radius:17px;
+    background:linear-gradient(135deg,rgba(102,139,114,.11),rgba(255,255,255,.5));
+    border:1px solid rgba(102,139,114,.17);
+}
+
+.info-section h3 {
+    margin:0 0 8px;
+    font-size:14px;
+    color:#56745e;
+}
+
+.info-section p {
+    margin:0;
+    font-size:12px;
+    line-height:2.6;
+}
+
+/* Conclusion */
+
+.article-conclusion {
+    margin-top:31px;
+    padding:19px;
+    border-radius:18px;
+    background:linear-gradient(140deg,#f4eddf,#fbf8f0);
+    border:1px solid rgba(184,147,86,.16);
+}
+
+.article-conclusion h2 {
+    margin:0 0 13px;
+}
+
+.article-conclusion p:last-child {
+    margin-bottom:0;
+}
+
+/* Source */
+
+.article-source {
+    margin:0 25px;
+    padding:17px 0 20px;
+    border-top:1px solid var(--border);
+    color:var(--soft);
+    font-size:10px;
+    line-height:2.4;
+}
+
+.article-source strong {
+    color:var(--brown);
+}
+
+/* Footer capsules */
+
+.footer-area {
+    margin-top:36px;
+    padding-top:22px;
+    border-top:1px solid var(--border);
+}
+
+/* Google capsule */
+
+.google-capsule {
+    position:relative;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:9px;
+    width:100%;
+    min-height:52px;
+    padding:11px 16px;
+    border-radius:50px;
+    color:#51483d;
+    font-size:12px;
+    font-weight:800;
+    text-align:center;
+    background:
+        linear-gradient(110deg,
+            rgba(66,133,244,.16),
+            rgba(234,67,53,.13),
+            rgba(251,188,5,.18),
+            rgba(52,168,83,.16)
+        ),
+        rgba(255,255,255,.72);
+    border:1px solid rgba(255,255,255,.95);
+    box-shadow:
+        0 8px 22px rgba(80,60,35,.08),
+        inset 0 2px 7px rgba(255,255,255,.95),
+        inset 0 -3px 8px rgba(80,60,35,.08);
+    backdrop-filter:blur(15px);
+    -webkit-backdrop-filter:blur(15px);
+    transition:transform .25s,box-shadow .25s;
+}
+
+.google-capsule:hover {
+    transform:translateY(-2px);
+    box-shadow:0 11px 25px rgba(80,60,35,.12);
+}
+
+.google-capsule svg {
+    width:19px;
+    height:19px;
+    flex-shrink:0;
+}
+
+.google-word {
+    direction:ltr;
+    font-weight:900;
+    letter-spacing:-.3px;
+}
+
+/* Apex blog capsule */
+
+.apex-news-capsule {
+    position:relative;
+    isolation:isolate;
+    overflow:hidden;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:12px;
+    width:100%;
+    min-height:59px;
+    margin-top:12px;
+    padding:10px 17px;
+    border-radius:50px;
+    background:
+        linear-gradient(105deg,
+            rgba(128,183,155,.25),
+            rgba(255,255,255,.58),
+            rgba(130,166,185,.18)
+        ),
+        rgba(255,255,255,.46);
+    border:1px solid rgba(255,255,255,.88);
+    box-shadow:
+        0 9px 24px rgba(70,80,65,.07),
+        inset 0 2px 8px rgba(255,255,255,.9),
+        inset 0 -3px 9px rgba(70,80,65,.06);
+    backdrop-filter:blur(19px);
+    -webkit-backdrop-filter:blur(19px);
+    transition:transform .25s,box-shadow .25s;
+}
+
+.apex-news-capsule::before {
+    content:"";
+    position:absolute;
+    width:100px;
+    height:100px;
+    border-radius:50%;
+    background:rgba(128,183,155,.2);
+    filter:blur(30px);
+    right:-25px;
+    top:-55px;
+    z-index:-1;
+}
+
+.apex-news-capsule::after {
+    content:"";
+    position:absolute;
+    width:90px;
+    height:90px;
+    border-radius:50%;
+    background:rgba(130,166,185,.19);
+    filter:blur(30px);
+    left:10px;
+    bottom:-55px;
+    z-index:-1;
+}
+
+.apex-news-capsule:hover {
+    transform:translateY(-3px);
+    box-shadow:0 13px 28px rgba(70,80,65,.11);
+}
+
+.news-left {
+    display:flex;
+    align-items:center;
+    gap:10px;
+    min-width:0;
+}
+
+.news-icon {
+    width:37px;
+    height:37px;
+    display:grid;
+    place-items:center;
+    flex-shrink:0;
+    border-radius:50%;
+    background:rgba(255,255,255,.7);
+    border:1px solid rgba(255,255,255,.9);
+    color:#688d7b;
+}
+
+.news-icon svg {
+    width:19px;
+    height:19px;
+}
+
+.news-text {
+    min-width:0;
+}
+
+.news-title {
+    display:block;
+    font-size:12px;
+    font-weight:900;
+    color:#51483d;
+    line-height:1.8;
+}
+
+.news-subtitle {
+    display:block;
+    font-size:10px;
+    color:#827b70;
+    line-height:1.7;
+}
+
+.news-arrow {
+    width:30px;
+    height:30px;
+    display:grid;
+    place-items:center;
+    flex-shrink:0;
+    border-radius:50%;
+    background:rgba(255,255,255,.65);
+    color:#718b7a;
+}
+
+.news-arrow svg {
+    width:15px;
+    height:15px;
+}
+
+/* Footer */
+
+.footer {
+    text-align:center;
+    padding:27px 10px 35px;
+    color:var(--soft);
+    font-size:11px;
+}
+
+.footer strong {
+    font-size:17px;
+    color:var(--brown);
+}
+
+/* Responsive */
+
+@media(max-width:600px) {
+    .header {
+        margin-top:12px;
+    }
+
+    .article {
+        margin-top:23px;
+        padding:9px;
+        border-radius:23px;
+    }
+
+    .article-head {
+        padding:21px 17px 18px;
+        border-radius:17px;
+    }
+
+    .article-title {
+        font-size:26px;
+        line-height:1.95;
+    }
+
+    .article-subtitle {
+        font-size:12px;
+    }
+
+    .article-meta {
+        gap:7px;
+        margin-top:16px;
+    }
+
+    .meta-item {
+        font-size:9px;
+        padding:5px 8px;
+    }
+
+    .article-cover {
+        border-radius:14px;
+    }
+
+    .cover-image {
+        border-radius:13px;
+        aspect-ratio:16 / 9;
+    }
+
+    .article-content {
+        padding:23px 11px 17px;
+    }
+
+    .article-body p {
+        font-size:12.5px;
+        line-height:2.75;
+        margin-bottom:17px;
+    }
+
+    .article-body h2 {
+        font-size:17px;
+        margin-top:29px;
+    }
+
+    .model-list {
+        padding:8px 14px;
+    }
+
+    .article-source {
+        margin:0 12px;
+    }
+
+    .footer-area {
+        margin-top:29px;
+    }
+}
+
+@media(max-width:350px) {
+    .container,
+    .header {
+        width:calc(100% - 26px);
+    }
+
+    .article-title {
+        font-size:23px;
+    }
+
+    .back-btn {
+        font-size:10px;
+        padding:7px 9px;
+    }
+
+    .news-subtitle {
+        font-size:9px;
+    }
+
+    .google-capsule {
+        font-size:10px;
+    }
+}
+
+@media(prefers-reduced-motion:reduce) {
+    html {
+        scroll-behavior:auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        transition:none !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- SVG ICONS -->
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+
+<symbol id="i-arrow" viewBox="0 0 24 24">
+    <path d="M7 17 17 7M7 7h10v10"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"/>
+</symbol>
+
+<symbol id="i-calendar" viewBox="0 0 24 24">
+    <rect x="3" y="5" width="18" height="16" rx="2"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"/>
+    <path d="M16 3v4M8 3v4M3 11h18"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"/>
+</symbol>
+
+<symbol id="i-clock" viewBox="0 0 24 24">
+    <circle cx="12" cy="12" r="10"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"/>
+    <path d="M12 6v6l4 2"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"/>
+</symbol>
+
+<symbol id="i-google" viewBox="0 0 24 24">
+    <path d="M21.6 12.23c0-.71-.06-1.39-.18-2.05H12v3.88h5.38a4.6 4.6 0 0 1-2 3.02v2.52h3.24c1.9-1.75 2.98-4.33 2.98-7.37Z" fill="#4285F4"/>
+    <path d="M12 22c2.7 0 4.96-.9 6.62-2.4l-3.24-2.52c-.9.6-2.04.96-3.38.96-2.6 0-4.8-1.76-5.59-4.13H3.06v2.6A10 10 0 0 0 12 22Z" fill="#34A853"/>
+    <path d="M6.41 13.91A6 6 0 0 1 6.1 12c0-.66.11-1.3.31-1.91V7.49H3.06A10 10 0 0 0 2 12c0 1.62.39 3.15 1.06 4.51l3.35-2.6Z" fill="#FBBC05"/>
+    <path d="M12 5.96c1.47 0 2.79.51 3.83 1.52l2.87-2.87C16.95 2.99 14.7 2 12 2a10 10 0 0 0-8.94 5.49l3.35 2.6C7.2 7.72 9.4 5.96 12 5.96Z" fill="#EA4335"/>
+</symbol>
+
+<symbol id="i-newspaper" viewBox="0 0 24 24">
+    <rect x="3" y="4" width="18" height="16" rx="2"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linejoin="round"/>
+    <path d="M8 8h9M8 12h9M8 16h5M5.5 8h.01"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"/>
+</symbol>
+
+</svg>
+
+<header class="header">
+
+    <a href="./index.html" class="logo">
+        <span class="logo-mark">A</span>
+        <span>
+            Apex
+            <small>فضای ایده‌های تازه</small>
+        </span>
+    </a>
+
+    <a href="./index.html" class="back-btn">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+            <use href="#i-arrow"/>
+        </svg>
+        بازگشت به Apex
+    </a>
+
+</header>
+
+<main class="container">
+
+<article class="article">
+
+    <div class="article-head">
+
+        <div class="article-category">
+            <span class="category-dot"></span>
+            اخبار فناوری · حقوقی
+        </div>
+
+        <h1 class="article-title">
+            اپل آتش دعوای حقوقی با OpenAI را تندتر کرد؛ اتهام کپی‌برداری از فایل‌های محرمانه
+        </h1>
+
+        <p class="article-subtitle">
+            اپل در شکایت اصلاحی جدیدی مدعی شد که مدیر سخت‌افزار OpenAI
+            پیش از ترک این شرکت، ده‌ها هزار فایل محرمانه و کل ایمیل کاری خود
+            را به یک مک‌بوک شخصی منتقل کرده است.
+        </p>
+
+        <div class="article-meta">
+
+            <span class="meta-item">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <use href="#i-calendar"/>
+                </svg>
+                ۲۰۲۶
+            </span>
+
+            <span class="meta-item">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <use href="#i-clock"/>
+                </svg>
+                ۳ دقیقه مطالعه
+            </span>
+
+            <span class="meta-item">
+                تحریریه Apex
+            </span>
+
+        </div>
+
+    </div>
+
+    <!-- تصویر اصلی مقاله -->
+    <div class="article-cover">
+        <img
+            class="cover-image"
+            src="./apple-openai-lawsuit.jpg"
+            alt="تصویر مرتبط با دعوای حقوقی اپل و OpenAI"
+            loading="eager"
+            fetchpriority="high"
+        >
+    </div>
+
+    <div class="article-content">
+
+        <div class="article-body">
+
+            <p>
+                نبرد حقوقی میان <strong>اپل</strong> و <strong>OpenAI</strong> وارد مرحله تازه‌ای شده است. اپل روز دوشنبه یک شکایت اصلاحی پیشنهادی به دادگاه ارائه داد که در آن ادعاهای جدی‌تری علیه تان تان (Tang Tan)، مدیر بخش سخت‌افزار OpenAI، مطرح کرده است.
+            </p>
+
+            <p>
+                طبق گزارش‌ها، اپل مدعی است که تان پیش از ترک این شرکت در سال ۲۰۲۴، از ابزار <strong>Migration Assistant</strong> (دستیار انتقال اطلاعات) استفاده کرده تا ده‌ها هزار فایل محرمانه و کل حساب ایمیل کاری خود در اپل را به یک مک‌بوک ایر شخصی منتقل کند.
+            </p>
+
+            <p>
+                اپل می‌گوید کشف این موضوع نتیجه همکاری در مراحل کشف مدارک (Discovery) به دستور دادگاه بوده است. کارشناسان فنی اپل توانسته‌اند صدها فایل محرمانه را شناسایی کنند که تان پس از ترک شرکت به آن‌ها دسترسی داشته است.
+            </p>
+
+            <h2>جزئیات اتهام و واکنش‌ها</h2>
+
+            <p>
+                این اتهامات در حالی مطرح می‌شود که پیش‌تر OpenAI نیز شکایتی متقابل علیه اپل تنظیم کرده بود. اپل در شکایت جدید خود تأکید کرده که اطلاعات منتقل‌شده شامل اسرار تجاری و پروژه‌های محرمانه سخت‌افزاری بوده است.
+            </p>
+
+            <p>
+                هنوز OpenAI به طور رسمی به این اتهامات جدید پاسخ نداده است، اما این پرونده می‌تواند تأثیرات مهمی بر روابط دو شرکت و آینده پروژه‌های سخت‌افزاری هوش مصنوعی داشته باشد.
+            </p>
+
+            <div class="info-section">
+                <h3>Migration Assistant چیست؟</h3>
+                <p>
+                    ابزاری است که اپل برای انتقال آسان داده‌ها از یک مک به مک دیگر طراحی کرده است. این ابزار می‌تواند فایل‌ها، تنظیمات و حتی حساب‌های ایمیل را به دستگاه جدید منتقل کند. استفاده از این ابزار توسط یک کارمند در حال خروج، می‌تواند نقض سیاست‌های امنیتی شرکت تلقی شود.
+                </p>
+            </div>
+
+            <div class="article-note">
+                <div class="note-title">یک نکته مهم</div>
+                <p>
+                    دادگاه به طور رسمی درخواست اپل را پذیرفته است. با این حال، این اتهامات در مرحله ادعا هستند و تا زمان صدور رأی نهایی، نمی‌توان درباره صحت آن‌ها با قطعیت صحبت کرد.
+                </p>
+            </div>
+
+            <div class="article-conclusion">
+
+                <h2>جمع‌بندی</h2>
+
+                <p>
+                    پرونده حقوقی اپل و OpenAI با طرح اتهامات جدید درباره انتقال غیرمجاز فایل‌های محرمانه، پیچیده‌تر شده است. اگر این ادعاها اثبات شوند، می‌توانند پیامدهای حقوقی و مالی سنگینی برای طرف مقابل داشته باشند.
+                </p>
+
+                <p>
+                    باید منتظر ماند و دید که دادگاه چگونه به این پرونده رسیدگی می‌کند و آیا این اختلافات به توافقی خارج از دادگاه ختم می‌شود یا نه.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="article-source">
+        <strong>منبع و توضیحات:</strong>
+        این مطلب بر اساس گزارش منتشرشده در 9to5Mac
+        به قلم Chance Miller (۱ دسامبر ۲۰۲۶) تنظیم شده است.
+        جزئیات پرونده تا زمان صدور رأی نهایی، قطعی نیست.
+    </div>
+
+</article>
+
+<div class="footer-area">
+
+    <a
+        class="google-capsule"
+        href="https://www.google.com/preferences/favorites?q=flowarm.github.io/apex"
+        target="_blank"
+        rel="noopener noreferrer"
+    >
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+            <use href="#i-google"/>
+        </svg>
+        <span>Apex رو در گوگل نشان‌دار کن</span>
+        <span class="google-word">Google</span>
+    </a>
+
+    <a
+        class="apex-news-capsule"
+        href="https://flowarm.github.io/apex/blog.html"
+    >
+
+        <span class="news-left">
+
+            <span class="news-icon">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <use href="#i-newspaper"/>
+                </svg>
+            </span>
+
+            <span class="news-text">
+                <span class="news-title">
+                    از اخبار Apex جا نمونی!
+                </span>
+
+                <span class="news-subtitle">
+                    تازه‌ترین خبرها و اتفاقات Apex
+                </span>
+            </span>
+
+        </span>
+
+        <span class="news-arrow">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+                <use href="#i-arrow"/>
+            </svg>
+        </span>
+
+    </a>
+
+</div>
+
+</main>
+
+<footer class="footer">
+    <strong>Apex</strong>
+    <p>ایده‌ها، در جریان‌اند ✦</p>
+    <p>© 2026 Apex. All rights reserved.</p>
+</footer>
+
+</body>
+</html>
