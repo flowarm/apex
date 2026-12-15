@@ -813,10 +813,41 @@ function startFpWaveLoop() { if (!fpWaveRaf) fpWaveRaf = requestAnimationFrame(f
 function setFpAmp(target) { fpWaveState.target = target; }
 window.addEventListener('resize', drawFpWave);
 
+// ===== آهنگ‌های پیش‌فرض (هاردکد) =====
+const DEFAULT_SONGS = [
+  { id: -1, title: 'عاشق شدم', artist: 'بنیامین بهادری', src: './I-fell-inLove.mp3' },
+];
+
 (async function init() {
   try {
     await openDB();
     songs = (await dbGetAll()).sort((a, b) => a.id - b.id);
+
+    // ---- اضافه کردن آهنگ‌های هاردکد ----
+    for (const def of DEFAULT_SONGS) {
+      if (songs.find(s => s.id === def.id)) continue; // قبلاً اضافه شده
+      try {
+        const res = await fetch(def.src);
+        const blob = await res.blob();
+        const file = new File([blob], def.src.split('/').pop(), { type: blob.type || 'audio/mpeg' });
+        const meta = await extractMeta(file);
+        const song = {
+          id: def.id,
+          title: def.title,
+          artist: def.artist || meta.artist || '',
+          blob: file,
+          type: blob.type || 'audio/mpeg',
+          cover: meta.cover || null
+        };
+        await dbPut(song);
+        songs.push(song);
+      } catch (err) {
+        console.warn('خطا در بارگذاری آهنگ پیش‌فرض:', def.src, err);
+      }
+    }
+    // ---- پایان اضافه ----
+
+    songs.sort((a, b) => a.id - b.id);
     renderSongs(new Set(songs.map(s => s.id)));
     if (navigator.storage && navigator.storage.persist) navigator.storage.persist();
   } catch (e) { alert('خطا در بارگذاری دیتابیس: ' + e.message); }
