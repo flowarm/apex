@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#efe9dd">
 
-<title>معرفی بازی Hide Online؛ قایم‌موشک آنلاین دونفره | Apex</title>
+<title>معرفی بازی Hide Online؛ قایم‌موشک آنلاین با دوستان | Apex</title>
 
 <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png">
 <link rel="icon" type="image/x-icon" href="./favicon.ico">
@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Estedad:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
 
-<meta name="description" content="معرفی بازی Hide Online و راهنمای بازی دونفره با دوستان؛ تبدیل شدن به اشیای محیط، مخفی شدن و تجربه قایم‌موشک آنلاین.">
+<meta name="description" content="معرفی بازی Hide Online، آموزش شروع بازی، معنی گزینه I Accept و راهنمای بازی آنلاین با دوستان.">
 <meta name="keywords" content="Apex, Hide Online, بازی دونفره, بازی آنلاین, Prop Hunt, بازی با دوستان">
 <meta name="author" content="Apex">
 <meta name="publisher" content="Apex">
@@ -65,6 +65,8 @@ a {
     color:inherit;
     text-decoration:none;
 }
+
+button {font-family:inherit}
 
 .container {
     width:min(820px,calc(100% - 34px));
@@ -277,6 +279,45 @@ a {
     background:linear-gradient(180deg,#c8a66e,#a98148);
 }
 
+/* Table */
+
+.table-wrap {
+    overflow-x:auto;
+    margin:19px 0 23px;
+    border-radius:16px;
+    border:1px solid rgba(184,147,86,.18);
+    background:#fffdf8;
+    box-shadow:0 7px 20px rgba(83,65,43,.035);
+}
+
+.game-table {
+    width:100%;
+    border-collapse:collapse;
+    text-align:right;
+    font-size:12px;
+    min-width:270px;
+}
+
+.game-table th {
+    padding:12px 14px;
+    background:#f3ecdf;
+    color:#806640;
+    font-weight:900;
+}
+
+.game-table td {
+    padding:12px 14px;
+    border-top:1px solid var(--border);
+    color:var(--text);
+    line-height:2.2;
+}
+
+.game-table td:first-child {
+    font-weight:800;
+    color:var(--brown);
+    white-space:nowrap;
+}
+
 /* Guide */
 
 .guide-list {
@@ -296,9 +337,7 @@ a {
     border-bottom:1px solid var(--border);
 }
 
-.guide-item:last-child {
-    border-bottom:0;
-}
+.guide-item:last-child {border-bottom:0}
 
 .guide-number {
     width:30px;
@@ -340,45 +379,6 @@ a {
     margin:0;
     font-size:12px;
     line-height:2.5;
-}
-
-/* Table */
-
-.table-wrap {
-    overflow-x:auto;
-    margin:19px 0 23px;
-    border-radius:16px;
-    border:1px solid rgba(184,147,86,.18);
-    background:#fffdf8;
-    box-shadow:0 7px 20px rgba(83,65,43,.035);
-}
-
-.game-table {
-    width:100%;
-    border-collapse:collapse;
-    text-align:right;
-    font-size:12px;
-    min-width:270px;
-}
-
-.game-table th {
-    padding:12px 14px;
-    background:#f3ecdf;
-    color:#806640;
-    font-weight:900;
-}
-
-.game-table td {
-    padding:12px 14px;
-    border-top:1px solid var(--border);
-    color:var(--text);
-    line-height:2.2;
-}
-
-.game-table td:first-child {
-    font-weight:800;
-    color:var(--brown);
-    white-space:nowrap;
 }
 
 /* Duo card */
@@ -527,7 +527,6 @@ a {
     border-radius:50px;
     background:linear-gradient(135deg,#718f72,#54765d);
     color:white;
-    font-family:inherit;
     font-size:12px;
     font-weight:800;
     border:1px solid rgba(255,255,255,.7);
@@ -613,7 +612,6 @@ a {
     min-height:43px;
     border:0;
     border-radius:13px;
-    font-family:inherit;
     font-size:11px;
     font-weight:800;
     cursor:pointer;
@@ -921,7 +919,7 @@ Apex
 
 <div class="article-category">
 <span class="category-dot"></span>
-معرفی بازی · بازی دونفره
+معرفی بازی · بازی آنلاین
 </div>
 
 <h1 class="article-title">
@@ -949,13 +947,13 @@ Hide Online؛ قایم‌موشک متفاوتی که با دوستت جذاب�
 </div>
 </div>
 
-<!-- تصویر واقعی بازی از اینترنت -->
+<!-- تصویر بازی -->
 
 <div class="article-cover">
 <img
 class="cover-image"
 src="https://images.sftcdn.net/images/t_app-cover-l%2Cf_auto/p/2163da29-be67-4ffe-8782-42f5233ef81e/3609729899/hide-online-3609729899.png"
-alt="تصویر واقعی بازی Hide Online Prop Hunt"
+alt="تصویر بازی Hide Online Prop Hunt"
 fetchpriority="high"
 referrerpolicy="no-referrer"
 >
@@ -966,17 +964,21 @@ referrerpolicy="no-referrer"
 <div class="article-body">
 
 <p>
-<strong>Hide Online: Prop Hunt</strong> یک بازی چندنفره آنلاین با ایده‌ای جالب است؛ در این بازی بازیکنان به دو گروه تقسیم می‌شوند. یک گروه باید در محیط مخفی شود و گروه دیگر باید آن‌ها را پیدا کند.
+<strong>Hide Online: Prop Hunt</strong> یک بازی چندنفره آنلاین در سبک <strong>Prop Hunt</strong> است؛ سبکی که در آن بازیکنان به دو گروه تقسیم می‌شوند: گروهی که باید خودشان را در محیط مخفی کنند و گروهی که وظیفه پیدا کردن آن‌ها را بر عهده دارد.
 </p>
 
 <p>
-تفاوت اصلی بازی اینجاست که بازیکنان مخفی‌شونده می‌توانند به اشیای مختلف محیط مثل صندلی، گلدان، جعبه و نوشابه تبدیل شوند! به همین دلیل تشخیص بازیکنان از وسایل معمولی محیط، بخش جذاب بازی است.
+اما جذابیت اصلی بازی چیست؟ بازیکنان گروه اول می‌توانند ظاهر خود را به وسایل مختلف محیط تغییر دهند! برای مثال ممکن است یک بازیکن به صندلی، جعبه، اسباب‌بازی یا حتی یک نوشابه تبدیل شود. در نتیجه، تشخیص بازیکنان از وسایل عادی محیط کار ساده‌ای نیست.
 </p>
 
-<h2>چطور بازی انجام می‌شود؟</h2>
+<p>
+در طرف دیگر، بازیکنان گروه دوم باید محیط را جست‌وجو کنند و افراد پنهان‌شده را پیدا کنند. با پایان هر دور، نقش‌ها و شرایط مسابقه تغییر می‌کند و بازی ادامه پیدا می‌کند.
+</p>
+
+<h2>روش بازی چگونه است؟</h2>
 
 <p>
-در هر مسابقه دو نقش اصلی وجود دارد. بسته به نقشی که به شما داده می‌شود، تجربه متفاوتی خواهید داشت:
+در Hide Online دو نقش اصلی وجود دارد. هر بازیکن در هر دور یکی از این نقش‌ها را تجربه می‌کند:
 </p>
 
 <div class="table-wrap">
@@ -984,30 +986,47 @@ referrerpolicy="no-referrer"
 <thead>
 <tr>
 <th>نقش</th>
-<th>وظیفه بازیکن</th>
+<th>معنی و وظیفه</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>Prop</td>
-<td>تبدیل شدن به اشیا و مخفی ماندن تا پایان مسابقه.</td>
+<td>بازیکنی که به شکل اشیای محیط درمی‌آید و باید تا پایان دور مخفی بماند.</td>
 </tr>
 <tr>
 <td>Hunter</td>
-<td>جست‌وجو در محیط و پیدا کردن بازیکنان مخفی‌شده.</td>
+<td>بازیکنی که محیط را جست‌وجو می‌کند تا افراد پنهان‌شده را پیدا کند.</td>
 </tr>
 </tbody>
 </table>
 </div>
 
 <p>
-با تمام شدن هر دور، مسابقه بعدی آغاز می‌شود و می‌توانید تجربه متفاوتی از بازی داشته باشید.
+یکی از ویژگی‌های بامزه بازی این است که ممکن است در یک مسابقه به شکل یک وسیله کاملاً معمولی ظاهر شوی؛ چیزی که شاید دیگر بازیکنان اصلاً به آن شک نکنند!
 </p>
 
-<h2>چطور با دوستمان دونفره بازی کنیم؟</h2>
+<h2>اولین بار که بازی را باز می‌کنی</h2>
 
 <p>
-یکی از جذاب‌ترین بخش‌های Hide Online امکان بازی با دوستان است. می‌توانید دوستتان را به فهرست دوستان اضافه کنید و برای شرکت در مسابقه با او هماهنگ شوید.
+اگر هنگام اجرای اولیه بازی با صفحه قوانین و شرایط استفاده روبه‌رو شدی، لازم است متن آن را بخوانی. در پایین این صفحه ممکن است دکمه‌ای با عنوان <strong>I Accept</strong> ببینی.
+</p>
+
+<div class="info-section">
+<h3>معنی I Accept چیست؟</h3>
+<p>
+عبارت <strong>I Accept</strong> یعنی «من می‌پذیرم». با انتخاب این گزینه اعلام می‌کنی که شرایط و قوانین نمایش‌داده‌شده را قبول داری. واژه <strong>Accept</strong> هم به معنی «پذیرفتن» است. اگر با شرایط موافق نیستی، آن را تأیید نکن.
+</p>
+</div>
+
+<p>
+پس از تأیید شرایط، می‌توانی وارد محیط بازی شوی و بخش‌های مختلف آن را ببینی.
+</p>
+
+<h2>چطور با دوستمان بازی کنیم؟</h2>
+
+<p>
+یکی از جذاب‌ترین قسمت‌های Hide Online، امکان بازی آنلاین با دوستان است. این بازی فقط مخصوص دو نفر نیست؛ بلکه یک بازی چندنفره است و می‌توانی همراه دوستت وارد مسابقه شوی و در کنار بازیکنان دیگر بازی کنی.
 </p>
 
 <div class="duo-card">
@@ -1020,13 +1039,13 @@ referrerpolicy="no-referrer"
 
 <div>
 <strong>بازی با دوستان</strong>
-<small>تجربه مشترک در یک مسابقه آنلاین</small>
+<small>دو نفر در یک مسابقه آنلاین</small>
 </div>
 
 </div>
 
 <p>
-برای شروع، هر دو نفر باید وارد بازی شوند و اتصال اینترنت داشته باشند. سپس از بخش Friends دوستتان را اضافه کنید و از گزینه دعوت یا مسابقه خصوصی، در صورت در دسترس بودن، برای ورود مشترک به مسابقه استفاده کنید.
+در نسخه‌های جدید بازی، سیستم Friends برای ارتباط با دوستان وجود دارد. می‌توانی دوستت را به فهرست دوستان اضافه کنی و از قابلیت‌های دعوت یا پیوستن به مسابقه، در صورت نمایش در نسخه‌ات، برای بازی مشترک استفاده کنی.
 </p>
 
 </div>
@@ -1036,48 +1055,52 @@ referrerpolicy="no-referrer"
 <div class="guide-item">
 <span class="guide-number">۱</span>
 <p>
-<strong>ورود به بازی:</strong>
-هر دو بازیکن بازی را اجرا کرده و وارد بخش آنلاین می‌شوند.
+<strong>هر دو وارد بازی شوید:</strong>
+تو و دوستت باید بازی را نصب و اجرا کنید و به اینترنت متصل باشید.
 </p>
 </div>
 
 <div class="guide-item">
 <span class="guide-number">۲</span>
 <p>
-<strong>اضافه کردن دوست:</strong>
-از قسمت Friends، دوستتان را به فهرست دوستان اضافه کنید.
+<strong>به بخش Friends بروید:</strong>
+از قسمت دوستان بازی، دوستتان را پیدا کنید و از گزینه‌های موجود برای اضافه کردن او استفاده کنید.
 </p>
 </div>
 
 <div class="guide-item">
 <span class="guide-number">۳</span>
 <p>
-<strong>دعوت به مسابقه:</strong>
-از قابلیت دعوت یا مسابقه خصوصی برای هماهنگ شدن و ورود به بازی استفاده کنید.
+<strong>برای بازی دعوت بفرستید:</strong>
+اگر گزینه دعوت یا پیوستن به مسابقه در دسترس بود، از همان بخش برای ورود به یک مسابقه مشترک استفاده کنید.
 </p>
 </div>
 
 <div class="guide-item">
 <span class="guide-number">۴</span>
 <p>
-<strong>شروع رقابت:</strong>
-حالا می‌توانید در یک مسابقه کنار هم باشید و نقش‌های مختلف را تجربه کنید.
+<strong>مسابقه را شروع کنید:</strong>
+پس از ورود هر دو نفر به مسابقه، می‌توانید نقش‌های مختلف بازی را تجربه کنید.
 </p>
 </div>
 
 </div>
+
+<p>
+در به‌روزرسانی‌های بازی، حالت Tournament نیز برای ساخت مسابقه خصوصی معرفی شده است. اگر این گزینه در نسخه شما وجود داشت، می‌توانید از آن برای ایجاد یک مسابقه با بازیکنان انتخاب‌شده استفاده کنید.
+</p>
 
 <div class="article-note">
 <div class="note-title">نکته مهم Apex</div>
 <p>
-نام و محل بعضی گزینه‌ها ممکن است با توجه به نسخه بازی تغییر کند. برای بازی مشترک، هر دو نفر باید نسخه سازگار داشته باشند.
+محل گزینه‌ها و شیوه دعوت ممکن است با تغییر نسخه بازی فرق کند. اگر آموزش قدیمی‌ای دیدی که از گزینه‌هایی مثل وارد کردن کد استفاده می‌کند، ممکن است با رابط کاربری جدید بازی یکسان نباشد.
 </p>
 </div>
 
-<h2>چه چیزهایی در بازی وجود دارد؟</h2>
+<h2>چه نقشه‌ها و امکاناتی دارد؟</h2>
 
 <p>
-Hide Online فقط به یک نقشه محدود نیست و محیط‌های متفاوتی برای تجربه مسابقه در اختیار بازیکنان قرار می‌دهد.
+بازی فقط به یک محیط محدود نیست و نقشه‌های متفاوتی برای مسابقه در نظر گرفته شده‌اند. هر نقشه چیدمان و وسایل مخصوص خودش را دارد و همین موضوع باعث می‌شود تجربه هر دور کمی متفاوت باشد.
 </p>
 
 <div class="table-wrap">
@@ -1091,19 +1114,23 @@ Hide Online فقط به یک نقشه محدود نیست و محیط‌های �
 <tbody>
 <tr>
 <td>نقشه‌ها</td>
-<td>محیط‌هایی مثل مدرسه، کارخانه، کافه و آشیانه.</td>
+<td>محیط‌هایی مانند Factory، School، Cafe و Hangar.</td>
 </tr>
 <tr>
-<td>تبدیل شدن</td>
-<td>تغییر ظاهر به اشیای مختلف محیط.</td>
+<td>تبدیل ظاهر</td>
+<td>تبدیل شدن به اشیای مختلف موجود در محیط.</td>
 </tr>
 <tr>
 <td>بازی آنلاین</td>
-<td>رقابت و تعامل با بازیکنان دیگر.</td>
+<td>شرکت در مسابقه با دوستان و بازیکنان دیگر.</td>
+</tr>
+<tr>
+<td>سیستم دوستان</td>
+<td>اضافه کردن دوستان و تعامل با آن‌ها در بازی.</td>
 </tr>
 <tr>
 <td>شخصی‌سازی</td>
-<td>پوسته‌ها، ظاهر شخصیت و آیتم‌های مختلف.</td>
+<td>ظاهرها، پوسته‌ها و آیتم‌های متنوع.</td>
 </tr>
 </tbody>
 </table>
@@ -1112,7 +1139,7 @@ Hide Online فقط به یک نقشه محدود نیست و محیط‌های �
 <h2>دانلود بازی Hide Online</h2>
 
 <p>
-اگر دوست دارید این قایم‌موشک متفاوت را تجربه کنید، می‌توانید از طریق لینک زیر صفحه رسمی بازی را در Google Play مشاهده کنید.
+اگر دوست داری این سبک متفاوت از قایم‌موشک را تجربه کنی، می‌توانی از طریق لینک زیر صفحه بازی را در فروشگاه Google Play مشاهده کنی.
 </p>
 
 <div class="download-box">
@@ -1131,7 +1158,7 @@ Hide Online فقط به یک نقشه محدود نیست و محیط‌های �
 </div>
 
 <p>
-صفحه رسمی بازی را باز کنید و در صورت سازگاری دستگاه، آن را نصب کنید.
+صفحه رسمی بازی را باز کن و در صورت سازگاری دستگاه، آن را نصب کن.
 </p>
 
 <button class="download-btn" onclick="showDownloadConfirm()">
@@ -1146,11 +1173,11 @@ Hide Online فقط به یک نقشه محدود نیست و محیط‌های �
 <h2>جمع‌بندی</h2>
 
 <p>
-Hide Online یک بازی آنلاین متفاوت است که ایده ساده قایم‌موشک را به تجربه‌ای سرگرم‌کننده تبدیل کرده است. تبدیل شدن به اشیای محیط، پیدا کردن بازیکنان و بازی مشترک با دوستان، از جذابیت‌های اصلی آن هستند.
+Hide Online یک بازی آنلاین با ایده‌ای متفاوت است که قایم‌موشک را به تجربه‌ای چندنفره تبدیل می‌کند. تبدیل شدن به اشیای محیط، پیدا کردن بازیکنان پنهان‌شده و حضور در نقشه‌های مختلف، از ویژگی‌های اصلی آن هستند.
 </p>
 
 <p>
-اگر به بازی‌های گروهی و رقابت‌های کوتاه علاقه دارید، Hide Online می‌تواند انتخاب جالبی برای گذراندن وقت با دوستانتان باشد.
+اگر دنبال یک بازی هستی که بتوانی همراه دوستت وارد مسابقه شوی و لحظات سرگرم‌کننده‌ای داشته باشی، Hide Online می‌تواند گزینه جالبی باشد.
 </p>
 
 </div>
@@ -1158,8 +1185,8 @@ Hide Online یک بازی آنلاین متفاوت است که ایده ساد�
 </div>
 
 <div class="article-source">
-<strong>منبع اطلاعات:</strong>
-صفحه رسمی بازی در Google Play و معرفی امکانات بازی توسط توسعه‌دهنده.
+<strong>منابع اطلاعات:</strong>
+صفحه بازی در Google Play و App Store و توضیحات نسخه‌های منتشرشده بازی.
 </div>
 
 </article>
@@ -1221,7 +1248,7 @@ rel="noopener noreferrer"
 <h3 id="confirmTitle">رفتن به فروشگاه Google Play</h3>
 
 <p>
-می‌خواهیم فروشگاه گوگل پلی را باز کنیم تا بتوانید صفحه بازی Hide Online را مشاهده کنید.
+می‌خواهیم فروشگاه گوگل پلی را باز کنیم تا بتوانی صفحه بازی Hide Online را مشاهده کنی.
 </p>
 
 <div class="confirm-actions">
